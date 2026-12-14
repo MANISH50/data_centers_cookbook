@@ -1,0 +1,17 @@
+{
+  "number": 5,
+  "title": "From Sand to Signal",
+  "highlight": "Sand",
+  "subtitle": "How a chip is made, and how it lights a pixel",
+  "summary": "An interactive 3D tour: quartz, pure silicon, a growing crystal, wafers printed with light, transistors and wiring, then a logic gate, an adder and a tiny CPU you can step through, ending with a pixel lighting up on a screen.",
+  "stream": "cloud-data-centers",
+  "format": "tour",
+  "published": "2026-11-23",
+  "chapters": 15,
+  "minutes": 25,
+  "level": "Beginner to Intermediate",
+  "accent": "#ffd23f",
+  "cover": "sand-to-signal/cover",
+  "featured": false,
+  "draft": false
+}

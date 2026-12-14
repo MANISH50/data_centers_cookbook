@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import IssueCard from '../../components/IssueCard.astro';
+import Resume from '../../components/Resume.astro';
+import { url, loadAll } from '../../lib/data.mjs';
+export async function getStaticPaths() {
+  const { streams } = await loadAll();
+  return streams.map(s => ({ params: { slug: s.id } }));
+}
+const { slug } = Astro.params;
+const { streams, byStream, streamOf } = await loadAll();
+const s = streamOf[slug], list = byStream[slug];
+const first = list[0];
+---
+<Base title={s.data.name} description={`${s.data.intro} ${list.length} free interactive ${list.length === 1 ? 'issue' : 'issues'} from ${'The Cloud Cookbook'}.`} path={`streams/${slug}/`} active={slug} image={first ? `${first.data.cover}-lg.jpg` : undefined}>
+  <section class="stream-hero" style={`--s:${s.data.colour}`}>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url()}>Home</a> <span aria-hidden="true">/</span> <a href={url('streams/')}>Streams</a> <span aria-hidden="true">/</span> <span aria-current="page">{s.data.name}</span></nav>
+      <p class="kicker"><span class="pill">Stream</span></p>
+      <h1>{s.data.name}</h1>
+      <p class="hero-sum">{s.data.intro}</p>
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="list-title">
+    <h2 id="list-title" class="eyebrow">{list.length} {list.length === 1 ? "issue" : "issues"} in this stream</h2>
+    {list.length
+      ? <div class="cards cards-grid">{list.map((i, n) => <IssueCard issue={i} stream={s} eager={n < 2} />)}</div>
+      : <p class="empty">New issues for this stream are on the way.</p>}
+  </section>
+  <section class="wrap section" aria-labelledby="other-title">
+    <h2 id="other-title" class="eyebrow">Other streams</h2>
+    <div class="stream-tiles small">
+      {streams.filter(o => o.id !== slug).map(o => (
+        <a class="tile" href={url(`streams/${o.id}/`)} style={`--s:${o.data.colour}`}><span class="tile-count">{byStream[o.id].length} issues</span><b>{o.data.name}</b></a>
+      ))}
+    </div>
+  </section>
+  <Resume />
+</Base>

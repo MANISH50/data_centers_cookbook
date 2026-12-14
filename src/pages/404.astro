@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data.mjs';
+---
+<Base title="Page not found" path="404/">
+  <section class="stream-hero"><div class="wrap">
+    <h1>That page isn’t here</h1>
+    <p class="hero-sum">It may have moved. <a href={url()}>Go to the latest issues</a> or <a href={url('streams/')}>browse every stream</a>.</p>
+  </div></section>
+</Base>

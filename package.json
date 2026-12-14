@@ -1,0 +1,31 @@
+{
+  "name": "cloud-cookbook",
+  "version": "1.0.0",
+  "description": "A free library of interactive, magazine-style explainers about how the cloud and AI really work, written in plain everyday language. Each magazine has real photos, diagrams you can tap, small simulations and a quiz at the end of every chapter.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/copy-legacy.mjs",
+    "preview": "npx --yes http-server dist -p 8765 -s",
+    "check": "astro sync",
+    "test": "node --test shared/tests/*.test.mjs */tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MANISH50/data_centers_cookbook.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/MANISH50/data_centers_cookbook/issues"
+  },
+  "homepage": "https://github.com/MANISH50/data_centers_cookbook#readme",
+  "devDependencies": {
+    "astro": "^7.5.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

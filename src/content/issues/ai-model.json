@@ -1,0 +1,17 @@
+{
+  "number": 3,
+  "title": "Inside the Mind of a Model",
+  "highlight": "Mind",
+  "subtitle": "How Claude Opus Is Built, Trained and Served",
+  "summary": "Tokens, Transformers, training, AI chips, liquid-cooled racks and real apps: an independent, interactive explainer of how a large AI model is made and used. Not affiliated with or endorsed by Anthropic.",
+  "stream": "ai-chips",
+  "format": "magazine",
+  "published": "2026-11-09",
+  "chapters": 25,
+  "minutes": 150,
+  "level": "Beginner to Advanced",
+  "accent": "#a78bfa",
+  "cover": "ai-model/images/cover",
+  "featured": false,
+  "draft": false
+}

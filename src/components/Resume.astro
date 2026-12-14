@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/data.mjs';
+---
+<script is:inline define:vars={{ base: url() }}>
+  // Each issue saves the reader's place as localStorage["cookbook:<slug>"]; show a "Continue" link.
+  for (const card of document.querySelectorAll('.card[data-slug]')) {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem('cookbook:' + card.dataset.slug) || 'null'); } catch (e) {}
+    if (!p || !p.id) continue;
+    const el = card.querySelector('.resume'), a = document.createElement('a');
+    a.href = base + card.dataset.slug + '/#' + encodeURIComponent(p.id);
+    a.textContent = 'Continue: ' + (p.num && p.num !== '★' ? 'Ch ' + p.num + ' · ' : '') + (p.title || 'where you left off') + ' →';
+    el.append(a); el.hidden = false;
+  }
+</script>

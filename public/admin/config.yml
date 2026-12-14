@@ -1,0 +1,60 @@
+# Content editor settings (Sveltia CMS, open source).
+# Sign in with GitHub (or a GitHub personal access token). Each save is a commit
+# to the repository, so every change is versioned and can be undone.
+backend:
+  name: github
+  repo: MANISH50/data_centers_cookbook
+  branch: main
+  commit_messages:
+    create: 'Content: add {{collection}} "{{slug}}"'
+    update: 'Content: update {{collection}} "{{slug}}"'
+    delete: 'Content: remove {{collection}} "{{slug}}"'
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: issues
+    label: Issues
+    label_singular: Issue
+    folder: src/content/issues
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: '{{fields.slug}}'
+    summary: '{{number}} · {{title}}'
+    sortable_fields: [number, published, title]
+    fields:
+      - { name: number, label: Issue number, widget: number, value_type: int }
+      - { name: title, label: Title, widget: string }
+      - { name: highlight, label: Highlighted word in the title, widget: string, required: false, hint: 'Shown in the issue colour, e.g. AI' }
+      - { name: subtitle, label: Subtitle, widget: string }
+      - { name: summary, label: Summary, widget: text, hint: 'Two or three sentences for cards, search results and AI assistants.' }
+      - { name: stream, label: Stream, widget: relation, collection: streams, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+      - { name: format, label: Format, widget: select, options: [walkthrough, tour, magazine] }
+      - { name: published, label: Published, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { name: chapters, label: Chapters, widget: number, value_type: int }
+      - { name: minutes, label: Minutes, widget: number, value_type: int }
+      - { name: level, label: Level, widget: string }
+      - { name: accent, label: Accent colour, widget: color }
+      - { name: cover, label: Cover image path, widget: string, hint: 'Without the -sm.jpg / -lg.jpg ending, e.g. llm/images/cover' }
+      - { name: featured, label: Feature on the home page, widget: boolean, default: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+
+  - name: streams
+    label: Streams
+    label_singular: Stream
+    folder: src/content/streams
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    summary: '{{order}} · {{name}}'
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: intro, label: One-line introduction, widget: text }
+      - { name: colour, label: Colour, widget: color }
+      - { name: order, label: Order in menus, widget: number, value_type: int }
+      - { name: draft, label: Draft (hidden until it has issues), widget: boolean, default: false }
