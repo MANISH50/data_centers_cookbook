@@ -1,0 +1,17 @@
+{
+  "number": 6,
+  "title": "How the Internet Moves Data",
+  "highlight": "Internet",
+  "subtitle": "From your tap to the ocean floor · a photo walkthrough",
+  "summary": "A self-playing walkthrough in real photos, read aloud by a guide: packets, IP addresses, DNS, routers, BGP, internet exchanges, undersea cables, the speed of light, TCP, UDP, HTTPS and CDNs. Press “Try it” to send packets between cities, cut a cable or look up a name yourself.",
+  "stream": "internet-security",
+  "format": "walkthrough",
+  "published": "2026-11-23",
+  "chapters": 14,
+  "minutes": 9,
+  "level": "Beginner to Intermediate",
+  "accent": "#22d3ee",
+  "cover": "internet/images/cover",
+  "featured": false,
+  "draft": false
+}

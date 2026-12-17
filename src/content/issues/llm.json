@@ -1,0 +1,17 @@
+{
+  "number": 7,
+  "title": "How an AI Answers",
+  "highlight": "AI",
+  "subtitle": "From your message to the chips and back · a photo walkthrough",
+  "summary": "Follow one chat message: tokens, embeddings, attention and a tall stack of layers, the GPUs and TPUs doing the maths, the stacked memory that limits their speed, picking the next word, and streaming it back. Try a tokenizer, a next-word picker, an attention view and chip maths yourself.",
+  "stream": "ai-chips",
+  "format": "walkthrough",
+  "published": "2026-11-26",
+  "chapters": 16,
+  "minutes": 15,
+  "level": "Beginner to Advanced",
+  "accent": "#f472b6",
+  "cover": "llm/images/cover",
+  "featured": true,
+  "draft": false
+}

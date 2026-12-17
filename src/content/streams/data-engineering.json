@@ -1,0 +1,7 @@
+{
+  "name": "Data Engineering",
+  "intro": "Lakehouses, warehouses, pipelines and the tools that move data.",
+  "colour": "#2dd4bf",
+  "order": 3,
+  "draft": false
+}

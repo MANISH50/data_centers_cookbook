@@ -1,0 +1,6 @@
+---
+// Renders an issue title with its highlight word coloured, e.g. "How an <em>AI</em> Answers".
+const { title, highlight = '' } = Astro.props;
+const i = highlight ? title.indexOf(highlight) : -1;
+---
+{i < 0 ? title : <>{title.slice(0, i)}<em>{highlight}</em>{title.slice(i + highlight.length)}</>}

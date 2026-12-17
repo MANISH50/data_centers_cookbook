@@ -1,0 +1,17 @@
+{
+  "number": 2,
+  "title": "Inside the Lakehouse",
+  "highlight": "Lakehouse",
+  "subtitle": "Azure Databricks, from First Notebook to Architect",
+  "summary": "Spark, Delta Lake, pipelines, streaming, Unity Catalog, cost, security and DevOps, ending with real reference architectures and a production checklist. With the data center behind every chapter.",
+  "stream": "data-engineering",
+  "format": "magazine",
+  "published": "2026-11-08",
+  "chapters": 21,
+  "minutes": 120,
+  "level": "Beginner to Advanced",
+  "accent": "#14b8a6",
+  "cover": "azure-databricks/images/cover",
+  "featured": false,
+  "draft": false
+}

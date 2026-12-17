@@ -1,0 +1,94 @@
+---
+import '../styles/site.css';
+import { SITE } from '../site.config.mjs';
+import { url, loadAll } from '../lib/data.mjs';
+const { title, description = SITE.description, image, path = '', active = '' } = Astro.props;
+const { streams } = await loadAll();
+const canonical = new URL(url(path), Astro.site).href;
+const ogImage = image ? new URL(url(image), Astro.site).href : new URL(url('images/home-screenshot.jpg'), Astro.site).href;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:title" content={title || SITE.name}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
+<link rel="sitemap" href={url('sitemap.xml')}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={url('shared/display.css')}>
+<script is:inline>try{var t=localStorage.getItem('cookbook:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href={url()} aria-label={`${SITE.name}, home`}>
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>The Cloud <b>Cookbook</b></span>
+    </a>
+    <div class="top-tools">
+      <button class="icon-btn" id="bTheme" type="button" aria-label="Switch light or dark theme" title="Light or dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+      <button class="dsp-top" id="bDisplay" type="button" aria-label="Display: guide, text and voice" title="Display settings for every issue: guide, text, voice"><svg class="dsp-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="t"> Display</span></button>
+    </div>
+  </div>
+  <nav class="wrap streams-nav" aria-label="Streams">
+    <a href={url()} aria-current={active === 'home' ? 'page' : undefined}>Latest</a>
+    {streams.map(s => (
+      <a href={url(`streams/${s.id}/`)} style={`--c:${s.data.colour}`} aria-current={active === s.id ? 'page' : undefined}><span class="dot" aria-hidden="true"></span>{s.data.name}</a>
+    ))}
+  </nav>
+</header>
+
+<main id="main"><slot /></main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href={url()}><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>The Cloud <b>Cookbook</b></span></a>
+      <p>Independent, educational explainers of how technology really works, in plain language, with real photos and things to try. Facts are checked against the official sources listed in every issue.</p>
+    </div>
+    <div>
+      <h2>Streams</h2>
+      <ul>{streams.map(s => <li><a href={url(`streams/${s.id}/`)}>{s.data.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>The library</h2>
+      <ul>
+        <li><a href={url('streams/')}>All streams</a></li>
+        <li><a href={url('sitemap.xml')}>Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <p>Photos are from Wikimedia Commons under free licences and are credited in each issue. Product names belong to their owners; no affiliation with or endorsement by any company is implied.</p>
+  </div>
+</footer>
+
+<script type="module" is:inline define:vars={{ displayUrl: url('shared/display.js') }}>
+  import(displayUrl).then(({ mountDisplayMenu, displayKeys }) => { mountDisplayMenu(document.getElementById('bDisplay')); displayKeys(); });
+  const root = document.documentElement, b = document.getElementById('bTheme');
+  b.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('cookbook:theme', root.dataset.theme); } catch (e) {}
+  });
+</script>
+</body>
+</html>

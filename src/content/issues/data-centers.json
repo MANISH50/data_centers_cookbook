@@ -1,0 +1,17 @@
+{
+  "number": 1,
+  "title": "Inside the Cloud",
+  "highlight": "Cloud",
+  "subtitle": "How a Data Center Really Works · a photo walkthrough",
+  "summary": "A self-playing walkthrough in real photos, read aloud by a guide: server halls, racks, GPUs, batteries, generators, cooling towers, security and fire, redundancy, the cloud and the planet. Pause, scrub or jump to any photo.",
+  "stream": "cloud-data-centers",
+  "format": "walkthrough",
+  "published": "2026-11-08",
+  "chapters": 13,
+  "minutes": 13,
+  "level": "Beginner",
+  "accent": "#38bdf8",
+  "cover": "data-centers/images/cover",
+  "featured": false,
+  "draft": false
+}

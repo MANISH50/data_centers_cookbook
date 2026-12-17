@@ -1,0 +1,17 @@
+{
+  "number": 4,
+  "title": "How Netflix Streams",
+  "highlight": "Netflix",
+  "subtitle": "From Play to pixels: a flying tour",
+  "summary": "One map, 15 stops: fly from your TV to AWS, through the encoding factory and overnight fill, to the Open Connect box inside your ISP, live events and the 2007–2025 data-center story. An independent explainer, not affiliated with Netflix.",
+  "stream": "internet-security",
+  "format": "tour",
+  "published": "2026-11-17",
+  "chapters": 15,
+  "minutes": 20,
+  "level": "Beginner to Intermediate",
+  "accent": "#ff5a4e",
+  "cover": "netflix-streaming/cover",
+  "featured": false,
+  "draft": false
+}

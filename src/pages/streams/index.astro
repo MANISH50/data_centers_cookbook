@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, loadAll } from '../../lib/data.mjs';
+const { streams, byStream } = await loadAll();
+---
+<Base title="All streams" description="Browse every stream of The Cloud Cookbook: cloud and data centers, AI and chips, data engineering, and the internet, payments and security." path="streams/">
+  <section class="stream-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url()}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Streams</span></nav>
+      <h1>All streams</h1>
+      <p class="hero-sum">Pick the part of the technology stack you want to understand.</p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="stream-tiles">
+      {streams.map(s => (
+        <a class="tile" href={url(`streams/${s.id}/`)} style={`--s:${s.data.colour}`}>
+          <span class="tile-count">{byStream[s.id].length} {byStream[s.id].length === 1 ? 'issue' : 'issues'}</span>
+          <b>{s.data.name}</b><span>{s.data.intro}</span>
+          <span class="tile-covers" aria-hidden="true">{byStream[s.id].slice(0, 3).map(i => <img src={url(`${i.data.cover}-sm.jpg`)} alt="" width="96" height="64" loading="lazy" decoding="async">)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

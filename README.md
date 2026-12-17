@@ -41,37 +41,57 @@ She is a drawn character, not a real person. Her voice is your browser's built-i
 
 ## How the site is organised
 
+The site shell (home page, stream pages, sitemap) is built with [Astro](https://astro.build) from a small content
+"database" of JSON records. The issues themselves stay in their own folders and are copied into the build unchanged,
+so every issue URL keeps working.
+
 ```
-index.html                 library home page (magazine stand)
-images/                    home-page images (README screenshot)
-data-centers/              Issue 01: photo walkthrough (data.js, diagrams.js, main.js, photos/, tests/)
-azure-databricks/index.html Issue 02, photos in azure-databricks/images/
-ai-model/index.html        Issue 03, photos in ai-model/images/
-netflix-streaming/         Issue 04: map tour (index.html, data.js, core.js, tour.js, tour.css, tests/)
-sand-to-signal/            Issue 05: 3D tour (data.js, logic.js, scene.js, tour.js, tests/)
-internet/                  Issue 06: photo walkthrough (data.js, diagrams.js, net.js, land.js, try.js, main.js, photos/, tests/)
-llm/                       Issue 07: photo walkthrough (data.js, diagrams.js, lab.js, try.js, main.js, llm.css, photos/, tests/)
-shared/                    the photo walkthrough player used by Issues 01 and 06: walkthrough.js/.css, timeline.js,
-                           photos.js (pan, zoom, layout), anchor.js/.css (the speaking guide), diagram-kit.js,
-                           prerender-kit.mjs, tests/
-vendor/three.min.js        three.js r186, tree-shaken, used by Issue 05 (MIT, see vendor/LICENSE-three.txt)
-sitemap.xml                list of pages for search engines
-.nojekyll                  serve files as-is on GitHub Pages
+src/content/streams/*.json  one record per stream (name, intro, colour, order, draft)
+src/content/issues/*.json   one record per issue (number, title, stream, summary, format, minutes, level, cover…)
+src/content.config.ts       the schemas: a bad record (unknown stream, wrong colour, missing field) stops the build
+src/pages/                  home (index.astro), streams/ and streams/[slug] pages, 404, sitemap.xml, robots.txt
+src/layouts/Base.astro      shared header (stream menu, theme, Display), footer and meta tags
+src/components/             issue card, title, Continue-reading script
+src/styles/site.css         the site look (dark and light themes)
+src/site.config.mjs         site-wide settings
+public/admin/               the content editor (Sveltia CMS, open source), at /admin/
+scripts/copy-legacy.mjs     copies the issue folders into dist/ after the build
+.github/workflows/pages.yml builds and publishes to GitHub Pages on every push to main
+
+data-centers/ … llm/        Issues 01–07, each a self-contained folder (unchanged)
+shared/                     the walkthrough player, guide and Display settings used by the issues; tests/
+vendor/three.min.js         three.js r186, used by Issue 05 (MIT, see vendor/LICENSE-three.txt)
+index.html, sitemap.xml     the previous home page and sitemap, kept only until Pages publishes from the workflow
 ```
 
-Issues 02 and 03 are single self-contained `index.html` files (styles, scripts and diagrams inline) with their photos next to them. Issues 01, 04, 05 and 06 keep their content in a `data.js` file and pre-render a text version into `index.html`.
-Every path is relative. The 2D magazines work when opened straight from disk; the 3D, map and photo tours use JavaScript modules, so serve the folder (for example `python3 -m http.server`).
+### Streams
 
-### Adding a magazine
+| Stream | Issues |
+|---|---|
+| Cloud & Data Centers | 01 Inside the Cloud, 05 From Sand to Signal |
+| AI & Chips | 03 Inside the Mind of a Model, 07 How an AI Answers |
+| Data Engineering | 02 Inside the Lakehouse |
+| Internet, Payments & Security | 04 How Netflix Streams, 06 How the Internet Moves Data |
+| More Topics | (draft: switch `draft` off once it has an issue) |
 
-1. Create a folder, for example `my-topic/`, with its `index.html` and `images/` (include `images/cover-sm.jpg` and `images/cover-lg.jpg`).
-2. Add an "All magazines" link to `../` in its top bar. To support Continue reading, save `localStorage['cookbook:my-topic'] = {id, num, title, at}` inside a try/catch.
-3. Add one entry to the `MAGAZINES` list at the top of the script in the root `index.html`.
+### Editing content
+
+- **In the browser:** open `/admin/`, sign in with GitHub, and edit issues or streams with forms. Each save is a
+  commit to `main`, which rebuilds and republishes the site in a minute or two.
+- **By hand:** edit the JSON files in `src/content/`.
+- **New stream:** add a record in Streams; its page and menu link appear automatically.
+- **New issue:** build the issue folder as before (with `images/cover-sm.jpg` and `cover-lg.jpg`), add the folder
+  name to `legacy` in `src/site.config.mjs`, then add its record in Issues. Set `featured` to put it in the home-page hero.
 
 ## Run it locally
 
-No server or install needed: open `index.html` in any modern browser.
-Fonts (Fraunces and Inter) load from Google Fonts when online, and the pages fall back to system fonts offline.
+```bash
+npm install
+npm run build        # builds dist/ (set SITE_URL and BASE_PATH for another address)
+npm run dev          # live preview of the site shell (issues are served from the build)
+npm test             # unit tests
+node shared/tests/e2e-site.mjs http://localhost:8765/data_centers_cookbook/   # site checks against a served dist/
+```
 
 ---
 
