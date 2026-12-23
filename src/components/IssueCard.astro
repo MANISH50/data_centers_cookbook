@@ -1,28 +1,23 @@
 ---
 import Title from './Title.astro';
-import { url, FORMAT, time } from '../lib/data.mjs';
-const { issue, stream, eager = false, size = 'md' } = Astro.props;
+import { url, FORMAT, time, pad, levelText, sVar } from '../lib/data.mjs';
+const { issue, stream, eager = false, showStream = true } = Astro.props;
 const d = issue.data, href = url(`${issue.id}/`);
-const pad = String(d.number).padStart(2, '0');
 ---
-<article class={`card card-${size}`} style={`--c:${d.accent};--s:${stream.data.colour}`} data-slug={issue.id}>
+<article class="card" style={sVar(stream)} data-slug={issue.id}>
   <a class="card-img" href={href} tabindex="-1" aria-hidden="true">
     <img src={url(`${d.cover}-sm.jpg`)} srcset={`${url(`${d.cover}-sm.jpg`)} 960w, ${url(`${d.cover}-lg.jpg`)} 1920w`}
-      sizes={size === 'lg' ? '(min-width:1100px) 60vw, 100vw' : '(min-width:1100px) 30vw, (min-width:700px) 46vw, 100vw'}
+      sizes="(min-width:1100px) 38vw, (min-width:700px) 50vw, 100vw"
       alt="" width="960" height="640" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}>
-    <span class="card-no">No. {pad}</span>
   </a>
   <div class="card-body">
-    <a class="chip" href={url(`streams/${stream.id}/`)}>{stream.data.name}</a>
+    <span class="card-no" aria-hidden="true">{pad(d.number)}</span>
+    {showStream
+      ? <a class="chip" href={url(`streams/${stream.id}/`)}><i aria-hidden="true"></i>{stream.data.name}</a>
+      : <span class="chip"><i aria-hidden="true"></i>Issue {pad(d.number)}</span>}
     <h3><a href={href}><Title title={d.title} highlight={d.highlight} /></a></h3>
     <p class="card-sub">{d.subtitle}</p>
-    {size === 'lg' && <p class="card-sum">{d.summary}</p>}
-    <ul class="meta" aria-label="About this issue">
-      <li><span aria-hidden="true">{FORMAT[d.format].icon}</span> {FORMAT[d.format].label}</li>
-      <li>⏱ {time(d.minutes)}</li>
-      <li>{d.chapters} chapters</li>
-      <li class="lvl">{d.level}</li>
-    </ul>
+    <p class="meta"><span class="sr">Format: </span>{FORMAT[d.format].label} · {time(d.minutes)} · {d.chapters} ch · {levelText(d.level)}</p>
     <p class="resume" hidden></p>
   </div>
 </article>

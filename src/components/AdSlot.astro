@@ -1,0 +1,16 @@
+---
+// A reserved ad "plate". Renders nothing until ads are switched on in src/site.config.mjs
+// (or ADS_PREVIEW=1 at build time, which shows the empty labelled slot for layout checks).
+import { SITE } from '../site.config.mjs';
+const { kind = 'leaderboard' } = Astro.props;
+const { adsenseClient, slots, preview } = SITE.ads;
+const on = Boolean(adsenseClient && slots[kind]);
+---
+{(on || preview) && (
+  <aside class={`ad ad-${kind}`} aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box">
+      {on && <ins class="adsbygoogle" style="display:block" data-ad-client={adsenseClient} data-ad-slot={slots[kind]} data-ad-format={kind === 'rect' ? 'rectangle' : 'horizontal'} data-full-width-responsive="true"></ins>}
+    </div>
+  </aside>
+)}

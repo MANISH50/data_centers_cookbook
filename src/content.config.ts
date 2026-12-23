@@ -12,8 +12,10 @@ const streams = defineCollection({
   schema: z.object({
     name: z.string().min(2),
     intro: z.string().min(10),
+    token: z.enum(['cloud', 'ai', 'data', 'net', 'more']).default('more'),
     colour,
     order: z.number().int(),
+    sponsor: z.object({ name: z.string(), url: z.string().url(), line: z.string().max(120) }).optional(),
     draft: z.boolean().default(false)
   })
 });

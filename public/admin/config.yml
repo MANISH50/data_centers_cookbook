@@ -55,6 +55,15 @@ collections:
     fields:
       - { name: name, label: Name, widget: string }
       - { name: intro, label: One-line introduction, widget: text }
-      - { name: colour, label: Colour, widget: color }
+      - { name: token, label: Style (colour, icon and pattern), widget: select, options: [cloud, ai, data, net, more] }
+      - { name: colour, label: Colour (for share images), widget: color }
       - { name: order, label: Order in menus, widget: number, value_type: int }
+      - name: sponsor
+        label: Sponsor (optional, shows "Presented by" on the stream page)
+        widget: object
+        required: false
+        fields:
+          - { name: name, label: Sponsor name, widget: string }
+          - { name: url, label: Link, widget: string }
+          - { name: line, label: One line (max 120 characters), widget: string }
       - { name: draft, label: Draft (hidden until it has issues), widget: boolean, default: false }

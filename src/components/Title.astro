@@ -1,5 +1,5 @@
 ---
-// Renders an issue title with its highlight word coloured, e.g. "How an <em>AI</em> Answers".
+// Renders an issue title with its highlight word in italic, e.g. "How an <em>AI</em> Answers".
 const { title, highlight = '' } = Astro.props;
 const i = highlight ? title.indexOf(highlight) : -1;
 ---

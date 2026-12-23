@@ -3,10 +3,14 @@ import { getCollection } from 'astro:content';
 export const url = (p = '') => import.meta.env.BASE_URL.replace(/\/?$/, '/') + p.replace(/^\//, '');
 
 export const FORMAT = {
-  walkthrough: { label: 'Photo walkthrough', icon: '▶' },
-  tour: { label: 'Interactive tour', icon: '🧭' },
-  magazine: { label: 'Magazine', icon: '📖' }
+  walkthrough: { label: 'Photo walkthrough', verb: 'Start the walkthrough' },
+  tour: { label: 'Interactive tour', verb: 'Start the tour' },
+  magazine: { label: 'Magazine', verb: 'Start reading' }
 };
+
+export const pad = n => String(n).padStart(2, '0');
+export const levelText = l => l.replace(/\s+to\s+/i, ' → ');
+export const sVar = s => `--s:var(--s-${s.data.token})`;
 
 export const time = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`);
 

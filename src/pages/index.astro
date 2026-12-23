@@ -3,78 +3,100 @@ import Base from '../layouts/Base.astro';
 import IssueCard from '../components/IssueCard.astro';
 import Resume from '../components/Resume.astro';
 import Title from '../components/Title.astro';
-import { url, loadAll, FORMAT, time } from '../lib/data.mjs';
+import Glyph from '../components/Glyph.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url, loadAll, FORMAT, time, pad, sVar } from '../lib/data.mjs';
 const { streams, issues, byStream, streamOf, featured } = await loadAll();
 const f = featured.data, fs = streamOf[f.stream.id];
 const latest = issues.filter(i => i.id !== featured.id).slice(0, 4);
-const mins = issues.reduce((a, i) => a + i.data.minutes, 0);
+const hours = Math.round(issues.reduce((a, i) => a + i.data.minutes, 0) / 60);
+const rows = streams.filter(s => byStream[s.id].length);
+const sec = n => `§${pad(n)}`;
 ---
 <Base active="home" image={`${f.cover}-lg.jpg`}>
-  <Fragment slot="head"><link rel="preload" as="image" href={url(`${f.cover}-sm.jpg`)} imagesrcset={`${url(`${f.cover}-sm.jpg`)} 960w, ${url(`${f.cover}-lg.jpg`)} 1920w`} imagesizes="(min-width:1100px) 62vw, 100vw"></Fragment>
+  <Fragment slot="head"><link rel="preload" as="image" href={url(`${f.cover}-sm.jpg`)} imagesrcset={`${url(`${f.cover}-sm.jpg`)} 960w, ${url(`${f.cover}-lg.jpg`)} 1920w`} imagesizes="(min-width:1100px) 66vw, 100vw"></Fragment>
 
-  <section class="hero" style={`--c:${f.accent};--s:${fs.data.colour}`} aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+  <section class="wrap hero" style={sVar(fs)} aria-labelledby="hero-title">
+    <p class="sec-index"><span>{sec(1)}</span> Latest issue</p>
+    <div class="hero-grid">
       <a class="hero-feature" href={url(`${featured.id}/`)}>
-        <img src={url(`${f.cover}-sm.jpg`)} srcset={`${url(`${f.cover}-sm.jpg`)} 960w, ${url(`${f.cover}-lg.jpg`)} 1920w`} sizes="(min-width:1100px) 62vw, 100vw" alt="" width="1920" height="1280" fetchpriority="high">
+        <figure class="plate">
+          <img src={url(`${f.cover}-sm.jpg`)} srcset={`${url(`${f.cover}-sm.jpg`)} 960w, ${url(`${f.cover}-lg.jpg`)} 1920w`} sizes="(min-width:1100px) 66vw, 100vw" alt="" width="1920" height="1280" fetchpriority="high">
+          <span class="cm tl" aria-hidden="true"></span><span class="cm tr" aria-hidden="true"></span><span class="cm bl" aria-hidden="true"></span><span class="cm br" aria-hidden="true"></span>
+          <figcaption class="plate-cap" aria-hidden="true">Plate {pad(f.number)} / {fs.data.name}</figcaption>
+        </figure>
         <div class="hero-copy">
-          <p class="kicker"><span class="pill">Latest</span> Issue {String(f.number).padStart(2, '0')} · {fs.data.name}</p>
+          <p class="kicker"><i aria-hidden="true"></i>Issue {pad(f.number)} · {fs.data.name}</p>
           <h1 id="hero-title"><Title title={f.title} highlight={f.highlight} /></h1>
           <p class="hero-sub">{f.subtitle}</p>
           <p class="hero-sum">{f.summary}</p>
-          <span class="btn">{FORMAT[f.format].icon} Start the {FORMAT[f.format].label.toLowerCase()} · {time(f.minutes)}</span>
+          <span class="btn">{FORMAT[f.format].verb} <span class="btn-meta">{time(f.minutes)}</span> <span aria-hidden="true">→</span></span>
         </div>
       </a>
-      <aside class="hero-side" aria-label="More new issues">
-        <h2 class="eyebrow">Also new</h2>
+      <aside class="hero-side" aria-labelledby="new-title">
+        <h2 id="new-title" class="label">Also new</h2>
         <ol class="mini-list">
-          {latest.map(i => (
-            <li style={`--c:${i.data.accent}`}>
+          {latest.map((i, n) => (
+            <li style={sVar(streamOf[i.data.stream.id])}>
               <a href={url(`${i.id}/`)}>
-                <img src={url(`${i.data.cover}-sm.jpg`)} alt="" width="160" height="107" loading="lazy" decoding="async">
+                <span class="mini-n" aria-hidden="true">{pad(n + 1)}</span>
+                <img src={url(`${i.data.cover}-sm.jpg`)} alt="" width="64" height="64" loading="lazy" decoding="async">
                 <span><small>{streamOf[i.data.stream.id].data.name}</small><b><Title title={i.data.title} highlight={i.data.highlight} /></b><em>{FORMAT[i.data.format].label} · {time(i.data.minutes)}</em></span>
               </a>
             </li>
           ))}
         </ol>
-        <p class="stats"><b>{issues.length}</b> issues · <b>{streams.length}</b> streams · <b>{Math.round(mins / 60)} h</b> of reading, free</p>
+        <AdSlot kind="rect" />
+        <dl class="stats">
+          <div><dt>Issues</dt><dd>{pad(issues.length)}</dd></div>
+          <div><dt>Streams</dt><dd>{pad(streams.length)}</dd></div>
+          <div><dt>Hours, free</dt><dd>{pad(hours)}</dd></div>
+        </dl>
       </aside>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="streams-title">
-    <div class="section-head">
+    <div class="sec-head">
+      <p class="sec-index"><span>{sec(2)}</span> Streams</p>
       <h2 id="streams-title">Pick a stream</h2>
       <p>Each stream follows one part of the technology stack, from the building to your screen.</p>
     </div>
     <div class="stream-tiles">
       {streams.map(s => (
-        <a class="tile" href={url(`streams/${s.id}/`)} style={`--s:${s.data.colour}`}>
-          <span class="tile-count">{byStream[s.id].length} {byStream[s.id].length === 1 ? 'issue' : 'issues'}</span>
+        <a class={`tile pat-${s.data.token}`} href={url(`streams/${s.id}/`)} style={sVar(s)}>
+          <span class="tile-top"><Glyph name={s.data.token} size={28} /><span class="tile-count">{pad(byStream[s.id].length)}<small>{byStream[s.id].length === 1 ? 'issue' : 'issues'}</small></span></span>
           <b>{s.data.name}</b>
-          <span>{s.data.intro}</span>
-          <span class="tile-covers" aria-hidden="true">{byStream[s.id].slice(0, 3).map(i => <img src={url(`${i.data.cover}-sm.jpg`)} alt="" width="96" height="64" loading="lazy" decoding="async">)}</span>
+          <span class="tile-intro">{s.data.intro}</span>
         </a>
       ))}
     </div>
   </section>
 
-  {streams.filter(s => byStream[s.id].length).map(s => (
-    <section class="wrap section stream-row" style={`--s:${s.data.colour}`} aria-labelledby={`row-${s.id}`}>
-      <div class="section-head band">
-        <h2 id={`row-${s.id}`}>{s.data.name}</h2>
-        <a class="more" href={url(`streams/${s.id}/`)}>All {s.data.name} <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="cards">{byStream[s.id].map(i => <IssueCard issue={i} stream={s} />)}</div>
-    </section>
+  {rows.map((s, n) => (
+    <>
+      {n === 2 && <div class="wrap"><AdSlot kind="leaderboard" /></div>}
+      <section class="wrap section stream-row" style={sVar(s)} aria-labelledby={`row-${s.id}`}>
+        <div class="sec-head">
+          <p class="sec-index"><span>{sec(n + 3)}</span> <Glyph name={s.data.token} size={14} /> Stream</p>
+          <h2 id={`row-${s.id}`}>{s.data.name}</h2>
+          <a class="more" href={url(`streams/${s.id}/`)}>All {byStream[s.id].length} <span aria-hidden="true">→</span><span class="sr"> in {s.data.name}</span></a>
+        </div>
+        <div class="cards">{byStream[s.id].map(i => <IssueCard issue={i} stream={s} showStream={false} />)}</div>
+      </section>
+    </>
   ))}
 
   <section class="wrap section how" aria-labelledby="how-title">
-    <h2 id="how-title" class="eyebrow">How it works</h2>
+    <div class="sec-head">
+      <p class="sec-index"><span>{sec(rows.length + 3)}</span> Method</p>
+      <h2 id="how-title">How it works</h2>
+    </div>
     <ul>
-      <li><b>▶ Watch</b>Self-playing walkthroughs in real photos, read aloud by a guide.</li>
-      <li><b>👆 Try it</b>Simulators and diagrams you can tap and play with.</li>
-      <li><b>📖 Read</b>Every issue also works as plain text, with its sources listed.</li>
-      <li><b>🔖 Pick up later</b>Your place is remembered on this device. No sign-up.</li>
+      <li><Glyph name="watch" /><b>Watch</b>Self-playing walkthroughs in real photos, read aloud by a guide.</li>
+      <li><Glyph name="try" /><b>Try it</b>Simulators and diagrams you can tap and play with.</li>
+      <li><Glyph name="read" /><b>Read</b>Every issue also works as plain text, with its sources listed.</li>
+      <li><Glyph name="later" /><b>Pick up later</b>Your place is remembered on this device. No sign-up.</li>
     </ul>
   </section>
   <Resume />

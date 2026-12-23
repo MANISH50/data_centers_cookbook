@@ -1,7 +1,8 @@
 {
   "name": "AI & Chips",
   "intro": "How AI models are built, trained and served on real hardware.",
-  "colour": "#f472b6",
+  "token": "ai",
+  "colour": "#e0729f",
   "order": 2,
   "draft": false
 }
