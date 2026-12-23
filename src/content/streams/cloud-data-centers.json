@@ -1,7 +1,8 @@
 {
   "name": "Cloud & Data Centers",
   "intro": "The buildings, chips, power and cooling behind every app.",
-  "colour": "#38bdf8",
+  "token": "cloud",
+  "colour": "#5ab0d6",
   "order": 1,
   "draft": false
 }

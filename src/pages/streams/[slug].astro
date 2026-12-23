@@ -2,36 +2,50 @@
 import Base from '../../layouts/Base.astro';
 import IssueCard from '../../components/IssueCard.astro';
 import Resume from '../../components/Resume.astro';
-import { url, loadAll } from '../../lib/data.mjs';
+import Glyph from '../../components/Glyph.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { url, loadAll, pad, sVar } from '../../lib/data.mjs';
 export async function getStaticPaths() {
   const { streams } = await loadAll();
   return streams.map(s => ({ params: { slug: s.id } }));
 }
 const { slug } = Astro.params;
 const { streams, byStream, streamOf } = await loadAll();
-const s = streamOf[slug], list = byStream[slug];
+const s = streamOf[slug], list = byStream[slug], sp = s.data.sponsor;
 const first = list[0];
 ---
-<Base title={s.data.name} description={`${s.data.intro} ${list.length} free interactive ${list.length === 1 ? 'issue' : 'issues'} from ${'The Cloud Cookbook'}.`} path={`streams/${slug}/`} active={slug} image={first ? `${first.data.cover}-lg.jpg` : undefined}>
-  <section class="stream-hero" style={`--s:${s.data.colour}`}>
+<Base title={s.data.name} description={`${s.data.intro} ${list.length} free interactive ${list.length === 1 ? 'issue' : 'issues'} from The Cloud Cookbook.`} path={`streams/${slug}/`} active={slug} image={first ? `${first.data.cover}-lg.jpg` : undefined}>
+  <section class={`stream-hero pat-${s.data.token}`} style={sVar(s)}>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href={url()}>Home</a> <span aria-hidden="true">/</span> <a href={url('streams/')}>Streams</a> <span aria-hidden="true">/</span> <span aria-current="page">{s.data.name}</span></nav>
-      <p class="kicker"><span class="pill">Stream</span></p>
-      <h1>{s.data.name}</h1>
-      <p class="hero-sum">{s.data.intro}</p>
+      <div class="stream-hero-row">
+        <div>
+          <p class="kicker"><Glyph name={s.data.token} size={16} /> Stream</p>
+          <h1>{s.data.name}</h1>
+          <p class="hero-sum">{s.data.intro}</p>
+        </div>
+        {sp && <a class="sponsor" href={sp.url} rel="sponsored noopener" target="_blank"><span class="label">Presented by</span><b>{sp.name}</b><span>{sp.line}</span></a>}
+      </div>
     </div>
   </section>
-  <section class="wrap section" aria-labelledby="list-title">
-    <h2 id="list-title" class="eyebrow">{list.length} {list.length === 1 ? "issue" : "issues"} in this stream</h2>
+  <section class="wrap section stream-row" style={sVar(s)} aria-labelledby="list-title">
+    <div class="sec-head">
+      <p class="sec-index"><span>§01</span> Issues</p>
+      <h2 id="list-title">{pad(list.length)} {list.length === 1 ? 'issue' : 'issues'} in this stream</h2>
+    </div>
     {list.length
-      ? <div class="cards cards-grid">{list.map((i, n) => <IssueCard issue={i} stream={s} eager={n < 2} />)}</div>
+      ? <div class="cards">{list.map((i, n) => <IssueCard issue={i} stream={s} eager={n < 2} showStream={false} />)}</div>
       : <p class="empty">New issues for this stream are on the way.</p>}
   </section>
+  <div class="wrap"><AdSlot kind="leaderboard" /></div>
   <section class="wrap section" aria-labelledby="other-title">
-    <h2 id="other-title" class="eyebrow">Other streams</h2>
+    <div class="sec-head">
+      <p class="sec-index"><span>§02</span> Elsewhere</p>
+      <h2 id="other-title">Other streams</h2>
+    </div>
     <div class="stream-tiles small">
       {streams.filter(o => o.id !== slug).map(o => (
-        <a class="tile" href={url(`streams/${o.id}/`)} style={`--s:${o.data.colour}`}><span class="tile-count">{byStream[o.id].length} issues</span><b>{o.data.name}</b></a>
+        <a class={`tile pat-${o.data.token}`} href={url(`streams/${o.id}/`)} style={sVar(o)}><span class="tile-top"><Glyph name={o.data.token} size={22} /><span class="tile-count">{pad(byStream[o.id].length)}<small>issues</small></span></span><b>{o.data.name}</b></a>
       ))}
     </div>
   </section>

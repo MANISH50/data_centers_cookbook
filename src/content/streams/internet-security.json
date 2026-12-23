@@ -1,7 +1,8 @@
 {
   "name": "Internet, Payments & Security",
   "intro": "How data, video and money travel the world safely.",
-  "colour": "#fbbf24",
+  "token": "net",
+  "colour": "#e3b341",
   "order": 4,
   "draft": false
 }

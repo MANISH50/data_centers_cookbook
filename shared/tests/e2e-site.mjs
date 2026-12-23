@@ -34,6 +34,10 @@ check(true, `home: ${links.length} internal links checked`);
 const imgs = await p.$$eval('img', is => is.filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length);
 check(imgs === 0, 'home: no broken eager images');
 check(p.errors.length === 0, 'home: no console errors ' + p.errors.join(' | '));
+const ads = await p.evaluate(() => ({ slots: document.querySelectorAll('.ad').length, scripts: [...document.scripts].filter(s => /googlesyndication|adsbygoogle/.test(s.src)).length }));
+check(process.env.ADS_PREVIEW === '1' ? ads.slots >= 2 && ads.scripts === 0 : ads.slots === 0 && ads.scripts === 0, `ads: ${ads.slots} slots, ${ads.scripts} ad scripts (${process.env.ADS_PREVIEW === '1' ? 'preview' : 'off'})`);
+const cls = await p.evaluate(() => new Promise(r => { let v = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; }).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => r(v), 800); }));
+check(cls < 0.05, `home: layout shift ${cls.toFixed(3)} < 0.05`);
 
 // Theme toggle flips and is remembered.
 await p.click('#bTheme');

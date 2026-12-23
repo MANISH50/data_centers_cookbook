@@ -1,7 +1,8 @@
 {
   "name": "Data Engineering",
   "intro": "Lakehouses, warehouses, pipelines and the tools that move data.",
-  "colour": "#2dd4bf",
+  "token": "data",
+  "colour": "#4fbfa5",
   "order": 3,
   "draft": false
 }
