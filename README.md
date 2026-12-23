@@ -59,6 +59,10 @@ scripts/copy-legacy.mjs     copies the issue folders into dist/ after the build
 .github/workflows/pages.yml builds and publishes to GitHub Pages on every push to main
 
 data-centers/ … llm/        Issues 01–07, each a self-contained folder (unchanged)
+shared/tokens.css           design tokens: fonts, colours, light and dark themes (site and every issue)
+shared/chrome.css           top bar, text version and dialogs of the five players
+shared/magazine.css         shared look of the two magazines (Issues 02 and 03)
+shared/theme.js             light/dark button; one choice for the whole library
 shared/                     the walkthrough player, guide and Display settings used by the issues; tests/
 vendor/three.min.js         three.js r186, used by Issue 05 (MIT, see vendor/LICENSE-three.txt)
 index.html, sitemap.xml     the previous home page and sitemap, kept only until Pages publishes from the workflow

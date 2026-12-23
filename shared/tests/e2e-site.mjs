@@ -80,6 +80,19 @@ check(adm.includes('sveltia-cms') && adm.includes('noindex'), 'admin: editor pag
 const cfg = await fetch(B + 'admin/config.yml', { method: 'HEAD' });
 check(cfg.ok, 'admin: config.yml served');
 
+// Issues share the library's theme choice; photo, map and 3D stages stay dark in the light theme.
+await Promise.all(['data-centers', 'internet', 'llm', 'netflix-streaming', 'sand-to-signal', 'azure-databricks', 'ai-model'].map(async slug => {
+  const c = await b.newContext({ viewport: { width: 1280, height: 800 } });
+  await c.addInitScript(() => { if (!localStorage.getItem('cookbook:theme')) localStorage.setItem('cookbook:theme', 'light'); });
+  const q = await c.newPage(); await q.goto(B + slug + '/', { waitUntil: 'load' });
+  const look = () => q.evaluate(() => { const v = (e, n) => e && getComputedStyle(e).getPropertyValue(n).trim(); return { page: v(document.documentElement, '--bg'), stage: v(document.querySelector('.stage'), '--bg') }; });
+  const a = await look();
+  await q.click('#bTheme, #themeBtn'); const d = await look();
+  const kept = await q.evaluate(() => localStorage.getItem('cookbook:theme'));
+  check(a.page === '#f4f2ec' && d.page === '#0b0d10' && kept === 'dark' && (!a.stage || a.stage === '#0b0d10'), `${slug}: follows and changes the library theme${a.stage ? ', stage stays dark' : ''}`);
+  await c.close();
+}));
+
 await b.close();
 console.log(bad ? `${bad} CHECK(S) FAILED` : 'ALL CHECKS PASSED');
 process.exit(bad ? 1 : 0);

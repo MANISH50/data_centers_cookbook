@@ -3,6 +3,8 @@
 import { WORLD, WIRE_TYPES, BADGES, ZONES, WIRES, TIMELINE, SOURCES, STOPS } from './data.js';
 import { parseHash, formatHash, makeThrottle, nextIndex, prevIndex, flyCam, flightMs, viewBoxFor, captionOrder } from './core.js';
 import { mountGuideDock } from '../shared/guide-dock.js';
+import { mountTheme } from '../shared/theme.js';
+mountTheme();
 
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';

@@ -4,6 +4,8 @@ import { STATIONS, PLACES, SOURCES, STOPS } from './data.js';
 import { parseHash, formatHash, makeThrottle, nextIndex, prevIndex, camPos, flyTo, flightMs, scaleJump } from './core.js';
 import { makeCpu, stepCpu, PROGRAM, nandTransistors, rippleAdd, hex2, bin8, rgbHex } from './logic.js';
 import { mountGuideDock } from '../shared/guide-dock.js';
+import { mountTheme } from '../shared/theme.js';
+mountTheme();
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement, stage = $('#stage'), card = $('#card'), view3d = $('#view3d'), labelLayer = $('#labels');

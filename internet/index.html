@@ -15,21 +15,24 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://manish50.github.io/data_centers_cookbook/internet/images/og.jpg">
-<meta name="theme-color" content="#060a12">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23040814%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2220%22 fill=%22none%22 stroke=%22%2322d3ee%22 stroke-width=%224%22/%3E%3Cpath d=%22M12 32h40M32 12c-8 6-8 34 0 40M32 12c8 6 8 34 0 40%22 fill=%22none%22 stroke=%22%2322d3ee%22 stroke-width=%223%22/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"How the Internet Moves Data","description":"A self-playing photo walkthrough of how data crosses the internet: packets, addresses, DNS, routing, BGP, exchanges, undersea cables, latency, TCP/UDP, HTTPS and CDNs.","image":"https://manish50.github.io/data_centers_cookbook/internet/images/og.jpg","mainEntityOfPage":"https://manish50.github.io/data_centers_cookbook/internet/","isPartOf":{"@type":"CreativeWorkSeries","name":"Data Centers Cookbook"},"inLanguage":"en","about":["Internet","Network packet","Domain Name System","Border Gateway Protocol","Internet exchange point","Submarine communications cable"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../shared/walkthrough.css?v=292263bf55">
-<link rel="stylesheet" href="../shared/display.css?v=64cbb37814">
-<link rel="stylesheet" href="../shared/anchor.css?v=c502736dbb">
-<style>:root{--sky:#22d3ee}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css?v=785804af1e">
+<link rel="stylesheet" href="../shared/chrome.css?v=ceb1afd01e">
+<link rel="stylesheet" href="../shared/walkthrough.css?v=19217405cb">
+<link rel="stylesheet" href="../shared/display.css?v=0d056c2c14">
+<link rel="stylesheet" href="../shared/anchor.css?v=24fd912a75">
+<style>:root,.stage,.ready:not(.textmode) :is(.bar,.guide-dock){--sky:var(--s-net)}</style>
+<script>try{var t=localStorage.getItem('cookbook:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <!--PRELOAD--><link rel="preload" as="image" href="photos/fibre.jpg" fetchpriority="high"><!--/PRELOAD-->
 <!--IMPORTMAP-->
-<script type="importmap">{"imports":{"./data.js":"./data.js?v=a3da0dc30c","./diagrams.js":"./diagrams.js?v=552269e332","./land.js":"./land.js?v=48aae06f9a","./main.js":"./main.js?v=d719fcf8f6","./net.js":"./net.js?v=698778f1da","./try.js":"./try.js?v=93ac0aeafe","../shared/anchor.js":"../shared/anchor.js?v=a675aa275d","../shared/diagram-kit.js":"../shared/diagram-kit.js?v=cb15012c8c","../shared/display.js":"../shared/display.js?v=a2d099052a","../shared/guide-dock.js":"../shared/guide-dock.js?v=0c19121ffe","../shared/listen.js":"../shared/listen.js?v=76d7f16017","../shared/photos.js":"../shared/photos.js?v=49d2dedc70","../shared/timeline.js":"../shared/timeline.js?v=09244a9ad2","../shared/walkthrough.js":"../shared/walkthrough.js?v=97690d2a7f"}}</script>
+<script type="importmap">{"imports":{"./data.js":"./data.js?v=a3da0dc30c","./diagrams.js":"./diagrams.js?v=552269e332","./land.js":"./land.js?v=48aae06f9a","./main.js":"./main.js?v=d719fcf8f6","./net.js":"./net.js?v=698778f1da","./try.js":"./try.js?v=93ac0aeafe","../shared/anchor.js":"../shared/anchor.js?v=a675aa275d","../shared/diagram-kit.js":"../shared/diagram-kit.js?v=cb15012c8c","../shared/display.js":"../shared/display.js?v=a2d099052a","../shared/guide-dock.js":"../shared/guide-dock.js?v=0c19121ffe","../shared/listen.js":"../shared/listen.js?v=76d7f16017","../shared/photos.js":"../shared/photos.js?v=49d2dedc70","../shared/theme.js":"../shared/theme.js?v=0d8b9b9755","../shared/timeline.js":"../shared/timeline.js?v=09244a9ad2","../shared/walkthrough.js":"../shared/walkthrough.js?v=ba63356fdb"}}</script>
 <!--/IMPORTMAP-->
 </head>
 <body>

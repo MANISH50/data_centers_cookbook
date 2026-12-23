@@ -109,7 +109,7 @@ console.log('Mobile 390×800');
   check((await p.locator('#card').boundingBox()).height <= 800 * .46 + 1, 'caption is a bottom sheet ≤ 46% height');
   await p.click('#bNext'); await settle(p);
   check(await stopNum(p) === 2, 'Next on mobile');
-  const small = await p.evaluate(() => [...document.querySelectorAll('.bar button,.bar a,.ctrl > button')].map(b => b.getBoundingClientRect()).filter(r => r.width < 40 || r.height < 40).length);
+  const small = await p.evaluate(() => [...document.querySelectorAll('.bar button,.bar a,.ctrl > button')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.getBoundingClientRect()).filter(r => r.width < 40 || r.height < 40).length);
   check(small === 0, 'header and nav targets ≥ 40px');
   check(p.errors.length === 0, 'no console errors');
 }

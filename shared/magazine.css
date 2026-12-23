@@ -1,0 +1,96 @@
+/* Shared look for the two long magazines (Issues 02 and 03), loaded after each page's own styles.
+   tokens.css supplies colours and type, and keeps heroes, photo overlays, code and "inside the rack" plates dark. */
+.mag :is(h1,h2,h3){font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1.04}
+.mag h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+.mag h3{font-size:clamp(1.65rem,2.7vw,2.35rem)}
+.mag h4{font-weight:600}
+.mag :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r)}
+
+.mag{font-synthesis-weight:none}
+.mag .quiz-card h4{font-family:var(--sans)}
+
+/* top bar */
+.mag .topbar{height:56px;color:var(--ink);background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--rule)}
+.mag .topbar.top{background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);border-color:transparent}
+.mag-02 .topbar.top{background:color-mix(in srgb,var(--bg) 90%,transparent);border-color:var(--rule)}
+.mag .topbar .brand{font:400 1.35rem/1 var(--serif)}
+.mag .topbar .brand b{font-weight:400;font-style:italic;color:var(--accent)}
+.mag .lib-link{min-height:40px;font-weight:500;color:var(--ink-2);border-color:var(--rule);opacity:1}
+.mag .topbar .now{font:500 .8rem var(--mono);color:var(--ink-2)}
+.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--rule-2);border-radius:var(--r-pill);background:transparent;color:inherit;font:500 .84rem var(--sans);flex:none}
+.mag .icon-btn{width:44px;padding:0}
+.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top):hover{border-color:var(--ink-2);background:transparent}
+.mag .topbar.top :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){border-color:rgba(255,255,255,.4)}
+.mag .to-top{background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);box-shadow:none}
+@media (max-width:640px){
+  .mag .topbar{gap:6px}
+  .mag .lib-link span{display:none}.mag .lib-link{border:0;padding:0;min-width:24px}
+  .mag .topbar .brand{font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){min-height:40px;margin:0}
+  .mag .icon-btn{width:40px;min-width:40px}
+}
+
+/* contents: hairline rows, mono numbers */
+.mag .menu{background:var(--bg);color:var(--ink)}
+.mag .menu li a{border-color:var(--rule);font:400 clamp(1.3rem,2.4vw,1.75rem)/1.2 var(--serif)}
+.mag .menu li a small{font:500 .82rem var(--mono)}
+.mag .map{background:var(--bg)}
+.mag .part h3{font:500 .82rem/1.2 var(--mono);letter-spacing:0;text-transform:none}
+.mag .node{border-radius:var(--r);font-weight:500;transition:border-color var(--t)}
+.mag .node:hover{transform:none}
+.mag .node.read .dot{box-shadow:none}
+.mag :is(.menu,.map) .close{border-color:var(--rule-2);background:var(--bg);color:var(--ink);min-height:40px}
+
+/* labels */
+.mag :is(.kicker,.lab .tag,.level,.lbl){font-family:var(--mono);font-weight:500;letter-spacing:.02em;text-transform:none}
+.mag .kicker{font-size:.86rem}
+.mag .lbl,.mag .level{border-radius:var(--r)}
+.mag .lbl::before{border-radius:0}
+.mag .level{background:var(--accent);color:var(--on-s)}
+.mag-02 .level i b{background:color-mix(in srgb,currentColor 35%,transparent)}
+.mag-02 .level i b.on{background:currentColor}
+
+/* big type */
+.mag :is(.hook,.pull){font-weight:400;font-size:clamp(1.7rem,3.4vw,2.7rem)}
+.mag .hero .num{font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--accent);text-shadow:none}
+.mag :is(.stat .n,.bignum .n){font-weight:400;background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+.mag .cover h1{font-weight:400}
+.mag .cover h1 em{font-style:italic;background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+
+/* plates: hairlines, square corners, no glow */
+.mag :is(.card2,.dyk,.quiz-card,.lh-card,.legend-key div,.panel,.reallife,.lab,.inside,.recap,.scrolly-fig,.step>div,.glass,.code,.term-win,.tip,.overlay .card,.redact-grid>div,.aw,.opt){border-radius:var(--r);box-shadow:none}
+.mag :is(.in-grid figure img,.in-grid figure svg,figure img){border-radius:var(--r)}
+.mag .lab{background:var(--surface);border:1px solid var(--rule-2);border-top:3px solid var(--accent)}
+.mag .recap{border:1px solid var(--rule);border-top:3px solid var(--accent)}
+.mag-02 .recap{background:var(--surface)}
+.mag .reallife{background:var(--surface-2);border:1px solid var(--rule)}
+.mag-02 :is(.reallife b.tag,.reallife a){color:var(--accent)}
+.mag .inside{background:var(--bg);border-color:var(--rule-2)}
+.mag .in-head .led{box-shadow:none}
+.mag .stat{border-top:1px solid var(--accent)}
+.mag .overlay .card{border-left-width:3px}
+.mag .dyk::before{border-radius:var(--r);font:500 .78rem/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--on-s)}
+.mag-02 .btn,.mag-02 .steps li::before,.mag-02 .seg button[aria-pressed="true"],.mag-02 .seg button[aria-selected="true"]{color:var(--on-s)}
+.mag-02 .btn.ghost{color:var(--ink)}
+.mag .steps li::before{border-radius:var(--r);font:500 .95rem var(--mono)}
+.mag .seg{border-radius:var(--r-pill)}
+.mag-02 .lh-card .lh-stack .t{fill:var(--ink)}
+
+/* chapter level colours; Issue 02 re-reads them on its always-dark plates */
+.mag-02 [data-accent="b"],.mag-02 [data-accent="b"] :is(.hero,.overlay,.dark,.lab,.recap,.reallife,.inside){--accent:var(--s-data)}
+.mag-02 [data-accent="i"],.mag-02 [data-accent="i"] :is(.hero,.overlay,.dark,.lab,.recap,.reallife,.inside){--accent:var(--s-cloud)}
+.mag-02 [data-accent="a"],.mag-02 [data-accent="a"] :is(.hero,.overlay,.dark,.lab,.recap,.reallife,.inside){--accent:var(--s-ai)}
+.mag-02 [data-accent="0"],.mag-02 [data-accent="0"] :is(.hero,.overlay,.dark,.lab,.recap,.reallife,.inside){--accent:var(--brand-ink)}
+.mag-03 .cover{--accent:var(--brand-ink)}
+.mag-03 [data-accent="b"] :is(.hero,.overlay){--accent:var(--s-data)}
+.mag-03 [data-accent="i"] :is(.hero,.overlay){--accent:var(--s-cloud)}
+.mag-03 [data-accent="a"] :is(.hero,.overlay){--accent:var(--s-ai)}
+.mag-03 [data-accent="0"] :is(.hero,.overlay){--accent:var(--brand-ink)}
+.mag :is(.hero,.cover) .kicker{color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.mag-03 .cover::after{background:linear-gradient(180deg,transparent 40%,rgba(11,13,16,.9))}
+.mag-03 .cover .indep{border-radius:var(--r)}
+.mag-02 .tbl-wrap,.mag-02 .glossary{color:var(--ink)}
+.mag .in-head .rack-id{color:var(--muted)}
+.mag-02 .med-arrow{color:var(--ink-2)}
+.mag-02 .wm-time .ev:is(.in,.late){color:#0b0d10}
+.mag .msg b.who{color:var(--ink-2);letter-spacing:0;text-transform:none}

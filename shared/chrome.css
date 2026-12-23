@@ -1,0 +1,59 @@
+/* Page furniture shared by the five players (Issues 01, 04, 05, 06, 07): reset, top bar, text version and dialogs.
+   Loaded after tokens.css and before each player's own stylesheet. Each page sets --sky, its accent, to a stream colour. */
+:root,.stage,.ready:not(.textmode) :is(.bar,.guide-dock){
+  --disp:var(--serif); --panel:color-mix(in srgb,var(--surface) 94%,transparent); --panel-2:var(--surface-2); --line-2:var(--rule-2); --on-accent:var(--on-s);
+}
+:root{--bar:56px; --g:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+html.ready:not(.textmode) body{overflow:hidden;overscroll-behavior:none}
+a{color:var(--sky)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--g);top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:var(--r);font-weight:600}
+.skip:focus{top:8px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:40;display:flex;align-items:center;gap:12px;padding:0 var(--g);color:var(--ink);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.lib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.88rem;padding:0 14px 0 0;border-right:1px solid var(--rule)}
+.lib:hover{color:var(--ink)}
+.brand{min-width:0;flex:1;line-height:1.1}
+.brand .k{display:block;font:500 .7rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1{margin:1px 0 0;font:400 1.45rem/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1 em{font-style:italic;color:var(--sky)}
+.tools{display:flex;gap:6px}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--rule-2);background:transparent;font-size:.84rem;font-weight:500;white-space:nowrap;transition:border-color var(--t) var(--ease)}
+.tb:hover{border-color:var(--ink-2)}
+.tb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb svg{display:block;flex:none}
+@media (max-width:1100px){.tb .t{display:none}.tb{width:44px;padding:0}}
+@media (max-width:900px){.brand .k{display:none}}
+@media (max-width:640px){.bar{gap:8px}.tools{gap:4px}.tb{width:40px;min-width:40px;min-height:40px}.lib{padding-right:8px}.brand h1{font-size:1.2rem}html:not(.textmode) .bar .tb-theme{display:none}}
+@media (max-width:480px){.lib .t{display:none}.lib{padding:0;border:0}}
+
+/* text version */
+.text-version{display:none;max-width:46rem;margin:0 auto;padding:calc(var(--bar) + 24px) var(--g) 60px}
+.textmode .text-version{display:block}
+.textmode .stage{display:none}
+.text-version h2{font:400 clamp(2.2rem,5vw,3rem)/1.05 var(--serif);margin:0 0 .4em}
+.text-version h3{font:400 1.8rem/1.1 var(--serif);margin:1.8em 0 .15em;padding-top:.7em;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 16px)}
+.text-version h3 .n{color:var(--sky);margin-right:.6em;font:500 .85rem var(--mono);vertical-align:.25em}
+.text-version p,.text-version li{color:var(--ink-2)}
+.text-version .lede{font-size:1.12rem;color:var(--ink)}
+.text-version footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+.text-version .back{min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--rule-2);background:transparent;font-weight:500}
+html:not(.ready) .stage{display:none}
+html:not(.ready) .text-version{display:block}
+html:not(.ready) .tools,html:not(.ready) [data-back-to-tour],html:not(.ready) [data-back-to-map]{display:none}
+
+/* dialogs */
+dialog{max-width:min(720px,calc(100vw - 32px));max-height:min(82vh,820px);padding:0;border-radius:var(--r);border:1px solid var(--rule-2);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg-in{padding:22px 24px}
+.dlg-in h2{margin:0 0 14px;font:400 2rem/1.05 var(--serif)}
+.dlg-in .x{float:right;min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--rule-2);background:transparent;font-weight:500}
+.dlg-in ol{padding-left:1.4em;margin:0}
+.dlg-in li{margin:.45em 0;font-size:.9rem;color:var(--ink-2)}
+.dlg-in .fine{font-size:.8rem;color:var(--muted);margin-top:1em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
