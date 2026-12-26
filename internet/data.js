@@ -66,101 +66,101 @@ const b = (text, x = {}) => ({ d: 10.5, text, ...x });
 export const CHAPTERS = [
   { id: "ch1", title: "A network of networks", sub: "What “the internet” really is", where: "Everywhere",
     beats: [
-      b("Tap send. In a fraction of a second, your message can cross an ocean. Where does it actually go?", { photo: "fibre", d: 9.5 }),
-      b("The internet isn’t one machine or one company. It’s a huge number of separate networks, run by phone companies, universities, cloud companies and more, that agree to carry each other’s traffic.", { photo: "telecom-tech", d: 11.5, cue: "nets" }),
+      b("Tap send. In a fraction of a second, your message can cross an ocean.", { photo: "fibre", d: 7 }),
+      b("The internet isn’t one machine or company. It’s a huge number of separate networks, run by phone companies, universities, cloud companies and more, that carry each other’s traffic.", { photo: "telecom-tech", d: 10.5, cue: "nets" }),
       b("The ITU estimates that in 2026, 76% of the world’s people are online: about 6.3 billion. About 2 billion are still offline.", { photo: "code", focus: [0.5,0.5,1.2], cue: "cities", stat: ["6.3 billion","people online in 2026 (76%); 2 billion offline","itu"] }),
-      b("It is surprisingly physical: copper and glass cables under streets and oceans, radio links, and buildings full of routers. Satellites carry only a tiny share: about 0.37% of US international capacity.", { photo: "cable-samples", d: 11.5, stat: ["~0.37%","of US international capacity is satellite (FCC, via TeleGeography)","tg"] }),
+      b("It is very physical: cables under streets and oceans, radio links, and buildings full of routers. Satellites carry only about 0.37% of US international capacity.", { photo: "cable-samples", d: 9.5, stat: ["~0.37%","of US international capacity is satellite (FCC, via TeleGeography)","tg"] }),
       b("Let’s follow one message from a phone in Mumbai to a server in London, and back.", { photo: "fibre", cue: "route", p0: 0, p1: 0.5, from: "mumbai", to: "london" })
     ]
   },
   { id: "ch2", title: "Packets", sub: "Small envelopes of data", where: "Your device",
     beats: [
-      b("Your photo isn’t sent in one piece. It’s cut into small packets: little envelopes of data.", { photo: "containers", cue: "pkt", p0: 0, p1: 0.35 }),
-      b("Every packet has a header, like an envelope: where it came from, where it’s going, and which piece it is.", { photo: "containers", focus: [0.5,0.6,1.25], cue: "pkt", p0: 0.35, p1: 0.6 }),
-      b("Packets may take different paths and arrive out of order. The receiver puts them back together into your photo.", { photo: "rail-yard", cue: "pkt", p0: 0.6, p1: 1 }),
-      b("This is packet switching: many people’s packets share the same cables, taking turns, so no line sits idle waiting for one conversation.", { photo: "cabling", cue: "pkt", p0: 1 })
+      b("Your photo isn’t sent in one piece. It’s cut into packets: little envelopes of data.", { d: 10, photo: "containers", cue: "pkt", p0: 0, p1: 0.35 }),
+      b("Every packet has a header: where it came from, where it’s going, and which piece it is.", { d: 9, photo: "containers", focus: [0.5,0.6,1.25], cue: "pkt", p0: 0.35, p1: 0.6 }),
+      b("Packets may take different paths and arrive out of order. The receiver puts them back together.", { d: 9, photo: "rail-yard", cue: "pkt", p0: 0.6, p1: 1 }),
+      b("This is packet switching: many people’s packets take turns on the same cables, so no line sits idle waiting for one conversation.", { photo: "cabling", cue: "pkt", p0: 1 })
     ]
   },
   { id: "ch3", title: "Addresses", sub: "Every device needs a number", where: "Your device and router",
     beats: [
       b("Every device on the internet has an IP address. The original version, IPv4, uses 32-bit addresses, usually written as four numbers like 192.0.2.1.", { photo: "switches", d: 11, cue: "addr", p0: 0, p1: 0.4 }),
-      b("32 bits allow about 4.3 billion addresses: fewer than the people now online. Europe’s registry, RIPE NCC, handed out its last free IPv4 addresses in November 2019.", { photo: "switches", focus: [0.4,0.5,1.25], d: 11.5, cue: "addr", p0: 0.4, p1: 0.5, stat: ["~4.3 billion","possible IPv4 addresses (2³²)","rfc791"] }),
+      b("32 bits allow about 4.3 billion addresses, fewer than the people now online. Europe’s registry, RIPE NCC, handed out its last free ones in November 2019.", { photo: "switches", focus: [0.4,0.5,1.25], d: 11, cue: "addr", p0: 0.4, p1: 0.5, stat: ["~4.3 billion","possible IPv4 addresses (2³²)","rfc791"] }),
       b("The newer IPv6 uses 128-bit addresses, written like 2001:db8::1. That’s enough for every device many, many times over.", { photo: "cabling", focus: [0.5,0.5,1.15], cue: "addr", p0: 0.5, p1: 1, stat: ["128 bits","IPv6 address size (IPv4: 32 bits)","rfc8200"] }),
-      b("At home, your router usually shares one public IPv4 address between all your devices, swapping addresses as packets go in and out. This is called NAT.", { photo: "switches", cue: "first", p0: 0.2 })
+      b("At home, your router usually shares one public IPv4 address between all your devices, swapping addresses as packets pass. This is called NAT.", { d: 9.5, photo: "switches", cue: "first", p0: 0.2 })
     ]
   },
   { id: "ch4", title: "DNS", sub: "The internet’s phone book", where: "Resolvers and name servers in data centers",
     beats: [
-      b("You type a name, like example.com. But computers need a number. DNS, the Domain Name System, turns the name into an IP address.", { photo: "catalog", cue: "dns", p0: 0, p1: 0.2, try: "dns" }),
-      b("Your device asks a resolver, usually run by your provider. If it doesn’t know the answer, it asks a root server, which points it to the servers for .com…", { photo: "catalog", focus: [0.45,0.4,1.25], d: 11.5, cue: "dns", p0: 0.2, p1: 0.55, try: "dns" }),
-      b("…which point it to example.com’s own authoritative servers, which give the final answer. The resolver remembers it for a while, so the next lookup is instant.", { photo: "catalog", focus: [0.55,0.55,1.15], d: 11.5, cue: "dns", p0: 0.55, p1: 1, try: "dns" }),
+      b("You type a name, like example.com, but computers need a number. DNS, the Domain Name System, turns the name into an IP address.", { photo: "catalog", cue: "dns", p0: 0, p1: 0.2, try: "dns" }),
+      b("Your device asks a resolver, usually run by your provider. If it doesn’t know, it asks a root server, which points it to the servers for .com…", { photo: "catalog", focus: [0.45,0.4,1.25], d: 10.5, cue: "dns", p0: 0.2, p1: 0.55, try: "dns" }),
+      b("…which point it to example.com’s own authoritative servers for the final answer. The resolver remembers it for a while, so the next lookup is instant.", { photo: "catalog", focus: [0.55,0.55,1.15], d: 11, cue: "dns", p0: 0.55, p1: 1, try: "dns" }),
       b("There are 13 named root server authorities, run by 12 independent organisations, answering from more than 2,000 copies around the world.", { photo: "cern-hall", cue: "roots", stat: ["2,046","root server instances, 12 operators (Nov 2026)","iana"] })
     ]
   },
   { id: "ch5", title: "The first mile", sub: "From your hand to your provider", where: "Your home, the mast, your ISP",
     beats: [
       b("Your phone sends the packet by radio: over Wi-Fi to your router, or straight to a mobile mast.", { photo: "mast", cue: "first", p0: 0, p1: 0.4 }),
-      b("From there it travels over copper, fibre or cable to your internet service provider (ISP): the company you pay for internet.", { photo: "fibre", cue: "first", p0: 0.4, p1: 0.8 }),
-      b("Your ISP’s building is the on-ramp. From here, your packet joins the bigger network.", { photo: "telecom-tech", d: 9.5, cue: "first", p0: 0.8, p1: 1 })
+      b("From there it travels over copper, fibre or cable to your internet service provider (ISP).", { d: 7.5, photo: "fibre", cue: "first", p0: 0.4, p1: 0.8 }),
+      b("Your ISP’s building is the on-ramp, where your packet joins the bigger network.", { photo: "telecom-tech", d: 9, cue: "first", p0: 0.8, p1: 1 })
     ]
   },
   { id: "ch6", title: "Routers and hops", sub: "Pass it on", where: "Network buildings along the way",
     beats: [
-      b("A router reads each packet’s destination address and sends it one step closer: a “hop”. It doesn’t know the whole route, only the best next step.", { photo: "rail-yard", d: 11, cue: "hops", p0: 0, p1: 0.4 }),
-      b("Each packet carries a counter called time to live. Every router lowers it by one; at zero the packet is dropped, so a lost packet can’t circle forever.", { photo: "rail-yard", focus: [0.6,0.55,1.3], d: 11.5, cue: "hops", p0: 0.4, p1: 0.75, stat: ["TTL","time to live: one less at every hop","rfc791"] }),
+      b("A router reads each packet’s destination and sends it one “hop” closer. It doesn’t know the whole route, only the best next step.", { photo: "rail-yard", d: 9.5, cue: "hops", p0: 0, p1: 0.4 }),
+      b("Each packet carries a counter called time to live. Every router lowers it by one; at zero the packet is dropped, so it can’t circle forever.", { photo: "rail-yard", focus: [0.6,0.55,1.3], d: 10.5, cue: "hops", p0: 0.4, p1: 0.75, stat: ["TTL","time to live: one less at every hop","rfc791"] }),
       b("The tool traceroute uses exactly this trick to list every router on the way to a destination.", { photo: "code", cue: "hops", p0: 0.75, p1: 1, src: "trace" })
     ]
   },
   { id: "ch7", title: "BGP", sub: "How networks find each other", where: "Border routers of every network",
     beats: [
-      b("Each big network is an autonomous system, with its own number. Networks use BGP, the Border Gateway Protocol, to tell their neighbours which addresses they can reach.", { photo: "atc", d: 11.5, cue: "bgp", p0: 0, p1: 0.35, stat: ["BGP","exchanges “network reachability information”","rfc4271"] }),
-      b("These announcements spread from network to network, and each one picks a path. That’s how the internet keeps working as networks join, leave or break.", { photo: "atc", focus: [0.6,0.4,1.25], cue: "bgp", p0: 0.35, p1: 0.6 }),
-      b("BGP mostly trusts what it hears. If a network wrongly announces addresses that aren’t its own, traffic can flow the wrong way until it’s fixed. Newer checks, like RPKI, help catch this.", { photo: "atc", focus: [0.4,0.5,1.15], d: 11.5, cue: "bgp", p0: 0.6, p1: 1 })
+      b("Each big network is an autonomous system, with its own number. Networks use BGP, the Border Gateway Protocol, to tell neighbours which addresses they can reach.", { photo: "atc", d: 11, cue: "bgp", p0: 0, p1: 0.35, stat: ["BGP","exchanges “network reachability information”","rfc4271"] }),
+      b("These announcements spread, and each network picks a path. That’s how the internet keeps working as networks join, leave or break.", { d: 9, photo: "atc", focus: [0.6,0.4,1.25], cue: "bgp", p0: 0.35, p1: 0.6 }),
+      b("BGP mostly trusts what it hears. If a network wrongly announces others’ addresses, traffic can flow the wrong way. Newer checks, like RPKI, help catch this.", { photo: "atc", focus: [0.4,0.5,1.15], d: 9.5, cue: "bgp", p0: 0.6, p1: 1 })
     ]
   },
   { id: "ch8", title: "Internet exchanges", sub: "Where networks meet", where: "Internet exchange points (IXPs), in data centers",
     beats: [
-      b("Networks need to swap traffic. At an internet exchange point (IXP), many networks plug into one shared switch and exchange traffic directly.", { photo: "switches", d: 11, cue: "ixp", p0: 0, p1: 0.5 }),
-      b("Swapping traffic locally keeps trips short and cheap: two people in the same city don’t need their packets sent abroad and back.", { photo: "switches", focus: [0.5,0.5,1.2], cue: "ixp", p0: 0.5, p1: 1 }),
-      b("Exchanges usually live in the same kind of data center you toured in Issue 01, in its meet-me rooms. PeeringDB keeps a public list of networks and exchanges.", { photo: "cabling", cue: "ixp", p0: 1, src: "peeringdb" })
+      b("At an internet exchange point (IXP), many networks plug into one shared switch and swap traffic directly.", { photo: "switches", d: 8.5, cue: "ixp", p0: 0, p1: 0.5 }),
+      b("Swapping locally keeps trips short and cheap: packets between two people in the same city needn’t go abroad and back.", { d: 9.5, photo: "switches", focus: [0.5,0.5,1.2], cue: "ixp", p0: 0.5, p1: 1 }),
+      b("Exchanges usually live in data centers, in the meet-me rooms you saw in Issue 01. PeeringDB keeps a public list of networks and exchanges.", { d: 9, photo: "cabling", cue: "ixp", p0: 1, src: "peeringdb" })
     ]
   },
   { id: "ch9", title: "Undersea cables", sub: "The internet’s ocean floor", where: "The seabed and cable landing stations",
     beats: [
       b("To cross oceans, data rides undersea cables. TeleGeography tracks more than 600 active and planned submarine cables.", { photo: "cable-ship", stat: ["600+","active and planned submarine cables (2026)","tg"] }),
       b("Together they stretch more than 1.5 million kilometres. (The routes on our map are illustrations, not real cable paths.)", { photo: "fibre", focus: [0.5,0.5,1.2], cue: "cables", stat: ["1.5 million km+","of submarine cable in service","tg"] }),
-      b("For most of the way, a cable is about as wide as a garden hose. At its heart are hair-thin glass fibres carrying light, wrapped in layers of protection.", { photo: "cable-samples", plabels: [["Glass fibres",[0.13,0.06]],["Near the shore: heavy armour",[0.15,0.55]],["Deep sea: lightweight",[0.87,0.6]]], d: 11.5 }),
-      b("Cables come ashore at landing stations, and from there they connect to data centers and exchanges over land.", { photo: "cable-ship" }),
-      b("Cables do break: about 200 faults a year, and fishing gear and ship anchors cause around two-thirds of them. Special repair ships fix them at sea.", { photo: "cable-ship", focus: [0.55,0.55,1.2], d: 11.5, stat: ["~200","cable faults a year (ICPC, via TeleGeography)","tg"] }),
-      b("Cables are designed to last at least 25 years, though many are retired earlier when newer cables carry far more.", { photo: "cable-samples", focus: [0.6,0.5,1.2], stat: ["25 years","minimum design life of a submarine cable","tg"] })
+      b("For most of the way, a cable is about as wide as a garden hose: hair-thin glass fibres carrying light, wrapped in layers of protection.", { photo: "cable-samples", plabels: [["Glass fibres",[0.13,0.06]],["Near the shore: heavy armour",[0.15,0.55]],["Deep sea: lightweight",[0.87,0.6]]], d: 10 }),
+      b("Cables come ashore at landing stations, then connect over land to data centers and exchanges.", { d: 9, photo: "cable-ship" }),
+      b("Cables suffer about 200 faults a year; fishing gear and ship anchors cause around two-thirds. Special repair ships fix them at sea.", { photo: "cable-ship", focus: [0.55,0.55,1.2], d: 9.5, stat: ["~200","cable faults a year (ICPC, via TeleGeography)","tg"] }),
+      b("Cables are designed to last at least 25 years, though many retire earlier, when newer ones carry far more.", { d: 10, photo: "cable-samples", focus: [0.6,0.5,1.2], stat: ["25 years","minimum design life of a submarine cable","tg"] })
     ]
   },
   { id: "ch10", title: "Speed and distance", sub: "Light has a speed limit", where: "Inside the glass",
     beats: [
       b("In glass fibre, light travels about 200,000 km per second: about two-thirds of its speed in a vacuum.", { photo: "fibre", focus: [0.6,0.5,1.25], cue: "route", p0: 0.5, p1: 1, stat: ["200,000 km/s","speed of light in glass fibre","physics"], from: "mumbai", to: "london" }),
-      b("Mumbai to London is about 7,200 km in a straight line, so even light needs about 72 ms for the round trip. Real cables are longer than a straight line, so real trips take longer.", { photo: "cable-samples", focus: [0.5,0.5,1.1], d: 11.5, cue: "route", p0: 1, stat: ["≈ 72 ms","Mumbai ↔ London round trip at light speed, straight line","physics"], try: "route", from: "mumbai", to: "london" }),
-      b("Every router and every queue adds a little more delay. The total delay is called latency, and it’s why services put servers close to their users.", { photo: "cern-hall", focus: [0.5,0.5,1.2], cue: "route", p0: 0, p1: 1, try: "route", from: "singapore", to: "losangeles" })
+      b("Mumbai to London is about 7,200 km in a straight line: about 72 ms for light, there and back. Real cables are longer, so trips take longer.", { photo: "cable-samples", focus: [0.5,0.5,1.1], d: 9, cue: "route", p0: 1, stat: ["≈ 72 ms","Mumbai ↔ London round trip at light speed, straight line","physics"], try: "route", from: "mumbai", to: "london" }),
+      b("Every router and queue adds a little more delay. The total is called latency, and it’s why services put servers close to their users.", { d: 9.5, photo: "cern-hall", focus: [0.5,0.5,1.2], cue: "route", p0: 0, p1: 1, try: "route", from: "singapore", to: "losangeles" })
     ]
   },
   { id: "ch11", title: "Delivery rules", sub: "TCP, UDP and the padlock", where: "Your device and the server",
     beats: [
-      b("TCP gives reliable, in-order delivery: if a packet is lost, it’s sent again, and the receiver puts everything in order. Web pages and file downloads use it.", { photo: "rail-yard", focus: [0.5,0.5,1.15], d: 11.5, cue: "tcp", p0: 0, p1: 0.5, try: "tcp" }),
-      b("UDP just sends, with no resending: delivery isn’t guaranteed. Video calls and games often prefer it, because a late packet is useless anyway.", { photo: "pitstop", d: 11.5, cue: "tcp", p0: 0.5, p1: 1, try: "tcp" }),
-      b("HTTPS wraps the conversation in TLS encryption. Every router on the way can carry your data, but none can read it. That’s the padlock in your browser.", { photo: "cage", d: 11.5, cue: "tls" })
+      b("TCP gives reliable, in-order delivery: a lost packet is sent again, and the receiver puts everything in order. Web pages and downloads use it.", { photo: "rail-yard", focus: [0.5,0.5,1.15], d: 10, cue: "tcp", p0: 0, p1: 0.5, try: "tcp" }),
+      b("UDP just sends, with no resending or guarantee. Video calls and games often prefer it, because a late packet is useless anyway.", { photo: "pitstop", d: 11, cue: "tcp", p0: 0.5, p1: 1, try: "tcp" }),
+      b("HTTPS wraps the conversation in TLS encryption: routers on the way carry your data, but none can read it. That’s the padlock in your browser.", { photo: "cage", d: 10.5, cue: "tls" })
     ]
   },
   { id: "ch12", title: "Bringing data closer", sub: "Caches and CDNs", where: "Cache servers near you",
     beats: [
-      b("Popular content is copied to servers near you: a content delivery network, or CDN. Your request is answered nearby instead of from across the world.", { photo: "fisheye-rack", d: 11.5, cue: "cdn", p0: 0, p1: 0.5 }),
-      b("That’s how a video can start almost instantly. Netflix’s Open Connect, in Issue 04, even puts its boxes inside internet providers.", { photo: "wmf-racks", cue: "cdn", p0: 0.5, p1: 1 }),
+      b("A content delivery network, or CDN, copies popular content to servers near you, so your request is answered nearby instead of from across the world.", { photo: "fisheye-rack", d: 11.5, cue: "cdn", p0: 0, p1: 0.5 }),
+      b("That’s how a video can start almost instantly. Netflix’s Open Connect (Issue 04) even puts its boxes inside internet providers.", { d: 10, photo: "wmf-racks", cue: "cdn", p0: 0.5, p1: 1 }),
       b("Caches are refreshed in the background. Rarely requested files still come from the original server.", { photo: "blue-racks", cue: "cdn", p0: 1 })
     ]
   },
   { id: "ch13", title: "When things break", sub: "Detours", where: "The whole network",
     beats: [
       b("In 2008, damage to several undersea cables in the Mediterranean and the Middle East slowed the internet for users in the Middle East and India.", { photo: "cable-ship", focus: [0.45,0.5,1.15], d: 11.5, cue: "cut", p0: 0, p1: 0.5 }),
-      b("Usually you never notice a cut: traffic is rerouted over other cables and paths. That’s why networks use several cables and several routes.", { photo: "cable-samples", focus: [0.4,0.5,1.2], d: 11, cue: "cut", p0: 0.5, p1: 1, try: "cut" }),
-      b("Not every outage is a cable. Routing mistakes and DNS problems can take services offline even when every cable is fine.", { photo: "atc" })
+      b("Usually you never notice a cut: networks keep several cables and routes, and traffic is rerouted.", { photo: "cable-samples", focus: [0.4,0.5,1.2], d: 7.5, cue: "cut", p0: 0.5, p1: 1, try: "cut" }),
+      b("Not every outage is a cable. Routing mistakes and DNS problems can take services offline too.", { d: 8, photo: "atc" })
     ]
   },
   { id: "ch14", title: "Journey’s end", sub: "One tap, around the world", where: "Everywhere",
