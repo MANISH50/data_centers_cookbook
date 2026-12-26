@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="mag mag-03">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,36 +8,25 @@
 <meta property="og:title" content="Inside the Mind of a Model: How Claude Opus Is Built, Trained and Served">
 <meta property="og:description" content="An independent, interactive explainer: tokens, training, AI chips, data centers and real apps.">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#070a14">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>/* theme before paint: dark by default, light if the reader chose it */
-try { if (localStorage.getItem('cookbook:ai-model:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css">
+<script>/* theme before paint: the library-wide choice (or this issue's older one), else the system's */
+try { document.documentElement.dataset.theme = localStorage.getItem('cookbook:theme') || localStorage.getItem('cookbook:ai-model:theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 </script>
 <style>
 /* ============ TOKENS: "night lab" (dark default) ============ */
-:root{
-  --bg:#070a14; --bg-2:#0c1222; --bg-3:#141c33; --panel:#0f1629; --glass:rgba(18,26,50,.72);
-  --ink:#e9edf7; --ink-2:#b9c3d9; --muted:#8a95ad; --line:#232d4a; --line-2:#2f3b5e;
-  --cyan:#5ee7ff; --violet:#b69cff; --amber:#ffbe5c; --mint:#5eead4; --sky:#8ccaff; --magenta:#f78fc6;
-  --accent:var(--cyan); --on-accent:#05101a; --touch:var(--amber);
-  --ok:#4ade80; --bad:#f87171; --ok-bg:rgba(74,222,128,.12); --bad-bg:rgba(248,113,113,.12);
-  --glow:0 0 0 1px rgba(94,231,255,.08),0 20px 50px rgba(0,0,0,.45);
-  --serif:"Fraunces", Georgia, "Times New Roman", serif;
-  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --w-text:40rem; --w-wide:72rem; --gutter:clamp(16px,4vw,40px); --radius:16px;
-  color-scheme:dark;
+:root{ /* surfaces, inks and rules come from ../shared/tokens.css */
+  --panel:var(--surface); --glass:color-mix(in srgb,var(--surface) 90%,transparent); --line-2:var(--rule-2);
+  --cyan:var(--s-cloud); --violet:#a99be0; --amber:var(--s-net); --mint:var(--s-data); --sky:var(--s-cloud); --magenta:var(--s-ai);
+  --accent:var(--brand-ink); --on-accent:var(--on-s); --touch:var(--brand);
+  --ok:#4fbf7f; --bad:#f0616d; --ok-bg:color-mix(in srgb,var(--ok) 13%,transparent); --bad-bg:color-mix(in srgb,var(--bad) 13%,transparent);
+  --glow:none; --w-text:40rem; --w-wide:72rem; --radius:var(--r);
 }
-html[data-theme="light"]{
-  --bg:#f5f6fb; --bg-2:#e9ecf5; --bg-3:#dde2ef; --panel:#ffffff; --glass:rgba(255,255,255,.82);
-  --ink:#10131d; --ink-2:#384055; --muted:#5a6378; --line:#d4d9e6; --line-2:#c2c9db;
-  --cyan:#0b7285; --violet:#6d3fd6; --amber:#a45a00; --mint:#0f766e; --sky:#1d58c9; --magenta:#b4246f;
-  --on-accent:#fff; --ok-bg:#e7f8ee; --bad-bg:#fdecec; --ok:#15803d; --bad:#c62828;
-  --glow:0 0 0 1px rgba(16,19,29,.05),0 16px 40px rgba(16,19,29,.10);
-  color-scheme:light;
-}
+html[data-theme="light"]{--violet:#5b46a8; --ok:#15803d; --bad:#c62828}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -190,7 +179,7 @@ html[data-theme="light"] .np .bar{background:repeating-linear-gradient(90deg,#10
 /* Level badge */
 .level{display:inline-flex;align-items:center;gap:7px;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,rgba(0,0,0,.4));border-radius:999px;padding:7px 12px;margin-bottom:16px}
 .level i{display:inline-flex;gap:3px}.level i b{width:6px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--accent) 30%,transparent)}.level i b.on{background:var(--accent)}
-[data-accent="b"]{--accent:var(--mint)}[data-accent="i"]{--accent:var(--sky)}[data-accent="a"]{--accent:var(--magenta)}[data-accent="0"]{--accent:var(--cyan)}
+[data-accent="b"]{--accent:var(--mint)}[data-accent="i"]{--accent:var(--sky)}[data-accent="a"]{--accent:var(--magenta)}[data-accent="0"]{--accent:var(--brand-ink)}
 
 /* ============ HOOK: streams in token by token ============ */
 .hook{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.28;font-weight:600;max-width:34ch;margin:0 auto .6em;padding:0 var(--gutter)}
@@ -274,15 +263,13 @@ figcaption b{color:var(--ink-2);font-weight:600}
 .lab-head h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem)}
 .lab .tag{font:600 .68rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--touch);display:block;margin-bottom:8px}
 .lab p{color:var(--ink-2)}
-.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:700;background:var(--touch);color:#1a1000;transition:transform .15s,filter .15s;min-height:44px}
-html[data-theme="light"] .btn{color:#fff}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:700;background:var(--touch);color:var(--on-brand);transition:transform .15s,filter .15s;min-height:44px}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink)}
 .seg{display:inline-flex;background:var(--bg-3);border-radius:18px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;color:var(--ink-2);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.9rem;min-height:40px}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--touch);color:#1a1000}
-html[data-theme="light"] .seg button[aria-pressed="true"],html[data-theme="light"] .seg button[aria-selected="true"]{color:#fff}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--touch);color:var(--on-brand)}
 .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .panel h4{margin:0 0 .3em}
 .panel p:last-child{margin:0}
@@ -442,6 +429,7 @@ table.cmp td:first-child{font-weight:700;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="../shared/anchor.css">
 <link rel="stylesheet" href="../shared/display.css">
+<link rel="stylesheet" href="../shared/magazine.css">
 </head>
 <body>
 <a class="sr-only" href="#ch1">Skip to the first chapter</a>
@@ -3243,7 +3231,7 @@ const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : St
     document.dispatchEvent(new CustomEvent('themechange'));
   };
   apply(document.documentElement.dataset.theme || 'dark');
-  btn.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('cookbook:ai-model:theme', t); } catch (e) {} apply(t); };
+  btn.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('cookbook:theme', t); } catch (e) {} apply(t); };
 })();
 
 /* Chapter map + scroll spy + context-window progress */
@@ -3259,7 +3247,7 @@ const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : St
     div.innerHTML = `<h3>${PARTS[p] || p}</h3><div class="nodes"></div>`;
     groups[p].forEach(ch => {
       const a = document.createElement('a'); a.className = 'node'; a.href = '#' + ch.id; a.dataset.id = ch.id;
-      a.style.setProperty('--c', getComputedStyle(ch).getPropertyValue('--accent'));
+      a.style.setProperty('--c', {b:'var(--s-data)',i:'var(--s-cloud)',a:'var(--s-ai)'}[ch.dataset.accent]||'var(--brand-ink)');
       a.dataset.find = (ch.dataset.title + ' ' + (ch.dataset.keywords || '') + ' ' + (ch.dataset.level || '')).toLowerCase();
       a.innerHTML = `<span class="dot">${ch.dataset.num || '•'}</span><span>${ch.dataset.title}</span>`;
       div.querySelector('.nodes').appendChild(a);

@@ -1,7 +1,10 @@
 /* The Cloud Cookbook design tokens: "Schematic" style.
    Shared by the site shell (src/styles/site.css) and the issues. Dark by default;
    light ("paper") follows the system or the reader's choice in localStorage["cookbook:theme"]. */
-:root{
+/* The second selector group is "always dark" ground: photo and map stages, and the dark plates of the magazines. */
+:root,.on-dark,.stage,.ready:not(.textmode) :is(.bar,.guide-dock),
+.mag :is(.hero,.cover,.overlay,.inside,.code,.term-win),.mag .topbar.top,
+.mag-02 :is(.dark,.tbl-wrap,.lab,.recap,.reallife,.tip,.topbar){
   --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
   --sans:"Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -10,7 +13,7 @@
   --ink:#e9e6df; --ink-2:#a8a49b; --muted:#8a867e;
   --brand:#ff5b1f; --brand-ink:#ff7a45; --on-brand:#0b0d10; --focus:#ffd60a;
 
-  --s-cloud:#5ab0d6; --s-ai:#e0729f; --s-data:#4fbfa5; --s-net:#e3b341; --s-more:#a8a49b;
+  --s-cloud:#5ab0d6; --s-ai:#e0729f; --s-data:#4fbfa5; --s-net:#e3b341; --s-more:#a8a49b; --on-s:#0b0d10;
 
   --r:2px; --r-pill:999px; --ease:cubic-bezier(.2,.7,.2,1); --t:160ms;
   --gutter:clamp(16px,4vw,40px); --w:76rem;
@@ -24,7 +27,7 @@
     --bg:#f4f2ec; --surface:#fbfaf6; --surface-2:#eeebe3; --rule:#d6d2c6; --rule-2:#c4bfb1;
     --ink:#15171a; --ink-2:#4a4d52; --muted:#5f625f;
     --brand:#c2410c; --brand-ink:#b23a0a; --on-brand:#ffffff; --focus:#1d4ed8;
-    --s-cloud:#0b6489; --s-ai:#a3245a; --s-data:#0f6e5b; --s-net:#8a5a00; --s-more:#4a4d52;
+    --s-cloud:#0b6489; --s-ai:#a3245a; --s-data:#0f6e5b; --s-net:#8a5a00; --s-more:#4a4d52; --on-s:#ffffff;
     color-scheme:light;
   }
 }
@@ -32,6 +35,6 @@
   --bg:#f4f2ec; --surface:#fbfaf6; --surface-2:#eeebe3; --rule:#d6d2c6; --rule-2:#c4bfb1;
   --ink:#15171a; --ink-2:#4a4d52; --muted:#5f625f;
   --brand:#c2410c; --brand-ink:#b23a0a; --on-brand:#ffffff; --focus:#1d4ed8;
-  --s-cloud:#0b6489; --s-ai:#a3245a; --s-data:#0f6e5b; --s-net:#8a5a00; --s-more:#4a4d52;
+  --s-cloud:#0b6489; --s-ai:#a3245a; --s-data:#0f6e5b; --s-net:#8a5a00; --s-more:#4a4d52; --on-s:#ffffff;
   color-scheme:light;
 }

@@ -7,9 +7,11 @@ import { buildTimeline, beatAt, cueProgress, typedChars, parseHash, fmtTime } fr
 import { kenBurns, drift, fadeIn, layout, uvToPx } from './photos.js';
 import { createAnchor, holdAt } from './anchor.js';
 import { getPrefs, onPrefs, mountDisplayMenu, displayKeys } from './display.js';
+import { mountTheme } from './theme.js';
 
 export function startWalkthrough({ slug, CHAPTERS, SOURCES, PHOTOS, DIAGRAMS = {}, base = '', extras = null }) {
   const $ = s => document.querySelector(s);
+  mountTheme();
   const root = document.documentElement, stage = $('#stage'), labelLayer = $('#labels');
   const rmq = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = rmq.matches; root.classList.toggle('rm', reduced);

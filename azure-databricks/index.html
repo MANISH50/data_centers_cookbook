@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="mag mag-02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,20 +8,20 @@
 <meta property="og:title" content="Inside the Lakehouse: Azure Databricks, from First Notebook to Architect">
 <meta property="og:description" content="Azure Databricks from basics to architect, as an interactive magazine.">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css">
+<script>try{var t=localStorage.getItem('cookbook:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* ============ TOKENS ============ */
+/* surfaces, inks and rules come from ../shared/tokens.css; the "night" plates (labs, menus, recaps) stay dark in both themes */
 :root{
-  --paper:#f3f6f8; --paper-2:#e6edf2; --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280;
-  --night:#0a1628; --night-2:#0f1f36; --night-3:#18304f; --line:#cfd9e2; --line-dark:#24405f;
-  --accent:#0d9488;
-  --serif:"Fraunces", Georgia, "Times New Roman", serif;
-  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --w-text:40rem; --w-wide:72rem; --gutter:clamp(16px,4vw,40px);
-  --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.12);
+  --paper:var(--bg); --paper-2:var(--surface-2);
+  --night:#0b0d10; --night-2:#14181d; --night-3:#20262e; --line-dark:#353b45;
+  --accent:var(--brand-ink); --w-text:40rem; --w-wide:72rem; --radius:var(--r); --shadow:none;
   --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
 }
 *{box-sizing:border-box}
@@ -141,7 +141,7 @@ figcaption b{color:var(--ink-2);font-weight:600}
 /* Pull quote + Did you know + Real life */
 .pull{font:600 clamp(1.6rem,3.4vw,2.6rem)/1.2 var(--serif);max-width:24ch;margin:0 auto;text-align:center;padding:0 var(--gutter)}
 .pull::before{content:"\201C";display:block;font-size:2.4em;line-height:.6;color:var(--accent)}
-.dyk{max-width:var(--w-text);margin:2em auto;padding:22px 24px 18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);position:relative}
+.dyk{max-width:var(--w-text);margin:2em auto;padding:22px 24px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);position:relative}
 .dark .dyk{background:var(--night-2);border-color:var(--line-dark)}
 .dyk::before{content:"Did you know?";position:absolute;top:-12px;left:18px;background:var(--accent);color:#fff;font:700 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .dyk p:last-child{margin:0}
@@ -152,7 +152,7 @@ figcaption b{color:var(--ink-2);font-weight:600}
 
 /* Cards grid */
 .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card2{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .dark .card2{background:var(--night-2);border-color:var(--line-dark)}
 .card2 h4{margin:.2em 0 .4em}
 .card2 .ic{font-size:1.8rem;line-height:1}
@@ -204,14 +204,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 
 /* Quiz */
 .quiz{max-width:var(--w-text);margin:0 auto;padding:0 var(--gutter)}
-.quiz-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.quiz-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
 .quiz-card .qn{font:700 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .quiz-card h4{font-family:var(--serif);font-size:1.25rem;margin:.5em 0 .8em}
 .quiz-card .opts{display:grid;gap:8px}
 .quiz-card .opt{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px;font-size:.98rem;min-height:44px;transition:.15s}
 .quiz-card .opt:hover:not([disabled]){border-color:var(--accent)}
-.quiz-card .opt.right{border-color:var(--ok);background:#e9f9ef}
-.quiz-card .opt.wrong{border-color:var(--bad);background:#fdecec}
+.quiz-card .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.quiz-card .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .quiz-card .opt[disabled]{cursor:default}
 .quiz-card .why{margin:12px 0 0;font-size:.95rem;display:none}
 .quiz-card.done .why{display:block}
@@ -257,7 +257,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
 /* Level accents: b = Beginner (teal), i = Intermediate (blue), a = Advanced (violet) */
-[data-accent="b"]{--accent:#0f857a}[data-accent="i"]{--accent:#2563eb}[data-accent="a"]{--accent:#7c3aed}[data-accent="0"]{--accent:#0ea5e9}
+
 
 /* ============ LAKEHOUSE COMPONENTS ============ */
 .menu li a .lvl{margin-left:auto;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:3px 8px;align-self:center}
@@ -323,7 +323,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
 
 .lh-trio{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:900px){.lh-trio{grid-template-columns:repeat(3,1fr)}}
-.lh-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.lh-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
 .lh-card.hl{border:2px solid var(--accent);box-shadow:0 12px 30px rgba(15,133,122,.15)}
 .lh-ic{font-size:2rem}.lh-card h4{font-family:var(--serif);font-size:1.35rem;margin:.3em 0}
 .lh-card p{font-size:.95rem;color:var(--ink-2)}.lh-card ul{margin:0;padding:0;list-style:none;font-size:.9rem;display:grid;gap:4px}
@@ -636,6 +636,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="../shared/anchor.css">
 <link rel="stylesheet" href="../shared/display.css">
+<link rel="stylesheet" href="../shared/magazine.css">
 </head>
 <body>
 <a class="sr-only" href="#ch1">Skip to the first chapter</a>
@@ -644,6 +645,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
   <a class="lib-link" href="../" aria-label="All magazines (library home)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All magazines</span></a>
   <a class="brand" href="#top">Inside the <b>Lakehouse</b></a>
   <div class="now" id="nowReading" aria-live="polite"></div>
+  <button class="icon-btn" id="bTheme" type="button" aria-label="Switch light or dark theme" title="Light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
     <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="2"/></svg>Chapters</button>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -3224,10 +3226,10 @@ jobs:
   <div class="section">
     <div class="wrap"><div class="journey-recap reveal" id="jRecap"></div></div>
   </div>
-  <div class="section tight" style="background:var(--paper);color:var(--ink)" id="glossary">
+  <div class="section tight" id="glossary">
     <div class="wrap"><span class="kicker">Glossary</span><h3>Every term, in plain words</h3><dl class="glossary" id="glossList"></dl></div>
   </div>
-  <div class="section tight" style="background:var(--paper-2);color:var(--ink)" id="sources">
+  <div class="section tight" id="sources">
     <div class="wrap">
       <span class="kicker">Sources</span>
       <h3>Where the facts come from</h3>
@@ -3246,7 +3248,7 @@ jobs:
       </ul>
     </div>
   </div>
-  <div class="section tight" style="background:var(--paper);color:var(--ink)" id="credits">
+  <div class="section tight" id="credits">
     <div class="wrap">
       <span class="kicker">Photo credits</span>
       <h3>Who took the pictures</h3>
@@ -3401,7 +3403,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const list = $('#menuList'), menu = $('#menu'), btn = $('#menuBtn'), now = $('#nowReading'), bar = $('#topbar');
   chapters.forEach(ch => {
     const li = document.createElement('li');
-    li.innerHTML = `<a href="#${ch.id}" style="--c:${getComputedStyle(ch).getPropertyValue('--accent')}"><small>${ch.dataset.num || ''}</small>${ch.dataset.title}${ch.dataset.level ? `<em class="lvl">${ch.dataset.level}</em>` : ''}</a>`;
+    li.innerHTML = `<a href="#${ch.id}" style="--c:${{b:'var(--s-data)',i:'var(--s-cloud)',a:'var(--s-ai)'}[ch.dataset.accent]||'var(--brand-ink)'}"><small>${ch.dataset.num || ''}</small>${ch.dataset.title}${ch.dataset.level ? `<em class="lvl">${ch.dataset.level}</em>` : ''}</a>`;
     list.appendChild(li);
   });
   const open = v => { menu.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); document.body.style.overflow = v ? 'hidden' : ''; if (v) list.querySelector('a')?.focus(); };
@@ -4213,10 +4215,14 @@ g('ckList').addEventListener('change', score);
 g('ckReset').onclick = () => { g('ckList').querySelectorAll('input').forEach(b => b.checked = false); score(); };
 score();
 /* finale */
-document.getElementById('jRecap').innerHTML = [...document.querySelectorAll('section.chapter[data-level]')].map(ch => `<a href="#${ch.id}" style="--c:${getComputedStyle(ch).getPropertyValue('--accent')}"><small>${ch.dataset.num}</small><b>${ch.dataset.title}</b><span>${ch.dataset.level}</span></a>`).join('');
+document.getElementById('jRecap').innerHTML = [...document.querySelectorAll('section.chapter[data-level]')].map(ch => `<a href="#${ch.id}" style="--c:${{b:'var(--s-data)',i:'var(--s-cloud)',a:'var(--s-ai)'}[ch.dataset.accent]||'var(--brand-ink)'}"><small>${ch.dataset.num}</small><b>${ch.dataset.title}</b><span>${ch.dataset.level}</span></a>`).join('');
 document.getElementById('glossList').innerHTML = Object.values(TERMS).sort((a, b) => a[0].localeCompare(b[0])).map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 })();
 </script>
 <script type="module" src="../shared/listen.js"></script>
+<script type="module">
+import { toggleTheme } from '../shared/theme.js';
+document.getElementById('bTheme').addEventListener('click', toggleTheme);
+</script>
 </body>
 </html>

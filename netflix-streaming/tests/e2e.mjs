@@ -106,7 +106,7 @@ console.log('Mobile 390×800');
   check(tgt.y < card.y, 'camera target sits above the caption');
   await p.click('#bNext'); await settle(p);
   check(await stopNum(p) === 2, 'Next on mobile');
-  const btns = await p.evaluate(() => [...document.querySelectorAll('.bar button,.ctrl button:not(#rail button)')].map(b => b.getBoundingClientRect()).filter(r => r.width < 40 || r.height < 40).length);
+  const btns = await p.evaluate(() => [...document.querySelectorAll('.bar button,.ctrl button:not(#rail button)')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.getBoundingClientRect()).filter(r => r.width < 40 || r.height < 40).length);
   check(btns === 0, 'header and nav buttons ≥ 40px');
   check(p.errors.length === 0, 'no console errors');
 }
