@@ -212,7 +212,7 @@ function renderCard(s, instant) {
     <p class="eyebrow"><span class="n">${String(s.id).padStart(2, '0')}</span><span>/ ${STOPS.length}</span> · ${esc(s.eyebrow)}</p>
     <h2 class="title" id="cardTitle">${esc(s.title)}</h2>
     <div class="blocks">
-      <div class="main" style="order:${o1 === 'main' ? 0 : 1}">${s.lines.map(l => `<p class="ln t">${charSpans(l)}</p>`).join('')}<div class="scene" id="sceneUi"></div></div>
+      <div class="main" style="order:${o1 === 'main' ? 0 : 1}">${s.lines.map(l => `<p class="ln t">${charSpans(l)}</p>`).join('')}${s.id === 1 ? '<p class="note">Scroll, swipe, drag, use the arrow keys or press Next.</p>' : ''}<div class="scene" id="sceneUi"></div></div>
       <section class="dcb k-${s.tint}" style="order:${o1 === 'dc' ? 0 : 1}" aria-label="Data-center role">
         <p class="dch"><span class="lab">Data-center role</span><span class="badge">📍 ${esc(BADGES[s.dc.badge])}</span></p>
         <p class="t">${charSpans(s.dc.text)}</p>${table}

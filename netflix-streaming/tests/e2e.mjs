@@ -44,7 +44,8 @@ console.log('Desktop 1280×760');
   await p.click('#bDc'); await p.waitForTimeout(600);
   check(await p.evaluate(() => document.documentElement.classList.contains('dcview')), 'Data-center view toggles on');
   check(await p.evaluate(() => getComputedStyle(document.querySelector('.dcb')).order === '0' && getComputedStyle(document.querySelector('#card .main')).order === '1'), 'DC block leads the caption');
-  check(await p.evaluate(() => getComputedStyle(document.querySelector('.zdc')).opacity) === '1', 'zones show infrastructure labels');
+  // the labels fade in, so wait for the fade to finish
+  check(await p.waitForFunction(() => getComputedStyle(document.querySelector('.zdc')).opacity === '1', null, { timeout: 5000 }).then(() => true, () => false), 'zones show infrastructure labels');
   await p.click('#bDc');
   // scene: failover
   await p.click('#failBtn');

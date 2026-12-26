@@ -107,12 +107,12 @@ export const STOPS = [
     cam: { x: 2040, y: 1340, zoom: 1 }, site: 'home', tint: 'req',
     active: ['*'], wires: ['homeIsp', 'ispAws', 'ispHome', 's3Ix', 'ixIsp', 'originIx'],
     lines: [
-      'In a second or two, your TV talks to the cloud, gets permission, and starts pulling video from a box that is probably inside your own internet provider.',
-      'Fly through it stop by stop: scroll, swipe, drag, use the arrow keys, or press Next.',
-      'Watch the moving dots: each colour is a different kind of traffic, named in the legend.'
+      'Within a second or two, the cloud says yes and video flows, probably from a box inside your internet provider.',
+      'Follow the journey stop by stop, from your sofa to the cloud and back.',
+      'Each colour of moving dot is a different kind of traffic.'
     ],
     chips: ['req', 'video', 'fill', 'live'],
-    dc: { badge: 'device', text: 'Five kinds of physical place are involved: your device, your ISP’s site, internet exchanges, AWS regions, and Netflix’s Open Connect network linking them.' },
+    dc: { badge: 'device', text: 'Five kinds of place: your device, your ISP’s site, internet exchanges, AWS regions, and Netflix’s Open Connect network linking them.' },
     src: ['ocaPdf']
   },
   {
@@ -125,7 +125,7 @@ export const STOPS = [
       'The data plane (teal) is the video itself, served by Netflix’s own Open Connect network.'
     ],
     chips: ['req', 'video'],
-    dc: { badge: 'aws', text: 'Since early 2016 Netflix has run no data centers of its own for streaming. Compute lives in AWS regions; video lives on Netflix-built appliances inside ISPs and exchanges.' },
+    dc: { badge: 'aws', text: 'Since early 2016 Netflix has no streaming data centers of its own. Compute lives in AWS; video lives on Netflix-built appliances in ISPs and exchanges.' },
     src: ['migration', 'ocaPdf']
   },
   {
@@ -133,12 +133,12 @@ export const STOPS = [
     cam: { x: 540, y: 1920, zoom: 4.2 }, site: 'home', tint: 'req', scene: 'device',
     active: ['home'], wires: [],
     lines: [
-      'Before asking for anything, the app knows what your device can do: resolution, HDR, and codecs such as AV1, HEVC or AVC.',
-      'Video is protected by DRM. The app will need a licence for the device’s DRM system (Widevine, PlayReady or FairPlay).',
-      'Its adaptive-bitrate (ABR) player keeps a buffer of video and picks a quality to match your connection.'
+      'The app knows what your device can do: resolution, HDR, and codecs such as AV1, HEVC or AVC.',
+      'Video is protected, so the app needs a licence for the device’s DRM system (Widevine, PlayReady or FairPlay).',
+      'Its adaptive-bitrate (ABR) player buffers video and picks a quality to match your connection.'
     ],
     chips: ['req'],
-    dc: { badge: 'device', text: 'The device is the outermost edge. It pulls its menus, artwork and settings from AWS. No video has moved yet.' },
+    dc: { badge: 'device', text: 'The device is the outermost edge. It pulls menus, artwork and settings from AWS; no video has moved yet.' },
     src: ['ocaPdf']
   },
   {
@@ -151,7 +151,7 @@ export const STOPS = [
       'DNS decides which AWS region answers you.'
     ],
     chips: ['req'],
-    dc: { badge: 'aws', text: 'Netflix runs active-active across AWS regions: members are routed by DNS to a nearby region, and any healthy region can serve any member.' },
+    dc: { badge: 'aws', text: 'Netflix runs active-active across AWS regions: DNS routes members to a nearby one, and any healthy region can serve any member.' },
     src: ['activeAct']
   },
   {
@@ -160,11 +160,11 @@ export const STOPS = [
     active: ['aws'], wires: ['ispAws', 'zuulSvc'],
     lines: [
       'Every request first meets Zuul, Netflix’s edge gateway.',
-      'It routes requests to the right service, applies security checks, and can shed less important load to protect the services behind it.',
-      'It can also send traffic to another region. Try it: fail a region below.'
+      'It routes requests to the right service, applies security checks, and can shed less important load to protect them.',
+      'It can also send traffic to another region: fail one below.'
     ],
     chips: ['req'],
-    dc: { badge: 'aws', text: 'Zuul fronts all of Netflix’s edge services in each region. In a region-wide outage, tools override DNS and move members to a healthy region.' },
+    dc: { badge: 'aws', text: 'Zuul fronts all of Netflix’s edge services in each region. In a region-wide outage, tools override DNS to move members to a healthy one.' },
     src: ['zuul2', 'activeAct', 'shedding']
   },
   {
@@ -172,12 +172,12 @@ export const STOPS = [
     cam: { x: 2060, y: 600, zoom: 2.05 }, site: 'aws', tint: 'req',
     active: ['aws'], wires: ['zuulSvc', 'svcData'],
     lines: [
-      'Behind Zuul, many small services each do one job: entitlement, profiles, playback, licensing, recommendations, billing.',
+      'Behind Zuul, many small services do one job each: entitlement, profiles, playback, licensing, recommendations, billing.',
       'Data lives in EVCache (a fast cache), Cassandra (a database) and Keystone, the Kafka-based event pipeline.',
-      'Titus runs the containers, Spinnaker ships new code, and Chaos Monkey randomly switches servers off to prove the system survives.'
+      'Titus runs containers, Spinnaker ships code, and Chaos Monkey randomly switches servers off to prove the system survives.'
     ],
     chips: ['req'],
-    dc: { badge: 'aws', text: 'Services spread across availability zones, and data is copied between regions, so losing one building or one region does not lose member data.' },
+    dc: { badge: 'aws', text: 'Services spread across availability zones and data is copied between regions, so losing a building or region does not lose member data.' },
     src: ['migration', 'activeAct', 'simian']
   },
   {
@@ -185,12 +185,12 @@ export const STOPS = [
     cam: { x: 1900, y: 1000, zoom: 1.55 }, site: 'aws', tint: 'req',
     active: ['aws', 'ix', 'isp', 'home'], wires: ['report', 'reportIx', 'manifest'],
     lines: [
-      'The playback service checks your account and licensing, then works out which files you need.',
-      'The steering service picks healthy, nearby Open Connect Appliances (OCAs) that hold those files.',
+      'The playback service checks your account and licensing, then picks the files you need.',
+      'The steering service finds healthy, nearby Open Connect Appliances (OCAs) that hold them.',
       'Your device gets back a manifest, a ranked list of OCA URLs and a licence.'
     ],
     chips: ['req'],
-    dc: { badge: 'aws', text: 'The decision runs in AWS, using data from the edge: every OCA reports its health, the routes it has learned and the files it stores to the control plane in AWS.' },
+    dc: { badge: 'aws', text: 'The decision runs in AWS, where every OCA reports its health, the routes it has learned and the files it stores.' },
     src: ['ocaPdf', 'apnic']
   },
   {
@@ -198,12 +198,12 @@ export const STOPS = [
     cam: { x: 3540, y: 620, zoom: 2.6 }, site: 'enc', tint: 'fill', scene: 'encode',
     active: ['enc', 'aws'], wires: ['encS3'],
     lines: [
-      'The studio master is split into chunks and shots, and encoded in parallel in the cloud on Cosmos, Netflix’s media platform.',
-      'Per-title encoding (2015) gave each title its own settings; per-shot encoding (2018) tunes every shot, judged by the VMAF quality score.',
-      'The result is a ladder of qualities in AV1, HEVC and AVC. AV1 film grain synthesis re-creates grain on your device instead of sending it.'
+      'The studio master is split into chunks and shots, encoded in parallel on Cosmos, Netflix’s cloud media platform.',
+      'Per-title encoding (2015) gave each title its own settings; per-shot encoding (2018) tunes every shot, judged by VMAF scores.',
+      'The result: a quality ladder in AV1, HEVC and AVC. AV1 re-creates film grain on your device.'
     ],
     chips: ['fill'],
-    dc: { badge: 'aws', text: 'Encoding is a burst workload on AWS EC2: it scales up for new releases and down when idle. Masters and finished files are stored in S3, the origin for the edge.' },
+    dc: { badge: 'aws', text: 'Encoding on AWS EC2 scales up for new releases and down when idle. Masters and finished files sit in S3, the origin for the edge.' },
     src: ['cosmos', 'perTitle', 'dynOpt', 'filmGrain', 'migration', 'fill']
   },
   {
@@ -212,11 +212,11 @@ export const STOPS = [
     active: ['aws', 'enc', 'ix', 'isp'], wires: ['encS3', 's3Ix', 'ixIsp', 'ocaPeer'],
     lines: [
       'Netflix predicts what members will watch, and when.',
-      'In off-peak “fill windows” it copies tomorrow’s popular titles to OCAs: the catalogue to storage OCAs at internet exchanges, the most popular titles to OCAs inside ISPs.',
+      'In off-peak “fill windows” it copies the catalogue to exchanges’ storage OCAs, and the most popular titles to ISPs’ OCAs.',
       'OCAs can also fill from each other, saving backbone traffic.'
     ],
     chips: ['fill'],
-    dc: { badge: 'backbone', text: 'Files move from the S3 origin in AWS over Netflix’s backbone to exchange sites, then out to ISP sites, mostly at night when networks are quiet.' },
+    dc: { badge: 'backbone', text: 'Files move from S3 in AWS over Netflix’s backbone to exchange sites, then to ISP sites, mostly at night when networks are quiet.' },
     src: ['fill', 'ocaPdf', 'placement']
   },
   {
@@ -225,11 +225,11 @@ export const STOPS = [
     active: ['isp'], wires: ['ocaPeer'],
     lines: [
       'An Open Connect Appliance is a Netflix-built server, given free to qualifying ISPs.',
-      'It runs FreeBSD and the NGINX web server on bare metal. It stores video files and serves them over HTTPS, and nothing else: no member data.',
+      'It runs FreeBSD and NGINX on bare metal. It only stores and serves video files, over HTTPS: no member data.',
       'Netflix lists its current storage appliance at around 200 Gbps and up to 120 TB.'
     ],
     chips: ['video'],
-    dc: { badge: 'isp', text: 'The ISP’s building becomes Netflix’s video data center. Netflix supplies the hardware; the ISP supplies space, power and connectivity, and saves upstream traffic.' },
+    dc: { badge: 'isp', text: 'The ISP’s building becomes Netflix’s video data center. The ISP supplies space, power and connectivity, and saves upstream traffic.' },
     src: ['ocaAppl', 'ocaPdf']
   },
   {
@@ -239,7 +239,7 @@ export const STOPS = [
     lines: [
       'The player fetches short segments from the top-ranked OCA.',
       'If your connection slows, ABR steps down the quality ladder; when it recovers, it steps back up.',
-      'If an OCA fails, the player moves to the next URL on its list. Try both buttons.'
+      'If an OCA fails, the player moves to the next URL on its list.'
     ],
     chips: ['video', 'req'],
     dc: { badge: 'isp', text: 'Open Connect serves 100% of Netflix’s video traffic, not AWS. Playback quality data flows back to AWS to improve steering.' },
@@ -251,11 +251,11 @@ export const STOPS = [
     active: ['live', 'ix', 'isp', 'home'], wires: ['venueEnc', 'encOrigin', 'originIx', 'liveIxIsp', 'liveIspHom'],
     lines: [
       'Netflix’s first live show was in 2023: Chris Rock’s Selective Outrage.',
-      'The venue feed is encoded in real time in the cloud. A custom Live Origin passes segments to Open Connect.',
+      'The venue feed is encoded in real time in AWS. A custom Live Origin passes segments to Open Connect.',
       'Tyson vs. Paul in November 2024 peaked at 65 million concurrent streams.'
     ],
     chips: ['live'],
-    dc: { badge: 'aws', text: 'Live can’t be pre-filled. Encoding runs in AWS in real time; the Live Origin, on EC2, feeds top-tier Open Connect caches, which pass segments down as viewers ask for them.' },
+    dc: { badge: 'aws', text: 'Live can’t be pre-filled. The Live Origin, on EC2, feeds top-tier Open Connect caches, which pass segments down as viewers ask for them.' },
     src: ['live1', 'liveOrigin']
   },
   {
@@ -264,11 +264,11 @@ export const STOPS = [
     active: ['time'], wires: [],
     lines: [
       '2007: streaming begins, from Netflix’s own data centers.',
-      '2008: a major database corruption stops DVD shipping for three days, and the move to the cloud begins. Services are rebuilt cloud-native on AWS.',
+      '2008: database corruption stops DVD shipping for three days. The move to AWS begins, with services rebuilt cloud-native.',
       '2011: Chaos Monkey goes public. 2012: Open Connect is announced.'
     ],
     chips: ['req'],
-    dc: { badge: 'aws', text: 'A big relational database in one owned facility was a single point of failure. Netflix chose horizontally scalable cloud services over growing its own data centers.' },
+    dc: { badge: 'aws', text: 'One big relational database in one owned facility was a single point of failure. Netflix chose scalable cloud services over growing its own data centers.' },
     src: ['migration', 'simian', 'oc2012', 'ocaPdf']
   },
   {
@@ -276,12 +276,12 @@ export const STOPS = [
     cam: { x: 3060, y: 2450, zoom: 2 }, site: 'time', tint: 'fill', scene: 'timeline',
     active: ['time'], wires: [],
     lines: [
-      '2015: per-title encoding. January 2016: the last data center is shut down, and Netflix reaches 190 countries.',
+      '2015: per-title encoding. January 2016: the last data center shuts down, and Netflix reaches 190 countries.',
       '2018: per-shot encoding. 2020: AV1 on Android.',
       '2023: the first live show. 2024–25: live at scale.'
     ],
     chips: ['fill', 'live'],
-    dc: { badge: 'backbone', text: 'The end state is hybrid: rented, elastic compute in AWS for logic and encoding, plus owned, purpose-built hardware at the network edge for the bytes.' },
+    dc: { badge: 'backbone', text: 'The end state is hybrid: rented, elastic AWS compute for logic and encoding, plus owned, purpose-built hardware at the network edge for the bytes.' },
     src: ['perTitle', 'migration', 'global', 'dynOpt', 'av1Android', 'live1', 'liveOrigin']
   },
   {
@@ -291,7 +291,7 @@ export const STOPS = [
     lines: [
       'Brains in the cloud: AWS decides who you are, what you may watch and where to get it.',
       'Bytes at the edge: Open Connect boxes near you send the video.',
-      'Prepared in advance: titles are encoded and pre-positioned overnight; only live is made on the fly.'
+      'Prepared in advance: titles are encoded and positioned overnight; only live is made on the fly.'
     ],
     chips: ['req', 'video', 'fill', 'live'],
     dc: { badge: 'aws', text: 'Where it runs, from the device to AWS regions to internet exchanges to ISP sites:', table: [
