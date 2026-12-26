@@ -107,3 +107,10 @@
 .ess .chapter:not(.ess-open) .section{padding-block:18px;min-height:0}
 @media (max-width:900px){.ess-btn .t{display:none}.mag .ess-btn{width:44px;padding:0}}
 @media (max-width:640px){.mag .ess-btn{width:40px}.mag :is(.menu-btn,.map-btn){width:40px;padding:0;font-size:0;gap:0}}
+
+/* Speed: chapters off screen are not laid out until they come near (the sources section always is). The heights are typical ones, replaced by the real
+   height once seen. shared/anchors.js keeps links exact. Print and no-JavaScript pages lay everything out. */
+@media screen and (scripting:enabled){
+  .mag .chapter:not(#end,#finale){content-visibility:auto;contain-intrinsic-height:auto 6100px}
+  .mag.ess .chapter:not(.ess-open,#end,#finale){contain-intrinsic-height:auto 2150px}
+}
