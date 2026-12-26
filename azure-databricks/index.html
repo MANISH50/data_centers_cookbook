@@ -513,7 +513,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
 .uc-tree li{margin:2px 0}
 .uc-tree button{border:0;background:transparent;color:#e6edf3;padding:6px 8px;border-radius:8px;width:100%;text-align:left;display:flex;gap:8px;align-items:center;font:inherit;min-height:34px}
 .uc-tree button:hover{background:var(--night-3)}
-.uc-tree button[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 30%,var(--night-3))}
+.uc-tree button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 30%,var(--night-3))}
 .uc-tree .d1{padding-left:18px}.uc-tree .d2{padding-left:36px}
 .uc-tree .lock{margin-left:auto;font-size:.8rem}
 .uc-tree .no{color:#6e7681}
@@ -658,7 +658,7 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
 
 <main id="top">
 <section class="hero cover" id="cover" data-accent="0">
-  <img src="images/cover-lg.jpg" srcset="images/cover-sm.jpg 960w, images/cover-lg.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="A wooden house on stilts standing in the calm water of a lake" fetchpriority="high">
+  <img fetchpriority="high" src="images/cover-lg.jpg" srcset="images/cover-sm.jpg 960w, images/cover-lg.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="A wooden house on stilts standing in the calm water of a lake" fetchpriority="high">
   <div class="hero-in">
     <span class="kicker">An interactive magazine · 21 chapters · About 2 hours</span>
     <h1>Inside the <em>Lakehouse</em></h1>
@@ -676,10 +676,10 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
   </div>
   <div class="wrap" style="margin-top:44px">
     <div class="cards reveal">
-      <div class="card2"><div class="ic">🧭</div><h4>Pick your track</h4><p>Chapters are marked <b>Beginner</b>, <b>Intermediate</b> or <b>Advanced</b>. Start anywhere on the map below.</p></div>
-      <div class="card2"><div class="ic">🖱️</div><h4>Play with it</h4><p>Run a Spark job, travel back in time on a Delta table, fix a skewed join, and price a cluster.</p></div>
-      <div class="card2"><div class="ic">🏭</div><h4>See inside</h4><p>Look for the dark <b>Inside the data center</b> panel: the servers, cables, power and heat behind each idea.</p></div>
-      <div class="card2"><div class="ic">📋</div><h4>Copy real code</h4><p>Short PySpark, SQL and YAML examples, with a Copy button, checked against current docs.</p></div>
+      <div class="card2"><div class="ic">🧭</div><h4 aria-level="2">Pick your track</h4><p>Chapters are marked <b>Beginner</b>, <b>Intermediate</b> or <b>Advanced</b>. Start anywhere on the map below.</p></div>
+      <div class="card2"><div class="ic">🖱️</div><h4 aria-level="2">Play with it</h4><p>Run a Spark job, travel back in time on a Delta table, fix a skewed join, and price a cluster.</p></div>
+      <div class="card2"><div class="ic">🏭</div><h4 aria-level="2">See inside</h4><p>Look for the dark <b>Inside the data center</b> panel: the servers, cables, power and heat behind each idea.</p></div>
+      <div class="card2"><div class="ic">📋</div><h4 aria-level="2">Copy real code</h4><p>Short PySpark, SQL and YAML examples, with a Copy button, checked against current docs.</p></div>
     </div>
   </div>
 </section>
@@ -690,16 +690,16 @@ table.cmp td:first-child{font-weight:700;color:#fff;white-space:nowrap}
     <h2 class="reveal" style="color:#fff">From first notebook to architect</h2>
     <p class="reveal" style="max-width:40rem;color:#9fb3c8">Follow the tracks in order, or jump straight to what you need. Tap any stop.</p>
     <div class="path reveal" style="margin-top:24px">
-      <div class="track" data-accent="b"><h4>🌱 Beginner</h4><p>What it is, how it's built, and how Spark thinks.</p><ol>
+      <div class="track" data-accent="b"><h4 aria-level="3">🌱 Beginner</h4><p>What it is, how it's built, and how Spark thinks.</p><ol>
         <li><a href="#ch1"><small>01</small>What is Databricks?</a></li><li><a href="#ch2"><small>02</small>Lake, warehouse, lakehouse</a></li>
         <li><a href="#ch3"><small>03</small>The architecture</a></li><li><a href="#ch4"><small>04</small>Its neighbours in Azure</a></li>
         <li><a href="#ch5"><small>05</small>Compute: choosing your engine</a></li><li><a href="#ch6"><small>06</small>Spark basics</a></li></ol></div>
-      <div class="track" data-accent="i"><h4>🌿 Intermediate</h4><p>Build reliable pipelines and govern your data.</p><ol>
+      <div class="track" data-accent="i"><h4 aria-level="3">🌿 Intermediate</h4><p>Build reliable pipelines and govern your data.</p><ol>
         <li><a href="#ch7"><small>07</small>Delta Lake</a></li><li><a href="#ch8"><small>08</small>Medallion architecture</a></li>
         <li><a href="#ch9"><small>09</small>Getting data in</a></li><li><a href="#ch10"><small>10</small>Building pipelines</a></li>
         <li><a href="#ch11"><small>11</small>Structured Streaming</a></li><li><a href="#ch12"><small>12</small>Orchestration</a></li>
         <li><a href="#ch13"><small>13</small>Unity Catalog</a></li><li><a href="#ch14"><small>14</small>SQL and dashboards</a></li></ol></div>
-      <div class="track" data-accent="a"><h4>🌳 Advanced</h4><p>Make it fast, cheap, secure, automated, and architect-ready.</p><ol>
+      <div class="track" data-accent="a"><h4 aria-level="3">🌳 Advanced</h4><p>Make it fast, cheap, secure, automated, and architect-ready.</p><ol>
         <li><a href="#ch15"><small>15</small>Performance tuning</a></li><li><a href="#ch16"><small>16</small>Cost control</a></li>
         <li><a href="#ch17"><small>17</small>Security and networking</a></li><li><a href="#ch18"><small>18</small>DevOps and CI/CD</a></li>
         <li><a href="#ch19"><small>19</small>ML and AI, briefly</a></li><li><a href="#ch20"><small>20</small>Reference architectures</a></li>
@@ -842,9 +842,9 @@ orders = spark.read.table(<span class="s">"main.sales.orders"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="lh-trio reveal">
-        <div class="lh-card"><span class="lh-ic">🏬</span><h4><button class="term" data-t="warehouse">Data warehouse</button></h4><p>A shop with neat, labelled shelves. Data is cleaned and shaped <i>before</i> it goes in, so reports are fast and trusted.</p><ul><li>✅ Fast, reliable SQL</li><li>❌ Expensive storage</li><li>❌ Struggles with images, logs, free text</li></ul></div>
-        <div class="lh-card"><span class="lh-ic">🏞️</span><h4><button class="term" data-t="data lake">Data lake</button></h4><p>A huge lake for any file: CSV, JSON, images, logs. Cheap and flexible, but easily becomes a swamp.</p><ul><li>✅ Cheap, any kind of data</li><li>✅ Great for AI</li><li>❌ No safe updates, hard to trust</li></ul></div>
-        <div class="lh-card hl"><span class="lh-ic">🏡</span><h4><button class="term" data-t="lakehouse">Lakehouse</button></h4><p>Keep cheap, open files on the lake, then add a "house": transactions, tables, permissions and speed.</p><ul><li>✅ One copy for BI <i>and</i> AI</li><li>✅ Open file formats</li><li>✅ Reliable updates and governance</li></ul></div>
+        <div class="lh-card"><span class="lh-ic">🏬</span><h4 aria-level="3"><button class="term" data-t="warehouse">Data warehouse</button></h4><p>A shop with neat, labelled shelves. Data is cleaned and shaped <i>before</i> it goes in, so reports are fast and trusted.</p><ul><li>✅ Fast, reliable SQL</li><li>❌ Expensive storage</li><li>❌ Struggles with images, logs, free text</li></ul></div>
+        <div class="lh-card"><span class="lh-ic">🏞️</span><h4 aria-level="3"><button class="term" data-t="data lake">Data lake</button></h4><p>A huge lake for any file: CSV, JSON, images, logs. Cheap and flexible, but easily becomes a swamp.</p><ul><li>✅ Cheap, any kind of data</li><li>✅ Great for AI</li><li>❌ No safe updates, hard to trust</li></ul></div>
+        <div class="lh-card hl"><span class="lh-ic">🏡</span><h4 aria-level="3"><button class="term" data-t="lakehouse">Lakehouse</button></h4><p>Keep cheap, open files on the lake, then add a "house": transactions, tables, permissions and speed.</p><ul><li>✅ One copy for BI <i>and</i> AI</li><li>✅ Open file formats</li><li>✅ Reliable updates and governance</li></ul></div>
       </div>
     </div>
   </div>
@@ -1159,11 +1159,11 @@ orders = spark.read.table(<span class="s">"main.sales.orders"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">⚡</div><h4><button class="term" data-t="serverless">Serverless</button></h4><p>For notebooks, jobs and pipelines. Starts in seconds, scales itself, and Databricks manages the machines. You pay DBUs only.</p></div>
-        <div class="card2"><div class="ic">🧑‍🍳</div><h4>All-purpose (classic)</h4><p>A <button class="term" data-t="cluster">cluster</button> you create for interactive work, shared by a team or dedicated to one person. You pick VM sizes, libraries and settings.</p></div>
-        <div class="card2"><div class="ic">🗓️</div><h4>Jobs compute (classic)</h4><p>Created for one job run and shut down when it ends. Cheaper DBU rate than all-purpose; ideal for scheduled pipelines.</p></div>
-        <div class="card2"><div class="ic">📊</div><h4><button class="term" data-t="sql warehouse">SQL warehouses</button></h4><p>Built for SQL and dashboards. Serverless (starts in seconds) or classic. <button class="term" data-t="photon">Photon</button> is always on.</p></div>
-        <div class="card2"><div class="ic">🏊</div><h4>Instance pools</h4><p>A few idle VMs kept warm, so classic clusters start faster.</p></div>
+        <div class="card2"><div class="ic">⚡</div><h4 aria-level="3"><button class="term" data-t="serverless">Serverless</button></h4><p>For notebooks, jobs and pipelines. Starts in seconds, scales itself, and Databricks manages the machines. You pay DBUs only.</p></div>
+        <div class="card2"><div class="ic">🧑‍🍳</div><h4 aria-level="3">All-purpose (classic)</h4><p>A <button class="term" data-t="cluster">cluster</button> you create for interactive work, shared by a team or dedicated to one person. You pick VM sizes, libraries and settings.</p></div>
+        <div class="card2"><div class="ic">🗓️</div><h4 aria-level="3">Jobs compute (classic)</h4><p>Created for one job run and shut down when it ends. Cheaper DBU rate than all-purpose; ideal for scheduled pipelines.</p></div>
+        <div class="card2"><div class="ic">📊</div><h4 aria-level="3"><button class="term" data-t="sql warehouse">SQL warehouses</button></h4><p>Built for SQL and dashboards. Serverless (starts in seconds) or classic. <button class="term" data-t="photon">Photon</button> is always on.</p></div>
+        <div class="card2"><div class="ic">🏊</div><h4 aria-level="3">Instance pools</h4><p>A few idle VMs kept warm, so classic clusters start faster.</p></div>
       </div>
     </div>
   </div>
@@ -1275,10 +1275,10 @@ orders = spark.read.table(<span class="s">"main.sales.orders"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🍕</div><h4><button class="term" data-t="partition">Partitions</button></h4><p>Your data is cut into slices, so different cores can work on different slices at once.</p></div>
-        <div class="card2"><div class="ic">🧾</div><h4><button class="term" data-t="task">Tasks</button></h4><p>One task = one slice processed by one executor core. A 2-core executor runs 2 tasks at once.</p></div>
-        <div class="card2"><div class="ic">📝</div><h4><button class="term" data-t="transformation">Transformations</button></h4><p><code>filter</code>, <code>select</code>, <code>join</code>, <code>groupBy</code>: recipe steps that describe the work but do nothing yet.</p></div>
-        <div class="card2"><div class="ic">🔔</div><h4><button class="term" data-t="action">Actions</button></h4><p><code>count</code>, <code>show</code>, <code>write</code>: "Service!" Now Spark starts cooking.</p></div>
+        <div class="card2"><div class="ic">🍕</div><h4 aria-level="3"><button class="term" data-t="partition">Partitions</button></h4><p>Your data is cut into slices, so different cores can work on different slices at once.</p></div>
+        <div class="card2"><div class="ic">🧾</div><h4 aria-level="3"><button class="term" data-t="task">Tasks</button></h4><p>One task = one slice processed by one executor core. A 2-core executor runs 2 tasks at once.</p></div>
+        <div class="card2"><div class="ic">📝</div><h4 aria-level="3"><button class="term" data-t="transformation">Transformations</button></h4><p><code>filter</code>, <code>select</code>, <code>join</code>, <code>groupBy</code>: recipe steps that describe the work but do nothing yet.</p></div>
+        <div class="card2"><div class="ic">🔔</div><h4 aria-level="3"><button class="term" data-t="action">Actions</button></h4><p><code>count</code>, <code>show</code>, <code>write</code>: "Service!" Now Spark starts cooking.</p></div>
       </div>
     </div>
   </div>
@@ -1407,10 +1407,10 @@ by_city.show()      <span class="c"># ACTION: now it runs</span>
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🏦</div><h4><button class="term" data-t="acid">ACID transactions</button></h4><p>Every write fully succeeds or leaves no trace, like a bank transfer. Readers always see a complete version.</p></div>
-        <div class="card2"><div class="ic">🛡️</div><h4>Schema enforcement</h4><p>Delta refuses a text value in a number column. You can allow new columns on purpose with schema evolution.</p></div>
-        <div class="card2"><div class="ic">⏪</div><h4><button class="term" data-t="time travel">Time travel</button></h4><p>Query the table as it was at version 12, or last Tuesday. Undo a bad load with <code>RESTORE</code>.</p></div>
-        <div class="card2"><div class="ic">🔀</div><h4><button class="term" data-t="merge">MERGE</button></h4><p>Update matching rows and insert new ones, in one safe step. The workhorse of change data.</p></div>
+        <div class="card2"><div class="ic">🏦</div><h4 aria-level="3"><button class="term" data-t="acid">ACID transactions</button></h4><p>Every write fully succeeds or leaves no trace, like a bank transfer. Readers always see a complete version.</p></div>
+        <div class="card2"><div class="ic">🛡️</div><h4 aria-level="3">Schema enforcement</h4><p>Delta refuses a text value in a number column. You can allow new columns on purpose with schema evolution.</p></div>
+        <div class="card2"><div class="ic">⏪</div><h4 aria-level="3"><button class="term" data-t="time travel">Time travel</button></h4><p>Query the table as it was at version 12, or last Tuesday. Undo a bad load with <code>RESTORE</code>.</p></div>
+        <div class="card2"><div class="ic">🔀</div><h4 aria-level="3"><button class="term" data-t="merge">MERGE</button></h4><p>Update matching rows and insert new ones, in one safe step. The workhorse of change data.</p></div>
       </div>
     </div>
   </div>
@@ -1546,9 +1546,9 @@ by_city.show()      <span class="c"># ACTION: now it runs</span>
   <div class="section tight">
     <div class="wrap">
       <div class="med-trio reveal">
-        <div class="med b"><span>🥉</span><h4>Bronze: raw</h4><p>Data exactly as it arrived, from files, Kafka or Salesforce. Add only load time and source file name. It is your safety copy: you can always rebuild from here.</p><small>Who: data engineers</small></div>
-        <div class="med s"><span>🥈</span><h4>Silver: clean</h4><p>Duplicates removed, types fixed, bad rows filtered or quarantined, names standardised, tables joined. Detailed, trustworthy, still row-level.</p><small>Who: engineers, analysts, data scientists</small></div>
-        <div class="med g"><span>🥇</span><h4>Gold: ready</h4><p>Business-level tables: daily sales per city, customer lifetime value. Fewer tables, shaped for dashboards and decisions.</p><small>Who: business users, BI, apps</small></div>
+        <div class="med b"><span>🥉</span><h4 aria-level="3">Bronze: raw</h4><p>Data exactly as it arrived, from files, Kafka or Salesforce. Add only load time and source file name. It is your safety copy: you can always rebuild from here.</p><small>Who: data engineers</small></div>
+        <div class="med s"><span>🥈</span><h4 aria-level="3">Silver: clean</h4><p>Duplicates removed, types fixed, bad rows filtered or quarantined, names standardised, tables joined. Detailed, trustworthy, still row-level.</p><small>Who: engineers, analysts, data scientists</small></div>
+        <div class="med g"><span>🥇</span><h4 aria-level="3">Gold: ready</h4><p>Business-level tables: daily sales per city, customer lifetime value. Fewer tables, shaped for dashboards and decisions.</p><small>Who: business users, BI, apps</small></div>
       </div>
     </div>
   </div>
@@ -1652,10 +1652,10 @@ silver.write.mode(<span class="s">"overwrite"</span>).saveAsTable(<span class="s
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">📂</div><h4><button class="term" data-t="auto loader">Auto Loader</button></h4><p>Loads each new file in a cloud storage folder exactly once. This streaming source, called <code>cloudFiles</code>, can infer and evolve the schema.</p></div>
-        <div class="card2"><div class="ic">📋</div><h4><button class="term" data-t="copy into">COPY INTO</button></h4><p>An idempotent SQL command that loads files into a Delta table. Run it again, and it skips files already loaded.</p></div>
-        <div class="card2"><div class="ic">🔌</div><h4><button class="term" data-t="lakeflow connect">Lakeflow Connect</button></h4><p>Managed connectors for databases (SQL Server, MySQL, PostgreSQL, using change data capture) and apps (Salesforce, Workday, HubSpot, Jira, SharePoint and more).</p></div>
-        <div class="card2"><div class="ic">📡</div><h4>Streams</h4><p>Kafka or Azure Event Hubs, read continuously with Structured Streaming (Chapter 11).</p></div>
+        <div class="card2"><div class="ic">📂</div><h4 aria-level="3"><button class="term" data-t="auto loader">Auto Loader</button></h4><p>Loads each new file in a cloud storage folder exactly once. This streaming source, called <code>cloudFiles</code>, can infer and evolve the schema.</p></div>
+        <div class="card2"><div class="ic">📋</div><h4 aria-level="3"><button class="term" data-t="copy into">COPY INTO</button></h4><p>An idempotent SQL command that loads files into a Delta table. Run it again, and it skips files already loaded.</p></div>
+        <div class="card2"><div class="ic">🔌</div><h4 aria-level="3"><button class="term" data-t="lakeflow connect">Lakeflow Connect</button></h4><p>Managed connectors for databases (SQL Server, MySQL, PostgreSQL, using change data capture) and apps (Salesforce, Workday, HubSpot, Jira, SharePoint and more).</p></div>
+        <div class="card2"><div class="ic">📡</div><h4 aria-level="3">Streams</h4><p>Kafka or Azure Event Hubs, read continuously with Structured Streaming (Chapter 11).</p></div>
       </div>
     </div>
   </div>
@@ -1772,10 +1772,10 @@ silver.write.mode(<span class="s">"overwrite"</span>).saveAsTable(<span class="s
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🌊</div><h4><button class="term" data-t="streaming table">Streaming table</button></h4><p>Grows as new data arrives, processing each record once. Perfect for bronze and silver.</p></div>
-        <div class="card2"><div class="ic">🪞</div><h4><button class="term" data-t="materialized view">Materialized view</button></h4><p>A saved query result the pipeline keeps up to date, recomputing only what changed where it can. Perfect for gold.</p></div>
-        <div class="card2"><div class="ic">✅</div><h4><button class="term" data-t="expectation">Expectations</button></h4><p>Data-quality rules on each row: keep and count bad rows, drop them, or stop the pipeline.</p></div>
-        <div class="card2"><div class="ic">⏱️</div><h4>Triggered or continuous</h4><p>Run on a schedule and stop (batch), or keep running and process data within seconds (streaming).</p></div>
+        <div class="card2"><div class="ic">🌊</div><h4 aria-level="3"><button class="term" data-t="streaming table">Streaming table</button></h4><p>Grows as new data arrives, processing each record once. Perfect for bronze and silver.</p></div>
+        <div class="card2"><div class="ic">🪞</div><h4 aria-level="3"><button class="term" data-t="materialized view">Materialized view</button></h4><p>A saved query result the pipeline keeps up to date, recomputing only what changed where it can. Perfect for gold.</p></div>
+        <div class="card2"><div class="ic">✅</div><h4 aria-level="3"><button class="term" data-t="expectation">Expectations</button></h4><p>Data-quality rules on each row: keep and count bad rows, drop them, or stop the pipeline.</p></div>
+        <div class="card2"><div class="ic">⏱️</div><h4 aria-level="3">Triggered or continuous</h4><p>Run on a schedule and stop (batch), or keep running and process data within seconds (streaming).</p></div>
       </div>
     </div>
   </div>
@@ -2033,10 +2033,10 @@ rides = spark.readStream.table(<span class="s">"main.bronze.ride_events"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🧩</div><h4>Tasks</h4><p>Notebooks, Python scripts, SQL, pipelines, dbt, even another job. Each task can run on its own compute.</p></div>
-        <div class="card2"><div class="ic">🔀</div><h4>Control flow</h4><p>Dependencies, <b>if/else</b> branches and <b>for each</b> loops, built in the visual editor or as code.</p></div>
-        <div class="card2"><div class="ic">⏰</div><h4>Triggers</h4><p>Time-based schedules, or event-based: when new files arrive, when a table is updated, or continuously.</p></div>
-        <div class="card2"><div class="ic">🔁</div><h4>Retries and repair</h4><p>Retry a flaky task automatically, or "repair" a failed run by rerunning only the failed tasks and their dependents.</p></div>
+        <div class="card2"><div class="ic">🧩</div><h4 aria-level="3">Tasks</h4><p>Notebooks, Python scripts, SQL, pipelines, dbt, even another job. Each task can run on its own compute.</p></div>
+        <div class="card2"><div class="ic">🔀</div><h4 aria-level="3">Control flow</h4><p>Dependencies, <b>if/else</b> branches and <b>for each</b> loops, built in the visual editor or as code.</p></div>
+        <div class="card2"><div class="ic">⏰</div><h4 aria-level="3">Triggers</h4><p>Time-based schedules, or event-based: when new files arrive, when a table is updated, or continuously.</p></div>
+        <div class="card2"><div class="ic">🔁</div><h4 aria-level="3">Retries and repair</h4><p>Retry a flaky task automatically, or "repair" a failed run by rerunning only the failed tasks and their dependents.</p></div>
       </div>
     </div>
   </div>
@@ -2167,10 +2167,10 @@ rides = spark.readStream.table(<span class="s">"main.bronze.ride_events"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🗂️</div><h4><button class="term" data-t="metastore">Metastore</button></h4><p>The top container, one per region, attached to your workspaces so they all see the same data.</p></div>
-        <div class="card2"><div class="ic">📚</div><h4><button class="term" data-t="catalog">Catalogs</button> and schemas</h4><p>Catalogs often map to environments or business units (<code>prod</code>, <code>dev</code>); schemas to layers or domains (<code>gold</code>, <code>finance</code>).</p></div>
-        <div class="card2"><div class="ic">🔐</div><h4>Permissions</h4><p><button class="term" data-t="grant">GRANT</button> privileges to groups, not people. Row filters and column masks add finer control.</p></div>
-        <div class="card2"><div class="ic">🧬</div><h4><button class="term" data-t="lineage">Lineage</button> and audit</h4><p>See where each table came from and who uses it, automatically, down to the column.</p></div>
+        <div class="card2"><div class="ic">🗂️</div><h4 aria-level="3"><button class="term" data-t="metastore">Metastore</button></h4><p>The top container, one per region, attached to your workspaces so they all see the same data.</p></div>
+        <div class="card2"><div class="ic">📚</div><h4 aria-level="3"><button class="term" data-t="catalog">Catalogs</button> and schemas</h4><p>Catalogs often map to environments or business units (<code>prod</code>, <code>dev</code>); schemas to layers or domains (<code>gold</code>, <code>finance</code>).</p></div>
+        <div class="card2"><div class="ic">🔐</div><h4 aria-level="3">Permissions</h4><p><button class="term" data-t="grant">GRANT</button> privileges to groups, not people. Row filters and column masks add finer control.</p></div>
+        <div class="card2"><div class="ic">🧬</div><h4 aria-level="3"><button class="term" data-t="lineage">Lineage</button> and audit</h4><p>See where each table came from and who uses it, automatically, down to the column.</p></div>
       </div>
     </div>
   </div>
@@ -2183,7 +2183,7 @@ rides = spark.readStream.table(<span class="s">"main.bronze.ride_events"</span>)
         <button data-w="eng" aria-pressed="true">🛠️ Data engineers</button><button data-w="ana" aria-pressed="false">📊 Analysts</button><button data-w="fin" aria-pressed="false">💼 Finance</button><button data-w="job" aria-pressed="false">🤖 nightly-job (service principal)</button><button data-w="partner" aria-pressed="false">🤝 Partner (OpenSharing)</button>
       </div>
       <div class="uc-grid">
-        <ul class="uc-tree" id="ucTree" role="tree" aria-label="Catalog tree"></ul>
+        <ul class="uc-tree" id="ucTree" aria-label="Catalog tree"></ul>
         <div class="panel uc-info" aria-live="polite">
           <span class="kicker" id="ucPath"></span><h4 id="ucName"></h4>
           <p id="ucAccess" class="uc-access"></p>
@@ -2287,10 +2287,10 @@ rides = spark.readStream.table(<span class="s">"main.bronze.ride_events"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">⚡</div><h4>Serverless warehouse</h4><p>Microsoft's docs say it typically starts in <b>2 to 6 seconds</b>, and Intelligent Workload Management adds capacity when queries start queuing. Recommended for most workloads.</p></div>
-        <div class="card2"><div class="ic">🏗️</div><h4>Pro warehouse</h4><p>Photon and Predictive IO, but the compute runs in your Azure subscription. Slower to start.</p></div>
-        <div class="card2"><div class="ic">🧱</div><h4>Classic warehouse</h4><p>Photon only, compute in your subscription. The most basic option.</p></div>
-        <div class="card2"><div class="ic">📏</div><h4>Sizes</h4><p>T-shirt sizes from 2X-Small to 4X-Large. Bigger sizes speed up heavy queries; more clusters handle more users at once.</p></div>
+        <div class="card2"><div class="ic">⚡</div><h4 aria-level="3">Serverless warehouse</h4><p>Microsoft's docs say it typically starts in <b>2 to 6 seconds</b>, and Intelligent Workload Management adds capacity when queries start queuing. Recommended for most workloads.</p></div>
+        <div class="card2"><div class="ic">🏗️</div><h4 aria-level="3">Pro warehouse</h4><p>Photon and Predictive IO, but the compute runs in your Azure subscription. Slower to start.</p></div>
+        <div class="card2"><div class="ic">🧱</div><h4 aria-level="3">Classic warehouse</h4><p>Photon only, compute in your subscription. The most basic option.</p></div>
+        <div class="card2"><div class="ic">📏</div><h4 aria-level="3">Sizes</h4><p>T-shirt sizes from 2X-Small to 4X-Large. Bigger sizes speed up heavy queries; more clusters handle more users at once.</p></div>
       </div>
     </div>
   </div>
@@ -2399,10 +2399,10 @@ rides = spark.readStream.table(<span class="s">"main.bronze.ride_events"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🗃️</div><h4>Tiny files</h4><p>Opening a file has a fixed cost: 100,000 files of 1 MB each are far slower to read than 400 files of 250 MB. Compact with OPTIMIZE, or let predictive optimization do it.</p></div>
-        <div class="card2"><div class="ic">⚖️</div><h4><button class="term" data-t="skew">Data skew</button></h4><p>One key has most of the rows, so one task works for ages while the others sit idle. The stage waits for its slowest task.</p></div>
-        <div class="card2"><div class="ic">🔀</div><h4>Big shuffles</h4><p>Filter early, select only needed columns, and broadcast small tables to avoid moving big ones.</p></div>
-        <div class="card2"><div class="ic">💾</div><h4><button class="term" data-t="disk cache">Disk cache</button></h4><p>Workers with local SSDs keep copies of files they read, so repeated reads skip the network. On by default for suitable VM types.</p></div>
+        <div class="card2"><div class="ic">🗃️</div><h4 aria-level="3">Tiny files</h4><p>Opening a file has a fixed cost: 100,000 files of 1 MB each are far slower to read than 400 files of 250 MB. Compact with OPTIMIZE, or let predictive optimization do it.</p></div>
+        <div class="card2"><div class="ic">⚖️</div><h4 aria-level="3"><button class="term" data-t="skew">Data skew</button></h4><p>One key has most of the rows, so one task works for ages while the others sit idle. The stage waits for its slowest task.</p></div>
+        <div class="card2"><div class="ic">🔀</div><h4 aria-level="3">Big shuffles</h4><p>Filter early, select only needed columns, and broadcast small tables to avoid moving big ones.</p></div>
+        <div class="card2"><div class="ic">💾</div><h4 aria-level="3"><button class="term" data-t="disk cache">Disk cache</button></h4><p>Workers with local SSDs keep copies of files they read, so repeated reads skip the network. On by default for suitable VM types.</p></div>
       </div>
     </div>
   </div>
@@ -2683,10 +2683,10 @@ joined = orders_s.join(cust_s, [<span class="s">"customer_id"</span>, <span clas
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🪪</div><h4>Identity</h4><p>People sign in with <button class="term" data-t="entra">Microsoft Entra ID</button>; users and groups sync automatically. Jobs run as <b>service principals</b>, never as a person.</p></div>
-        <div class="card2"><div class="ic">🚫🌐</div><h4><button class="term" data-t="scc">Secure cluster connectivity</button></h4><p>"No Public IP", on by default: cluster VMs get no public IPs and open no inbound ports.</p></div>
-        <div class="card2"><div class="ic">🏘️</div><h4><button class="term" data-t="vnet injection">VNet injection</button></h4><p>Put the classic compute plane in <i>your</i> virtual network: two dedicated subnets (host and container), each at least /26.</p></div>
-        <div class="card2"><div class="ic">🛣️</div><h4><button class="term" data-t="private link">Private Link</button></h4><p>Private roads for inbound (users → workspace), classic (compute → control plane) and outbound (serverless → your resources) traffic.</p></div>
+        <div class="card2"><div class="ic">🪪</div><h4 aria-level="3">Identity</h4><p>People sign in with <button class="term" data-t="entra">Microsoft Entra ID</button>; users and groups sync automatically. Jobs run as <b>service principals</b>, never as a person.</p></div>
+        <div class="card2"><div class="ic">🚫🌐</div><h4 aria-level="3"><button class="term" data-t="scc">Secure cluster connectivity</button></h4><p>"No Public IP", on by default: cluster VMs get no public IPs and open no inbound ports.</p></div>
+        <div class="card2"><div class="ic">🏘️</div><h4 aria-level="3"><button class="term" data-t="vnet injection">VNet injection</button></h4><p>Put the classic compute plane in <i>your</i> virtual network: two dedicated subnets (host and container), each at least /26.</p></div>
+        <div class="card2"><div class="ic">🛣️</div><h4 aria-level="3"><button class="term" data-t="private link">Private Link</button></h4><p>Private roads for inbound (users → workspace), classic (compute → control plane) and outbound (serverless → your resources) traffic.</p></div>
       </div>
     </div>
   </div>
@@ -2805,10 +2805,10 @@ df = (spark.read.format(<span class="s">"sqlserver"</span>)
   <div class="section tight">
     <div class="wrap">
       <div class="cards reveal">
-        <div class="card2"><div class="ic">🌿</div><h4><button class="term" data-t="git folder">Git folders</button></h4><p>A Git client inside the workspace (formerly "Repos"): branch, commit and pull without leaving Databricks.</p></div>
-        <div class="card2"><div class="ic">📦</div><h4><button class="term" data-t="bundle">Declarative Automation Bundles</button></h4><p>YAML that describes jobs, pipelines and settings as code. Renamed from Databricks Asset Bundles in March 2026; still "DAB", with unchanged <code>databricks bundle</code> commands.</p></div>
-        <div class="card2"><div class="ic">🤖</div><h4>CI/CD pipelines</h4><p>GitHub Actions or Azure DevOps run tests and <code>databricks bundle deploy</code> on every merge.</p></div>
-        <div class="card2"><div class="ic">🧪</div><h4>dev / test / prod</h4><p>Separate workspaces or catalogs per environment keep experiments away from production data.</p></div>
+        <div class="card2"><div class="ic">🌿</div><h4 aria-level="3"><button class="term" data-t="git folder">Git folders</button></h4><p>A Git client inside the workspace (formerly "Repos"): branch, commit and pull without leaving Databricks.</p></div>
+        <div class="card2"><div class="ic">📦</div><h4 aria-level="3"><button class="term" data-t="bundle">Declarative Automation Bundles</button></h4><p>YAML that describes jobs, pipelines and settings as code. Renamed from Databricks Asset Bundles in March 2026; still "DAB", with unchanged <code>databricks bundle</code> commands.</p></div>
+        <div class="card2"><div class="ic">🤖</div><h4 aria-level="3">CI/CD pipelines</h4><p>GitHub Actions or Azure DevOps run tests and <code>databricks bundle deploy</code> on every merge.</p></div>
+        <div class="card2"><div class="ic">🧪</div><h4 aria-level="3">dev / test / prod</h4><p>Separate workspaces or catalogs per environment keep experiments away from production data.</p></div>
       </div>
     </div>
   </div>
@@ -3148,16 +3148,16 @@ jobs:
     <div class="wrap">
       <span class="kicker reveal">Ten common mistakes</span>
       <div class="cards reveal mist" style="margin-top:12px">
-        <div class="card2"><h4>❌ Production on all-purpose clusters</h4><p><b>Fix:</b> jobs compute or serverless jobs, deployed by bundles.</p></div>
-        <div class="card2"><h4>❌ Clusters that never stop</h4><p><b>Fix:</b> compute policies with mandatory auto-termination.</p></div>
-        <div class="card2"><h4>❌ Over-partitioned tables</h4><p><b>Fix:</b> liquid clustering; let predictive optimization maintain them.</p></div>
-        <div class="card2"><h4>❌ Granting to individuals</h4><p><b>Fix:</b> grant to Entra ID groups in Unity Catalog.</p></div>
-        <div class="card2"><h4>❌ Secrets in notebooks</h4><p><b>Fix:</b> secret scopes, Key Vault, managed identities.</p></div>
-        <div class="card2"><h4>❌ Editing bronze in place</h4><p><b>Fix:</b> keep bronze raw; rebuild silver and gold from it.</p></div>
-        <div class="card2"><h4>❌ <code>.collect()</code> on big tables</h4><p><b>Fix:</b> write results with executors; display or limit samples.</p></div>
-        <div class="card2"><h4>❌ One workspace for everything</h4><p><b>Fix:</b> separate dev / test / prod, shared metastore.</p></div>
-        <div class="card2"><h4>❌ No data-quality rules</h4><p><b>Fix:</b> pipeline expectations, with quarantine tables.</p></div>
-        <div class="card2"><h4>❌ "We'll add DR later"</h4><p><b>Fix:</b> decide RPO/RTO now; ZRS storage, everything as code.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Production on all-purpose clusters</h4><p><b>Fix:</b> jobs compute or serverless jobs, deployed by bundles.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Clusters that never stop</h4><p><b>Fix:</b> compute policies with mandatory auto-termination.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Over-partitioned tables</h4><p><b>Fix:</b> liquid clustering; let predictive optimization maintain them.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Granting to individuals</h4><p><b>Fix:</b> grant to Entra ID groups in Unity Catalog.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Secrets in notebooks</h4><p><b>Fix:</b> secret scopes, Key Vault, managed identities.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ Editing bronze in place</h4><p><b>Fix:</b> keep bronze raw; rebuild silver and gold from it.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ <code>.collect()</code> on big tables</h4><p><b>Fix:</b> write results with executors; display or limit samples.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ One workspace for everything</h4><p><b>Fix:</b> separate dev / test / prod, shared metastore.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ No data-quality rules</h4><p><b>Fix:</b> pipeline expectations, with quarantine tables.</p></div>
+        <div class="card2"><h4 aria-level="3">❌ "We'll add DR later"</h4><p><b>Fix:</b> decide RPO/RTO now; ZRS storage, everything as code.</p></div>
       </div>
     </div>
   </div>
@@ -3293,7 +3293,7 @@ jobs:
 <button class="to-top" id="toTop" aria-label="Back to top">
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<div class="tip" id="tip" role="tooltip"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 
 <script>
 /* ===================== GLOSSARY ===================== */
@@ -3428,7 +3428,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
-  onScroll();
+  requestAnimationFrame(onScroll);
   toTop.onclick = () => scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
 })();
 
@@ -3460,13 +3460,14 @@ function showTip(el){
   const key = el.dataset.t, d = TERMS[key]; if (!d) return;
   tip.innerHTML = `<b>${d[0]}</b>${d[1]}`;
   const acc = getComputedStyle(el).getPropertyValue('--accent'); tip.style.borderTopColor = acc;
-  tip.classList.add('show'); tipFor = el; el.setAttribute('aria-describedby', 'tip');
+  tip.classList.add('show'); tip.removeAttribute('aria-hidden'); tipFor = el; el.setAttribute('aria-describedby', 'tip');
   const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   let x = r.left + r.width / 2 - tw / 2 + scrollX; x = Math.max(scrollX + 12, Math.min(x, scrollX + document.documentElement.clientWidth - tw - 12));
   let y = r.top + scrollY - th - 10; if (r.top < th + 70) y = r.bottom + scrollY + 10;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
-function hideTip(){ tip.classList.remove('show'); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+function hideTip(){ tip.classList.remove('show'); tip.setAttribute('aria-hidden', 'true'); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+let tipW = innerWidth; addEventListener('resize', () => { if (innerWidth !== tipW) { tipW = innerWidth; hideTip(); tip.style.left = 0; } }); /* a closed tip must not widen the page */
 document.addEventListener('click', e => {
   const t = e.target.closest('.term');
   if (t) { e.preventDefault(); showTip(t); return; }
@@ -3542,9 +3543,9 @@ document.querySelectorAll('.inside').forEach(p => {
 });
 /* Copy buttons for code */
 document.querySelectorAll('.code').forEach(c => {
-  const b = c.querySelector('.code-h button'), code = c.querySelector('pre').innerText;
+  const b = c.querySelector('.code-h button'), pre = c.querySelector('pre');
   b.onclick = async () => {
-    let ok = false;
+    let ok = false; const code = pre.innerText; /* read on click: reading every block at load made the page slow */
     try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
       const t = document.createElement('textarea'); t.value = code; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
@@ -3970,8 +3971,8 @@ const g = id => document.getElementById(id);
 const level = (w, p) => ACC[w][p] || '';
 function tree(){
   g('ucTree').innerHTML = TREE.map(([p, d, kind]) => { const a = level(who, p); const ic = kind === 'catalog' ? '📚' : kind === 'schema' ? '📁' : '🧾';
-    return `<li class="d${d}"><button role="treeitem" data-p="${p}" aria-selected="${p === sel}" class="${a ? '' : 'no'}">${ic} ${p.split('.').pop()}<span class="lock">${a === 'rw' ? '✏️' : a === 'r' || a === 'r*' ? '👁️' : a === 's' ? '🤝' : '🔒'}</span></button></li>`; }).join('');
-  g('ucTree').querySelectorAll('button').forEach(b => b.onclick = () => { sel = b.dataset.p; tree(); info(); });
+    return `<li class="d${d}"><button data-p="${p}" aria-pressed="${p === sel}" class="${a ? '' : 'no'}">${ic} ${p.split('.').pop()}<span class="lock">${a === 'rw' ? '✏️' : a === 'r' || a === 'r*' ? '👁️' : a === 's' ? '🤝' : '🔒'}</span></button></li>`; }).join('');
+  g('ucTree').querySelectorAll('button').forEach(b => b.onclick = () => { sel = b.dataset.p; tree(); info(); g('ucTree').querySelector('[aria-pressed="true"]').focus(); });
 }
 function info(){
   const a = level(who, sel), kind = TREE.find(t => t[0] === sel)[2];

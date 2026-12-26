@@ -288,7 +288,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .scrolly-steps{position:relative;z-index:1}
 .step{min-height:70svh;display:flex;align-items:flex-end;padding-bottom:12svh}
 .step:last-child{min-height:44svh}
-.step>div{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:18px 20px;opacity:.45;transition:opacity .3s,border-color .3s;max-width:30rem}
+.step>div{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:18px 20px;opacity:.72;transition:opacity .3s,border-color .3s;max-width:30rem}
 .step.active>div{opacity:1;border-color:var(--accent)}
 .step h4{margin:0 0 .3em}
 .step p:last-child{margin:0}
@@ -489,10 +489,10 @@ table.cmp td:first-child{font-weight:700;white-space:nowrap}
     <h2 style="max-width:18ch">The numbers nobody outside Anthropic knows</h2>
     <p class="lead" style="max-width:40rem">Companies that build frontier models usually keep these private, partly for competition and partly for safety. The latest Claude Opus system card describes the training data and safety tests, but not these numbers <a class="lbl said" href="https://anthropic.com/claude-opus-5-5-system-card" target="_blank" rel="noopener">System card ↗</a>.</p>
     <div class="redact-grid">
-      <div class="glass"><h4>Number of parameters</h4><button class="np" aria-controls="np2" aria-label="Parameter count: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np2" hidden><b>Not public.</b> Anthropic does not publish how many parameters (adjustable numbers) any Claude model has. You will see guesses online; none of them are confirmed.</span></div>
-      <div class="glass"><h4>Size of the training data</h4><button class="np" aria-controls="np3" aria-label="Training data size: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np3" hidden><b>Not public.</b> Anthropic describes the kinds of data (public web pages, licensed and public datasets, opted-in user data, synthetic data) but not how much.</span></div>
-      <div class="glass"><h4>Chips used to train Opus</h4><button class="np" aria-controls="np4" aria-label="Chip count for one model: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np4" hidden><b>Not public.</b> Anthropic has said it uses over one million AWS Trainium2 chips to train and serve Claude, plus Google TPUs and NVIDIA GPUs. It hasn’t said how many trained one specific model.</span></div>
-      <div class="glass"><h4>Cost to train it</h4><button class="np" aria-controls="np5" aria-label="Training cost: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np5" hidden><b>Not public.</b> Anthropic shares its compute deals (worth billions of dollars) but not the price of training any single model.</span></div>
+      <div class="glass"><h4 aria-level="3">Number of parameters</h4><button class="np" aria-controls="np2" aria-label="Parameter count: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np2" hidden><b>Not public.</b> Anthropic does not publish how many parameters (adjustable numbers) any Claude model has. You will see guesses online; none of them are confirmed.</span></div>
+      <div class="glass"><h4 aria-level="3">Size of the training data</h4><button class="np" aria-controls="np3" aria-label="Training data size: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np3" hidden><b>Not public.</b> Anthropic describes the kinds of data (public web pages, licensed and public datasets, opted-in user data, synthetic data) but not how much.</span></div>
+      <div class="glass"><h4 aria-level="3">Chips used to train Opus</h4><button class="np" aria-controls="np4" aria-label="Chip count for one model: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np4" hidden><b>Not public.</b> Anthropic has said it uses over one million AWS Trainium2 chips to train and serve Claude, plus Google TPUs and NVIDIA GPUs. It hasn’t said how many trained one specific model.</span></div>
+      <div class="glass"><h4 aria-level="3">Cost to train it</h4><button class="np" aria-controls="np5" aria-label="Training cost: not public. Tap to see why"><span class="bar" aria-hidden="true"></span><span class="np-tap" aria-hidden="true">tap</span><span class="np-open">Not public</span></button><span class="np-why" id="np5" hidden><b>Not public.</b> Anthropic shares its compute deals (worth billions of dollars) but not the price of training any single model.</span></div>
     </div>
   </div>
 </section>
@@ -502,11 +502,11 @@ table.cmp td:first-child{font-weight:700;white-space:nowrap}
     <span class="kicker">Your route</span>
     <h2>Five parts, one journey</h2>
     <div class="cards five">
-      <a class="glass" href="#ch1" style="text-decoration:none"><span class="ic">💬</span><h4>A · What it is</h4><p class="muted">What a language model is, and the Claude family. <b style="color:var(--mint)">Beginner</b></p></a>
-      <a class="glass" href="#ch3" style="text-decoration:none"><span class="ic">🧪</span><h4>B · Creating the model</h4><p class="muted">Data, tokens, the Transformer, training, safety. <b style="color:var(--sky)">Beginner → Intermediate</b></p></a>
-      <a class="glass" href="#ch9" style="text-decoration:none"><span class="ic">🔩</span><h4>C · The hardware</h4><p class="muted">AI chips, servers, clusters, power and cooling. <b style="color:var(--sky)">Beginner → Advanced</b></p></a>
-      <a class="glass" href="#ch14" style="text-decoration:none"><span class="ic">📨</span><h4>D · Answering you</h4><p class="muted">One message’s journey, context, serving millions. <b style="color:var(--mint)">Beginner → Advanced</b></p></a>
-      <a class="glass" href="#ch18" style="text-decoration:none"><span class="ic">🛠️</span><h4>E · Building apps</h4><p class="muted">API, prompts, tools, RAG, cost, Claude Code, architectures. <b style="color:var(--magenta)">Intermediate → Advanced</b></p></a>
+      <a class="glass" href="#ch1" style="text-decoration:none"><span class="ic">💬</span><h4 aria-level="3">A · What it is</h4><p class="muted">What a language model is, and the Claude family. <b style="color:var(--mint)">Beginner</b></p></a>
+      <a class="glass" href="#ch3" style="text-decoration:none"><span class="ic">🧪</span><h4 aria-level="3">B · Creating the model</h4><p class="muted">Data, tokens, the Transformer, training, safety. <b style="color:var(--sky)">Beginner → Intermediate</b></p></a>
+      <a class="glass" href="#ch9" style="text-decoration:none"><span class="ic">🔩</span><h4 aria-level="3">C · The hardware</h4><p class="muted">AI chips, servers, clusters, power and cooling. <b style="color:var(--sky)">Beginner → Advanced</b></p></a>
+      <a class="glass" href="#ch14" style="text-decoration:none"><span class="ic">📨</span><h4 aria-level="3">D · Answering you</h4><p class="muted">One message’s journey, context, serving millions. <b style="color:var(--mint)">Beginner → Advanced</b></p></a>
+      <a class="glass" href="#ch18" style="text-decoration:none"><span class="ic">🛠️</span><h4 aria-level="3">E · Building apps</h4><p class="muted">API, prompts, tools, RAG, cost, Claude Code, architectures. <b style="color:var(--magenta)">Intermediate → Advanced</b></p></a>
     </div>
     <p class="muted" style="margin-top:20px;font-size:.9rem">Tip: press <kbd>/</kbd> (or tap <b>Chapters</b>) to open the chapter map and search it. Facts and prices were checked on Anthropic’s website on <b>9 November 2026</b>. Models and prices change often.</p>
   </div>
@@ -956,12 +956,12 @@ table.cmp td:first-child{font-weight:700;white-space:nowrap}
       </svg>
     </div>
     <div class="scrolly-steps">
-      <div class="step" data-step="1"><div><h4>1 · Tokens in</h4><p>The sentence “The cat sat on the …” arrives as token IDs, the numbers from Chapter 4.</p></div></div>
-      <div class="step" data-step="2"><div><h4>2 · Each token becomes a list of numbers</h4><p>Every ID is swapped for an <button class="term" data-t="embedding">embedding</button>: a long list of numbers that stands for its meaning. Words used in similar ways get similar lists. Position is added too, to keep the word order.</p></div></div>
-      <div class="step" data-step="3"><div><h4>3 · Attention: words look at each other</h4><p>Each token asks “which other tokens matter to me?” and mixes in their information. “sat” pays a lot of attention to “cat”, because the cat sat. This is <button class="term" data-t="attention">attention</button>.</p></div></div>
-      <div class="step" data-step="4"><div><h4>4 · A small thinking block</h4><p>Next, a small calculation block (a “feed-forward network”) refines each token’s meaning, using what the model learned in training.</p></div></div>
-      <div class="step" data-step="5"><div><h4>5 · Repeat, many times</h4><p>Attention + thinking block = one <button class="term" data-t="layer">layer</button>. A big model stacks many, like an assembly line where every station adds detail.</p></div></div>
-      <div class="step" data-step="6"><div><h4>6 · Predict the next token</h4><p>At the top, the model scores every token in its vocabulary. “mat” scores high, “idea” low. One is picked and added to the text, and the process repeats.</p></div></div>
+      <div class="step" data-step="1"><div><h4 aria-level="3">1 · Tokens in</h4><p>The sentence “The cat sat on the …” arrives as token IDs, the numbers from Chapter 4.</p></div></div>
+      <div class="step" data-step="2"><div><h4 aria-level="3">2 · Each token becomes a list of numbers</h4><p>Every ID is swapped for an <button class="term" data-t="embedding">embedding</button>: a long list of numbers that stands for its meaning. Words used in similar ways get similar lists. Position is added too, to keep the word order.</p></div></div>
+      <div class="step" data-step="3"><div><h4 aria-level="3">3 · Attention: words look at each other</h4><p>Each token asks “which other tokens matter to me?” and mixes in their information. “sat” pays a lot of attention to “cat”, because the cat sat. This is <button class="term" data-t="attention">attention</button>.</p></div></div>
+      <div class="step" data-step="4"><div><h4 aria-level="3">4 · A small thinking block</h4><p>Next, a small calculation block (a “feed-forward network”) refines each token’s meaning, using what the model learned in training.</p></div></div>
+      <div class="step" data-step="5"><div><h4 aria-level="3">5 · Repeat, many times</h4><p>Attention + thinking block = one <button class="term" data-t="layer">layer</button>. A big model stacks many, like an assembly line where every station adds detail.</p></div></div>
+      <div class="step" data-step="6"><div><h4 aria-level="3">6 · Predict the next token</h4><p>At the top, the model scores every token in its vocabulary. “mat” scores high, “idea” low. One is picked and added to the text, and the process repeats.</p></div></div>
     </div>
   </div>
 
@@ -1240,10 +1240,10 @@ table.cmp td:first-child{font-weight:700;white-space:nowrap}
     <div class="wrap">
       <span class="kicker">Four kinds of safety work</span>
       <div class="cards">
-        <div class="glass"><span class="ic">🧪</span><h4>Evaluations</h4><p><a class="lbl said" href="https://anthropic.com/claude-opus-5-5-system-card" target="_blank" rel="noopener">Anthropic has said ↗</a> The Opus 5.5 system card reports tests in seven areas, including cyber, safeguards and harmlessness, agentic safety, alignment and model welfare.</p></div>
-        <div class="glass"><span class="ic">🕵️</span><h4>Red-teaming</h4><p><button class="term" data-t="red teaming">Red-teamers</button> try to break the model on purpose. <a class="lbl said" href="https://anthropic.com/claude-opus-5-5-system-card" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic reports expert and external red-teaming, plus testing by outside groups such as the US Center for AI Standards and Innovation.</p></div>
-        <div class="glass"><span class="ic">🎭</span><h4>Simulated scenarios</h4><p><a class="lbl said" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic says its automated behavioural audit tests Claude “across thousands of simulated scenarios”, and that Opus 5.5 scored best of any model so far.</p></div>
-        <div class="glass"><span class="ic">🔬</span><h4>Interpretability</h4><p><a class="lbl said" href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank" rel="noopener">Anthropic has said ↗</a> Research that builds a kind of “AI microscope” to see which concepts and circuits a model uses.</p></div>
+        <div class="glass"><span class="ic">🧪</span><h4 aria-level="3">Evaluations</h4><p><a class="lbl said" href="https://anthropic.com/claude-opus-5-5-system-card" target="_blank" rel="noopener">Anthropic has said ↗</a> The Opus 5.5 system card reports tests in seven areas, including cyber, safeguards and harmlessness, agentic safety, alignment and model welfare.</p></div>
+        <div class="glass"><span class="ic">🕵️</span><h4 aria-level="3">Red-teaming</h4><p><button class="term" data-t="red teaming">Red-teamers</button> try to break the model on purpose. <a class="lbl said" href="https://anthropic.com/claude-opus-5-5-system-card" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic reports expert and external red-teaming, plus testing by outside groups such as the US Center for AI Standards and Innovation.</p></div>
+        <div class="glass"><span class="ic">🎭</span><h4 aria-level="3">Simulated scenarios</h4><p><a class="lbl said" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic says its automated behavioural audit tests Claude “across thousands of simulated scenarios”, and that Opus 5.5 scored best of any model so far.</p></div>
+        <div class="glass"><span class="ic">🔬</span><h4 aria-level="3">Interpretability</h4><p><a class="lbl said" href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank" rel="noopener">Anthropic has said ↗</a> Research that builds a kind of “AI microscope” to see which concepts and circuits a model uses.</p></div>
       </div>
     </div>
   </div>
@@ -1956,7 +1956,7 @@ Lance Cheung/Multimedia PhotoJournalist</b> · <a href="https://commons.wikimedi
       <div class="chat">
         <span class="lbl ill" style="justify-self:start">Illustration</span>
         <div class="msg you"><b class="who">You</b>A train leaves at 9:40 and takes 2 h 35 min. When does it arrive?</div>
-        <div class="msg model" style="opacity:.75;font-style:italic"><b class="who">Thinking…</b>9:40 + 2 h = 11:40. + 35 min = 12:15.</div>
+        <div class="msg model" style="opacity:.88;font-style:italic"><b class="who">Thinking…</b>9:40 + 2 h = 11:40. + 35 min = 12:15.</div>
         <div class="msg model"><b class="who">Model</b>It arrives at 12:15.</div>
       </div>
     </div>
@@ -2092,12 +2092,12 @@ Lance Cheung/Multimedia PhotoJournalist</b> · <a href="https://commons.wikimedi
   <div class="section alt">
     <div class="wrap">
       <div class="cards">
-        <div class="glass"><span class="ic">💬</span><h4>Claude apps</h4><p><a class="lbl said" href="https://claude.com/download" target="_blank" rel="noopener">Anthropic has said ↗</a> Chat with Claude on the web, on desktop (macOS and Windows) and on mobile.</p></div>
-        <div class="glass"><span class="ic">🧑‍💻</span><h4>Claude Code</h4><p><a class="lbl said" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> An agentic coding tool for the terminal, IDEs, a desktop app and the browser (Chapter 23).</p></div>
-        <div class="glass"><span class="ic">🔌</span><h4>Claude API</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic’s own API, for developers building apps. <a class="lbl said" href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry" target="_blank" rel="noopener">Anthropic has said ↗</a> Partner platforms can lack some features for a while, so check their docs.</p></div>
-        <div class="glass"><span class="ic">🟧</span><h4>AWS</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> <button class="term" data-t="bedrock">Amazon Bedrock</button> (models with IDs like <code>anthropic.claude-opus-5-5</code>), and Claude Platform on AWS, which offers the Claude Platform inside an AWS account.</p></div>
-        <div class="glass"><span class="ic">🟦</span><h4>Google Cloud</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> Claude models on Google Cloud, both Google-managed (<button class="term" data-t="vertex">Vertex AI</button>) and Anthropic-managed.</p></div>
-        <div class="glass"><span class="ic">🟪</span><h4>Microsoft Azure</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry" target="_blank" rel="noopener">Anthropic has said ↗</a> Claude in <button class="term" data-t="foundry">Microsoft Foundry</button>, billed through the Azure Marketplace, with sign-in through Microsoft Entra ID.</p></div>
+        <div class="glass"><span class="ic">💬</span><h4 aria-level="3">Claude apps</h4><p><a class="lbl said" href="https://claude.com/download" target="_blank" rel="noopener">Anthropic has said ↗</a> Chat with Claude on the web, on desktop (macOS and Windows) and on mobile.</p></div>
+        <div class="glass"><span class="ic">🧑‍💻</span><h4 aria-level="3">Claude Code</h4><p><a class="lbl said" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> An agentic coding tool for the terminal, IDEs, a desktop app and the browser (Chapter 23).</p></div>
+        <div class="glass"><span class="ic">🔌</span><h4 aria-level="3">Claude API</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> Anthropic’s own API, for developers building apps. <a class="lbl said" href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry" target="_blank" rel="noopener">Anthropic has said ↗</a> Partner platforms can lack some features for a while, so check their docs.</p></div>
+        <div class="glass"><span class="ic">🟧</span><h4 aria-level="3">AWS</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> <button class="term" data-t="bedrock">Amazon Bedrock</button> (models with IDs like <code>anthropic.claude-opus-5-5</code>), and Claude Platform on AWS, which offers the Claude Platform inside an AWS account.</p></div>
+        <div class="glass"><span class="ic">🟦</span><h4 aria-level="3">Google Cloud</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic has said ↗</a> Claude models on Google Cloud, both Google-managed (<button class="term" data-t="vertex">Vertex AI</button>) and Anthropic-managed.</p></div>
+        <div class="glass"><span class="ic">🟪</span><h4 aria-level="3">Microsoft Azure</h4><p><a class="lbl said" href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry" target="_blank" rel="noopener">Anthropic has said ↗</a> Claude in <button class="term" data-t="foundry">Microsoft Foundry</button>, billed through the Azure Marketplace, with sign-in through Microsoft Entra ID.</p></div>
       </div>
     </div>
   </div>
@@ -2977,11 +2977,11 @@ SYSTEM = <span class="s">"You help data engineers. Explain Azure Data Factory fa
       <h2 style="max-width:16ch">From one token to a planet of machines</h2>
       <p class="lead" style="max-width:44rem">You followed a sentence as it was cut into tokens, turned into numbers, passed through a Transformer trained on a vast library, run on chips in liquid-cooled halls, streamed back across the internet, and built into real apps.</p>
       <div class="cards five" style="margin-top:22px">
-        <a class="glass" href="#ch1" style="text-decoration:none"><h4>A · What it is</h4><p class="muted">Next-token prediction; the Claude family.</p></a>
-        <a class="glass" href="#ch3" style="text-decoration:none"><h4>B · Creating it</h4><p class="muted">Data → tokens → Transformer → pre-training → post-training → safety.</p></a>
-        <a class="glass" href="#ch9" style="text-decoration:none"><h4>C · Hardware</h4><p class="muted">Accelerators, servers, clusters, power, cooling.</p></a>
-        <a class="glass" href="#ch14" style="text-decoration:none"><h4>D · Answering</h4><p class="muted">Journey, context, serving, platforms.</p></a>
-        <a class="glass" href="#ch18" style="text-decoration:none"><h4>E · Building</h4><p class="muted">API, prompts, agents, RAG, cost, Claude Code, architectures, testing.</p></a>
+        <a class="glass" href="#ch1" style="text-decoration:none"><h4 aria-level="3">A · What it is</h4><p class="muted">Next-token prediction; the Claude family.</p></a>
+        <a class="glass" href="#ch3" style="text-decoration:none"><h4 aria-level="3">B · Creating it</h4><p class="muted">Data → tokens → Transformer → pre-training → post-training → safety.</p></a>
+        <a class="glass" href="#ch9" style="text-decoration:none"><h4 aria-level="3">C · Hardware</h4><p class="muted">Accelerators, servers, clusters, power, cooling.</p></a>
+        <a class="glass" href="#ch14" style="text-decoration:none"><h4 aria-level="3">D · Answering</h4><p class="muted">Journey, context, serving, platforms.</p></a>
+        <a class="glass" href="#ch18" style="text-decoration:none"><h4 aria-level="3">E · Building</h4><p class="muted">API, prompts, agents, RAG, cost, Claude Code, architectures, testing.</p></a>
       </div>
       <p style="margin-top:22px"><b>Want the physical side?</b> Read the companion magazine <a href="../data-centers/">Inside the Cloud: How a Data Center Really Works</a>, or see AI on a data platform in <a href="../azure-databricks/">Inside the Lakehouse: Azure Databricks</a>.</p>
     </div>
@@ -3122,7 +3122,7 @@ Lance Cheung/Multimedia PhotoJournalist, <a href="https://commons.wikimedia.org/
 <button class="to-top" id="toTop" aria-label="Back to top">
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<div class="tip" id="tip" role="tooltip"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 
 <script>
 /* ===================== GLOSSARY ===================== */
@@ -3279,7 +3279,9 @@ const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : St
     if (e.key === '/' && !e.target.closest('input,textarea') && !map.classList.contains('open')) { e.preventDefault(); open(true); find.focus(); }
   });
   // "Context window" progress: an illustration, words read × 1.3 ≈ tokens
-  const words = (document.querySelector('main').innerText.match(/\S+/g) || []).length, total = Math.round(words * 1.3);
+  const tw = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); let words = 0; /* text nodes, not innerText: chapters off screen are not laid out */
+  while (tw.nextNode()) if (!tw.currentNode.parentElement.closest('script,style,[hidden]')) words += (tw.currentNode.data.match(/\S+/g) || []).length;
+  const total = Math.round(words * 1.3);
   const ctxT = $('#ctxText'), ctxB = $('#ctxBar'), toTop = $('#toTop');
   let ticking = false, lastSaved = null, curCh = null;
   const onScroll = () => {
@@ -3301,7 +3303,7 @@ const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : St
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
-  onScroll();
+  requestAnimationFrame(onScroll);
   toTop.onclick = () => scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
 })();
 
@@ -3435,13 +3437,14 @@ function showTip(el){
   const key = el.dataset.t, d = TERMS[key]; if (!d) return;
   tip.innerHTML = `<b>${d[0]}</b>${d[1]}`;
   tip.style.borderTopColor = getComputedStyle(el).getPropertyValue('--accent');
-  tip.classList.add('show'); tipFor = el; el.setAttribute('aria-describedby', 'tip');
+  tip.classList.add('show'); tip.removeAttribute('aria-hidden'); tipFor = el; el.setAttribute('aria-describedby', 'tip');
   const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   let x = r.left + r.width / 2 - tw / 2 + scrollX; x = Math.max(scrollX + 12, Math.min(x, scrollX + document.documentElement.clientWidth - tw - 12));
   let y = r.top + scrollY - th - 10; if (r.top < th + 70) y = r.bottom + scrollY + 10;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
-function hideTip(){ tip.classList.remove('show'); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+function hideTip(){ tip.classList.remove('show'); tip.setAttribute('aria-hidden', 'true'); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+let tipW = innerWidth; addEventListener('resize', () => { if (innerWidth !== tipW) { tipW = innerWidth; hideTip(); tip.style.left = 0; } }); /* a closed tip must not widen the page */
 document.addEventListener('click', e => {
   const t = e.target.closest('.term');
   if (t) { e.preventDefault(); showTip(t); return; }
@@ -3521,9 +3524,9 @@ $$('.inside').forEach(p => {
 
 /* Copy buttons for code */
 $$('.code').forEach(c => {
-  const b = c.querySelector('.code-h button'), code = c.querySelector('pre').innerText;
+  const b = c.querySelector('.code-h button'), pre = c.querySelector('pre');
   b.onclick = async () => {
-    let ok = false;
+    let ok = false; const code = pre.innerText; /* read on click: reading every block at load made the page slow */
     try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
       const t = document.createElement('textarea'); t.value = code; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
@@ -3653,7 +3656,7 @@ function draw(sel){
   const words = [...SENT, end];
   W.innerHTML = '';
   words.forEach(w => { const b = document.createElement('button'); b.className = 'aw'; b.textContent = w; b.setAttribute('aria-pressed', w === sel);
-    const s = (ATT[end][sel] || {})[w] || 0; if (s) { b.style.background = `color-mix(in srgb, var(--accent) ${Math.round(s * 85)}%, var(--bg-2))`; b.style.borderColor = 'var(--accent)'; }
+    const s = (ATT[end][sel] || {})[w] || 0; if (s) { b.style.background = `color-mix(in srgb, var(--accent) ${Math.round(s * 60)}%, var(--bg-2))`; b.style.borderColor = 'var(--accent)'; }
     b.onclick = () => draw(w); W.appendChild(b); });
   const a = ATT[end][sel];
   if (!a) { N.textContent = `“${sel}” mostly pays attention to itself here. Try “it”.`; return; }
@@ -3794,7 +3797,7 @@ const svg = document.querySelector('#srvLab svg');
 const map = {hbm: 'acc'};
 function light(p){ svg.classList.add('dim'); svg.querySelectorAll('.part').forEach(x => x.classList.toggle('on', x.dataset.p === (map[p] || p))); }
 document.querySelectorAll('#srvLab .hs').forEach(b => b.addEventListener('click', () => light(b.dataset.i)));
-svg.querySelectorAll('.part').forEach(pt => { pt.setAttribute('tabindex', 0); pt.setAttribute('role', 'button'); pt.setAttribute('aria-label', pt.dataset.p);
+svg.querySelectorAll('.part').forEach(pt => { pt.setAttribute('tabindex', 0); pt.setAttribute('role', 'button');
   const go = () => document.querySelector(`#srvLab .hs[data-i="${pt.dataset.p}"]`).click();
   pt.addEventListener('click', go); pt.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
 light('acc');
@@ -3848,10 +3851,10 @@ s.addEventListener('input', upd); upd();
 /* ---- ch14-journey.html ---- */
 (function(){
 const path = document.getElementById('jrPath'), dot = document.getElementById('jrDot'), svg = document.getElementById('jrSvg'), steps = document.getElementById('jrSteps'), rep = document.getElementById('jrReply'), clock = document.getElementById('jrClock');
-const L = path.getTotalLength(), STOPS = [0, .25, .5, .75, 1];
+let L = 0; const STOPS = [0, .25, .5, .75, 1];
 const REPLY = 'A black hole is a place where gravity is so strong that nothing, not even light, can escape. It forms when a huge star collapses into a tiny space.';
 const mark = s => { svg.querySelectorAll('[data-s]').forEach(g => g.classList.toggle('on', +g.dataset.s <= Math.min(s, 4))); steps.querySelectorAll('li').forEach(li => li.classList.toggle('on', +li.dataset.s === s)); };
-const move = async (a, b, ms) => { const t0 = performance.now(); while (true) { const p = ms > 0 ? Math.min(1, (performance.now() - t0) / ms) : 1; const pt = path.getPointAtLength(L * (a + (b - a) * p)); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); if (p >= 1) break; await new Promise(r => requestAnimationFrame(r)); } };
+const move = async (a, b, ms) => { L ||= path.getTotalLength(); const t0 = performance.now(); while (true) { const p = ms > 0 ? Math.min(1, (performance.now() - t0) / ms) : 1; const pt = path.getPointAtLength(L * (a + (b - a) * p)); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); if (p >= 1) break; await new Promise(r => requestAnimationFrame(r)); } };
 let busy = false;
 document.getElementById('jrGo').onclick = async () => {
   if (busy) return; busy = true; svg.classList.add('run'); steps.classList.add('run'); rep.innerHTML = '<b class="who">Model</b>';
@@ -3875,7 +3878,7 @@ function draw(){
   const u = used(); bar.style.width = Math.min(100, u / CAP * 100) + '%'; bar.style.background = u > CAP * .85 ? 'var(--amber)' : 'var(--accent)';
   cnt.textContent = `${u.toLocaleString()} / 1,000 tokens`;
   list.innerHTML = msgs.map(m => `<div class="chip" style="display:flex;justify-content:space-between;gap:10px;${m.sum ? 'border-style:dashed' : ''}"><span>${m.who}: ${m.txt}</span><span style="color:var(--muted)">${m.t}</span></div>`).join('');
-  list.scrollTop = list.scrollHeight;
+  if (msgs.length) list.scrollTop = list.scrollHeight;
 }
 function add(t, txt, who){
   if (used() + t > CAP) {
