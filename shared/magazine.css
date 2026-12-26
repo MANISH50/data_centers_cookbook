@@ -17,16 +17,16 @@
 .mag .topbar .brand b{font-weight:400;font-style:italic;color:var(--accent)}
 .mag .lib-link{min-height:40px;font-weight:500;color:var(--ink-2);border-color:var(--rule);opacity:1}
 .mag .topbar .now{font:500 .8rem var(--mono);color:var(--ink-2)}
-.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--rule-2);border-radius:var(--r-pill);background:transparent;color:inherit;font:500 .84rem var(--sans);flex:none}
+.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top,.ess-btn){display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--rule-2);border-radius:var(--r-pill);background:transparent;color:inherit;font:500 .84rem var(--sans);flex:none}
 .mag .icon-btn{width:44px;padding:0}
-.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top):hover{border-color:var(--ink-2);background:transparent}
-.mag .topbar.top :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){border-color:rgba(255,255,255,.4)}
+.mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top,.ess-btn):hover{border-color:var(--ink-2);background:transparent}
+.mag .topbar.top :is(.menu-btn,.map-btn,.icon-btn,.dsp-top,.ess-btn){border-color:rgba(255,255,255,.4)}
 .mag .to-top{background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);box-shadow:none}
 @media (max-width:640px){
   .mag .topbar{gap:6px}
   .mag .lib-link span{display:none}.mag .lib-link{border:0;padding:0;min-width:24px}
   .mag .topbar .brand{font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top){min-height:40px;margin:0}
+  .mag :is(.menu-btn,.map-btn,.icon-btn,.dsp-top,.ess-btn){min-height:40px;margin:0}
   .mag .icon-btn{width:40px;min-width:40px}
 }
 
@@ -94,3 +94,16 @@
 .mag-02 .med-arrow{color:var(--ink-2)}
 .mag-02 .wm-time .ev:is(.in,.late){color:#0b0d10}
 .mag .msg b.who{color:var(--ink-2);letter-spacing:0;text-transform:none}
+
+/* Essentials: the short read (shared/essentials.js) */
+.ess-btn{gap:8px;padding:0 14px;font:500 .85rem var(--sans);color:inherit;cursor:pointer}
+.mag .ess-btn[aria-pressed="true"],.mag .topbar.top .ess-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ess-more{display:none;padding:8px var(--gutter) 64px;text-align:center}
+.ess .ess-more{display:block}
+.ess-more button{min-height:44px;padding:0 22px;border:1px solid var(--rule-2);border-radius:var(--r-pill);background:transparent;color:var(--ink);font:500 .95rem var(--sans);cursor:pointer}
+.ess-more button:hover{border-color:var(--ink)}
+.ess .chapter:not(.ess-open) .ess-off{display:none!important}
+.ess .chapter:not(.ess-open) .ess-part:is(.split,.cards,.wrap){display:block}
+.ess .chapter:not(.ess-open) .section{padding-block:18px;min-height:0}
+@media (max-width:900px){.ess-btn .t{display:none}.mag .ess-btn{width:44px;padding:0}}
+@media (max-width:640px){.mag .ess-btn{width:40px}.mag :is(.menu-btn,.map-btn){width:40px;padding:0;font-size:0;gap:0}}

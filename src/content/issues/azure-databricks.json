@@ -9,6 +9,7 @@
   "published": "2026-11-08",
   "chapters": 21,
   "minutes": 120,
+  "essentialsMinutes": 20,
   "level": "Beginner to Advanced",
   "accent": "#14b8a6",
   "cover": "azure-databricks/images/cover",

@@ -17,7 +17,7 @@ const d = issue.data, href = url(`${issue.id}/`);
       : <span class="chip"><i aria-hidden="true"></i>Issue {pad(d.number)}</span>}
     <h3><a href={href}><Title title={d.title} highlight={d.highlight} /></a></h3>
     <p class="card-sub">{d.subtitle}</p>
-    <p class="meta"><span class="sr">Format: </span>{FORMAT[d.format].label} · {time(d.minutes)} · {d.chapters} ch · {levelText(d.level)}</p>
+    <p class="meta"><span class="sr">Format: </span>{FORMAT[d.format].label} · {d.essentialsMinutes ? `Essentials ${time(d.essentialsMinutes)} · Full ${time(d.minutes)}` : time(d.minutes)} · {d.chapters} ch · {levelText(d.level)}</p>
     <p class="resume" hidden></p>
   </div>
 </article>

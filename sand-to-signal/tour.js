@@ -73,7 +73,7 @@ function buildLab(s) {
   const h = html => { ui.innerHTML = html; };
   switch (s.lab) {
     case 'start':
-      h(`<button class="btn big" id="lStart">▶ Start the journey</button>`);
+      h(`<button class="btn big" id="lStart">▶ Start the journey</button><p class="note">Drag to look around. Use Next, the arrow keys or the scroll wheel to move on.</p>`);
       $('#lStart').onclick = () => go(1); break;
     case 'atoms':
       h(`<button class="btn" id="lAtoms" aria-pressed="false">⚛ Show the atoms</button><p class="note" aria-live="polite" id="lNote">Drag the model to turn the crystal.</p>`);

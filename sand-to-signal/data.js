@@ -59,11 +59,11 @@ export const STOPS = [
     id: 1, eyebrow: 'Start here', title: 'From a grain of sand to a pixel',
     station: 'overview', look: [150, 0, -3], view: { az: -64, el: 20, dist: 125 }, scale: 'The whole journey',
     lines: [
-      'Every phone, laptop and data-center server runs on chips made from one of the most common materials on Earth.',
-      'Follow it all the way: from sand, to a crystal, to billions of switches, to a sum, to a pixel that lights up.',
-      'Drag to look around any 3D model. Use Next, the arrow keys or the scroll wheel to move on.'
+      'Every phone, laptop and server runs on chips made from one of the most common materials on Earth.',
+      'Follow it from sand to a crystal, to billions of switches, to a sum, to a pixel that lights up.',
+      'Every step happens in a real kind of place, named on each card.'
     ],
-    place: 'quarry', where: 'The journey crosses quarries, chemical plants, crystal growers, chip fabs, packaging plants and, finally, your device.',
+    place: 'quarry', where: 'Quarries, chemical plants, crystal growers, chip fabs, packaging plants and, finally, your device.',
     lab: 'start', src: ['asmlBasics']
   },
   {
@@ -81,9 +81,9 @@ export const STOPS = [
     id: 3, eyebrow: 'Make it pure', title: 'Purifying silicon',
     station: 'purify', look: [34, 2.5, -6], view: { az: -14, el: 18, dist: 20 }, scale: '≈ metres (factory equipment)',
     lines: [
-      'First, quartz is reduced to silicon metal in a furnace. That metal is pure enough for alloys, but nowhere near pure enough for chips.',
-      'Next, the Siemens process turns it into a gas (trichlorosilane), distils it, and grows ultra-pure silicon onto hot rods inside a reactor.',
-      'The rods are broken into chunks of polysilicon: the feedstock for chips.'
+      'A furnace reduces quartz to silicon metal: pure enough for alloys, but nowhere near pure enough for chips.',
+      'The Siemens process turns it into a gas (trichlorosilane), distils it, and grows ultra-pure silicon onto hot rods.',
+      'The rods are broken into chunks of polysilicon, the feedstock for chips.'
     ],
     place: 'plant', where: 'Silicon metal is made in furnace plants. Ultra-high-purity polysilicon comes from specialised chemical plants.',
     lab: 'reactor', src: ['usgs', 'wPoly']
@@ -92,9 +92,9 @@ export const STOPS = [
     id: 4, eyebrow: 'One perfect crystal', title: 'Growing a crystal',
     station: 'czo', look: [68, 3.2, 0], view: { az: 16, el: 12, dist: 17 }, scale: '≈ metres tall',
     lines: [
-      'The polysilicon is melted in a crucible. A tiny seed crystal is dipped in, then slowly pulled up while it turns.',
-      'Atoms line up behind the seed, so the whole “salami-shaped” ingot is one single crystal.',
-      'This is the Czochralski method, invented by Polish scientist Jan Czochralski over a hundred years ago.'
+      'A tiny seed crystal is dipped into melted polysilicon, then slowly pulled up while it turns.',
+      'Atoms line up behind the seed, so the whole salami-shaped ingot is one single crystal.',
+      'Polish scientist Jan Czochralski invented this method over a hundred years ago.'
     ],
     place: 'crystal', where: 'Crystal pullers at wafer makers grow the ingots that become most chip wafers.',
     lab: 'pull', src: ['wCz', 'asmlSteps', 'wWafer']
@@ -114,8 +114,8 @@ export const STOPS = [
     id: 6, eyebrow: 'Printing with light', title: 'Cleanroom and lithography',
     station: 'litho', look: [136, 2.4, 0], view: { az: -24, el: 16, dist: 19 }, scale: 'Patterns: nanometres',
     lines: [
-      'The wafer is coated with a light-sensitive resist. A lithography machine shines light through a mask (the “reticle”) to print a chip pattern onto it.',
-      'The finest layers use extreme ultraviolet (EUV) light with a 13.5 nm wavelength, bounced off mirrors. Less critical layers use deep ultraviolet (DUV) light through lenses.',
+      'Light shines through a mask (the “reticle”) to print a pattern onto a wafer coated with light-sensitive resist.',
+      'The finest layers use 13.5 nm extreme ultraviolet (EUV) light, bounced off mirrors; others use deep ultraviolet (DUV) through lenses.',
       'It all happens in cleanrooms about 10,000 times cleaner than outside air.'
     ],
     place: 'fab', where: 'Fab cleanrooms filter and recirculate their air nonstop. Workers wear “bunny suits”.',
@@ -125,8 +125,8 @@ export const STOPS = [
     id: 7, eyebrow: 'Layer by layer', title: 'Deposit, etch, implant',
     station: 'layers', look: [170, 1.2, -6], view: { az: 26, el: 26, dist: 13 }, scale: 'Layers: nanometres thick',
     lines: [
-      'Chips are built up layer by layer. Thin films are deposited; resist is coated and exposed; etching carves the pattern; ions are implanted to tune how the silicon conducts.',
-      'This loop repeats many times. Modern chips can have up to 100 layers, all aligned to nanometre precision.',
+      'Thin films are deposited, resist is exposed, etching carves the pattern, and implanted ions tune how the silicon conducts.',
+      'The loop repeats: modern chips can have up to 100 layers, all aligned to nanometre precision.',
       'Making a chip takes hundreds to thousands of steps and can take months.'
     ],
     place: 'fab', where: 'Robots carry wafers from machine to machine inside the fab, 24 hours a day.',
@@ -136,8 +136,8 @@ export const STOPS = [
     id: 8, eyebrow: 'The switch', title: 'The transistor',
     station: 'fet', look: [204, 1.2, 0], view: { az: 32, el: 24, dist: 11 }, scale: '≈ nanometres',
     lines: [
-      'A transistor is a tiny electrical switch. A voltage on its gate lets current flow from source to drain, or stops it.',
-      'Modern transistors are 3D: the gate wraps around thin silicon fins (FinFET), and in the newest designs right around stacked sheets (gate-all-around).',
+      'A transistor is a tiny switch: voltage on its gate lets current flow from source to drain, or stops it.',
+      'Modern ones are 3D: the gate wraps thin silicon fins (FinFET) or, in the newest, surrounds stacked sheets (gate-all-around).',
       'A fingernail-sized chip can hold billions of them.'
     ],
     place: 'chip', where: 'These switches are formed in the bottom layers of the chip, in the silicon itself.',
@@ -147,8 +147,8 @@ export const STOPS = [
     id: 9, eyebrow: 'Connecting billions', title: 'Wiring it up',
     station: 'wires', look: [238, 1.8, -6], view: { az: -30, el: 22, dist: 14 }, scale: 'Nanometres to micrometres',
     lines: [
-      'Billions of switches are useless until they are connected. Above the transistors, many layers of tiny metal wires are built.',
-      'Wires in one layer run one way, the next layer the other way, with little vertical “vias” joining them.',
+      'Billions of switches need connecting, so many layers of tiny metal wires are built above the transistors.',
+      'Each layer’s wires run across the one below, with little vertical “vias” joining them.',
       'The lowest wires are the finest; the top ones are thicker, to carry power.'
     ],
     place: 'fab', where: 'The wiring layers are made in the same fab, after the transistors.',
@@ -158,8 +158,8 @@ export const STOPS = [
     id: 10, eyebrow: 'One chip at a time', title: 'Dicing, testing, packaging',
     station: 'pack', look: [272, 1.6, 0], view: { az: 22, el: 26, dist: 15 }, scale: 'Thumb-sized package',
     lines: [
-      'A diamond saw dices the finished wafer into individual chips, called dies. One 300 mm wafer can hold thousands of small dies or just a few dozen big ones.',
-      'Dies are tested. A good die is placed on a substrate that routes its signals out, and a heat spreader goes on top.',
+      'A diamond saw cuts out dies (chips): thousands of small ones per 300 mm wafer, or dozens of big ones.',
+      'Each die that passes testing goes on a substrate that routes its signals out, with a heat spreader on top.',
       'The finished package is about the size of your thumb.'
     ],
     place: 'osat', where: 'Packaging and test plants, often run by separate companies, turn bare dies into finished chips.',
@@ -169,8 +169,8 @@ export const STOPS = [
     id: 11, eyebrow: 'Switches → logic', title: 'Building a logic gate',
     station: 'nand', look: [306, 4, -6], view: { az: 0, el: 10, dist: 14 }, scale: '4 transistors',
     lines: [
-      'Connect four transistors the right way and you get a NAND gate: its output is 0 only when both inputs are 1.',
-      'NAND is “functionally complete”: with enough of them you can build every other logic circuit, from adders to whole processors.',
+      'Four transistors make a NAND gate: its output is 0 only when both inputs are 1.',
+      'NAND is “functionally complete”: enough of them can build every logic circuit, from adders to whole processors.',
       'Click the inputs and watch which switches conduct.'
     ],
     place: 'chip', where: 'Gates like this are made of transistors and wires in the chip’s lowest layers.',
@@ -180,8 +180,8 @@ export const STOPS = [
     id: 12, eyebrow: 'Logic → arithmetic', title: 'Adding two numbers',
     station: 'adder', look: [340, 1.4, 0], view: { az: 0, el: 30, dist: 15 }, scale: 'Four full adders',
     lines: [
-      'Computers count in binary. A full adder adds two bits plus a carry; chain four of them and you can add two 4-bit numbers.',
-      'The carry “ripples” from one adder to the next, just like carrying a 1 when you add on paper.',
+      'Computers count in binary. A full adder adds two bits plus a carry; four chained add two 4-bit numbers.',
+      'The carry “ripples” from one adder to the next, like carrying a 1 on paper.',
       'Pick two numbers and watch the carry travel.'
     ],
     place: 'chip', where: 'Adders like this sit inside the processor’s arithmetic logic unit (ALU).',
@@ -191,8 +191,8 @@ export const STOPS = [
     id: 13, eyebrow: 'Arithmetic → a program', title: 'A tiny CPU',
     station: 'cpu', look: [374, 3, -6], view: { az: -6, el: 22, dist: 16 }, scale: 'A toy processor',
     lines: [
-      'A processor repeats one cycle again and again: fetch an instruction from memory, decode it, execute it.',
-      'This toy CPU runs a five-line program: load two numbers, add them with the adder from the last stop, and store the result to the screen.',
+      'A processor repeats one cycle: fetch an instruction from memory, decode it, execute it.',
+      'This toy CPU runs five lines: load two numbers, add them with that adder, store the result to the screen.',
       'Real CPUs overlap many instructions at once in a pipeline, billions of times per second.'
     ],
     place: 'chip', where: 'In a real chip, this happens in the processor core, with memory caches right next to it.',
@@ -202,8 +202,8 @@ export const STOPS = [
     id: 14, eyebrow: 'Output!', title: 'A pixel lights up',
     station: 'screen', look: [409, 3.4, 0], view: { az: 12, el: 8, dist: 15 }, scale: 'Your screen',
     lines: [
-      'The result is written into a frame buffer: a block of memory holding a number for every pixel on the screen.',
-      'Each pixel is three numbers, for red, green and blue, from 0 to 255. Display hardware turns them into light.',
+      'The result goes into a frame buffer: a block of memory holding a number for every pixel on the screen.',
+      'Each pixel is three numbers from 0 to 255, for red, green and blue, which display hardware turns into light.',
       'The CPU’s answer appears as digits. Mix your own pixel colour below.'
     ],
     place: 'device', where: 'The frame buffer lives in the graphics memory of your phone or computer.',
@@ -215,7 +215,7 @@ export const STOPS = [
     lines: [
       'Sand became pure silicon, then a single crystal, then wafers printed with light, layer after layer.',
       'Billions of switches became gates, gates became an adder, and the adder ran a program.',
-      'The program’s answer became numbers in memory, and the numbers became light. The same chips fill the servers in data centers.'
+      'Its answer became numbers in memory, then light. The same chips fill the servers in data centers.'
     ],
     place: 'device', where: 'Where each step happens:', table: [
       ['Quarry', 'Quartz and silica sand'],

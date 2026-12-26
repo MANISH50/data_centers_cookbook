@@ -36,6 +36,7 @@ collections:
       - { name: published, label: Published, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
       - { name: chapters, label: Chapters, widget: number, value_type: int }
       - { name: minutes, label: Minutes, widget: number, value_type: int }
+      - { name: essentialsMinutes, label: Essentials minutes, widget: number, value_type: int, required: false, hint: 'Magazines only: the length of the short read' }
       - { name: level, label: Level, widget: string }
       - { name: accent, label: Accent colour, widget: color }
       - { name: cover, label: Cover image path, widget: string, hint: 'Without the -sm.jpg / -lg.jpg ending, e.g. llm/images/cover' }

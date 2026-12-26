@@ -8,10 +8,10 @@ import { VOCAB, tokenize, softmax, topP, sample, rng, NEXT, ATTN_SENTENCE, atten
 
 const TL = buildTimeline(CHAPTERS);
 
-test('content: 16 chapters, valid beats and sources, recaps, about 15 minutes', () => {
+test('content: 16 chapters, valid beats and sources, recaps, about 13 minutes', () => {
   assert.deepEqual(validate(CHAPTERS, SOURCES, 16), []);
   for (const c of CHAPTERS) { assert.ok(RECAPS[c.id]?.length, c.id); assert.ok(c.where, c.id); }
-  assert.ok(TL.total >= 14 * 60 && TL.total <= 20 * 60, fmtTime(TL.total));
+  assert.ok(TL.total >= 10 * 60 && TL.total <= 15 * 60, fmtTime(TL.total));
   for (const s of SOURCES) if (s.u) assert.match(s.u, /^https:\/\//);
   for (const b of TL.beats) if (b.try) assert.ok(['tokens', 'next', 'attn', 'chip'].includes(b.try), b.try);
   assert.ok(TL.beats[0].photo && PHOTOS.length >= 20);

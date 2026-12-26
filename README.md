@@ -11,13 +11,13 @@ Each magazine has real photos, diagrams you can tap, small simulations and a qui
 
 | Issue | Magazine | Level | Chapters | Live link |
 |---|---|---|---|---|
-| 01 | **Inside the Cloud**: How a Data Center Really Works (self-playing photo walkthrough) | Beginner | 13 · about 13 min | https://manish50.github.io/data_centers_cookbook/data-centers/ |
-| 02 | **Inside the Lakehouse**: Azure Databricks, from First Notebook to Architect | Beginner to Advanced | 21 · about 2 h | https://manish50.github.io/data_centers_cookbook/azure-databricks/ |
-| 03 | **Inside the Mind of a Model**: How Claude Opus Is Built, Trained and Served | Beginner to Advanced | 25 · about 2½ h | https://manish50.github.io/data_centers_cookbook/ai-model/ |
+| 01 | **Inside the Cloud**: How a Data Center Really Works (self-playing photo walkthrough) | Beginner | 13 · about 12 min | https://manish50.github.io/data_centers_cookbook/data-centers/ |
+| 02 | **Inside the Lakehouse**: Azure Databricks, from First Notebook to Architect | Beginner to Advanced | 21 · about 2 h (Essentials 20 min) | https://manish50.github.io/data_centers_cookbook/azure-databricks/ |
+| 03 | **Inside the Mind of a Model**: How Claude Opus Is Built, Trained and Served | Beginner to Advanced | 25 · about 2½ h (Essentials 25 min) | https://manish50.github.io/data_centers_cookbook/ai-model/ |
 | 04 | **How Netflix Streams**: from Play to pixels, a flying tour | Beginner to Intermediate | 15 stops · about 20 min | https://manish50.github.io/data_centers_cookbook/netflix-streaming/ |
 | 05 | **From Sand to Signal**: how a chip is made, and how it lights a pixel (3D) | Beginner to Intermediate | 15 stops · about 25 min | https://manish50.github.io/data_centers_cookbook/sand-to-signal/ |
-| 06 | **How the Internet Moves Data**: from your tap to the ocean floor (self-playing photo walkthrough) | Beginner to Intermediate | 14 · about 9 min | https://manish50.github.io/data_centers_cookbook/internet/ |
-| 07 | **How an AI Answers**: from your message to the chips and back (self-playing photo walkthrough) | Beginner to Advanced | 16 · about 15 min | https://manish50.github.io/data_centers_cookbook/llm/ |
+| 06 | **How the Internet Moves Data**: from your tap to the ocean floor (self-playing photo walkthrough) | Beginner to Intermediate | 14 · about 8 min | https://manish50.github.io/data_centers_cookbook/internet/ |
+| 07 | **How an AI Answers**: from your message to the chips and back (self-playing photo walkthrough) | Beginner to Advanced | 16 · about 13 min | https://manish50.github.io/data_centers_cookbook/llm/ |
 
 The home page remembers the last chapter you reached in each magazine and offers **Continue reading**.
 That progress is stored only in your browser (`localStorage`), and every page still works when storage is blocked.
@@ -37,7 +37,7 @@ Any mix works: the guide speaking with no text on screen, text with no guide, or
 - **Issues 04 and 05:** she is docked in the corner and reads each stop as it opens; **Listen** reads it again, and the Auto tour waits for her.
 - **Issues 02 and 03:** **Listen** reads the magazine aloud from the paragraph you are on, highlighting each one (these pages have Guide and Voice switches; the magazine itself is the text).
 
-She is a drawn character, not a real person. Her voice is your browser's built-in speech (Web Speech API), so it sounds different on each device, and browsers only allow it after your first tap or click. Code: `shared/display.js` (the setting and menu), `shared/anchor.js` (the guide), `shared/guide-dock.js` (docked guide and Listen), `shared/listen.js` (magazines). Tests: `node --test shared/tests/*.test.mjs` and `node shared/tests/e2e-display.mjs http://localhost:8765/`.
+She is a drawn character, not a real person. Her voice is your browser's built-in speech (Web Speech API), so it sounds different on each device, and browsers only allow it after your first tap or click. Code: `shared/display.js` (the setting and menu), `shared/anchor.js` (the guide), `shared/guide-dock.js` (docked guide and Listen), `shared/listen.js` (magazines). Tests: `node --test shared/tests/*.test.mjs` `node shared/tests/e2e-display.mjs http://localhost:8765/` and `node shared/tests/e2e-essentials.mjs http://localhost:8765/`.
 
 ## How the site is organised
 
@@ -63,6 +63,8 @@ shared/tokens.css           design tokens: fonts, colours, light and dark themes
 shared/chrome.css           top bar, text version and dialogs of the five players
 shared/magazine.css         shared look of the two magazines (Issues 02 and 03)
 shared/theme.js             light/dark button; one choice for the whole library
+shared/essentials.js        the Essentials (short read) switch of the two magazines; folds text, removes nothing
+scripts/check-facts.mjs     compares the issues with main: no number, source, term or chapter lost; length limits; word table
 shared/                     the walkthrough player, guide and Display settings used by the issues; tests/
 vendor/three.min.js         three.js r186, used by Issue 05 (MIT, see vendor/LICENSE-three.txt)
 index.html, sitemap.xml     the previous home page and sitemap, kept only until Pages publishes from the workflow
@@ -103,7 +105,7 @@ node shared/tests/e2e-site.mjs http://localhost:8765/data_centers_cookbook/   # 
 
 ![Inside the Cloud: a real server hall with the caption and the guide](data-centers/images/screenshot.jpg)
 
-A self-playing walkthrough of a data center **in real photos**, about 13 minutes at 1×, in 13 chapters: what a data center is, the guided tour, servers and GPUs, the journey of a request, power and a full power cut, cooling and water, security and fire, redundancy and tiers, virtualization and the cloud, real-life traces, energy and the planet, and how data centers are planned, built and run.
+A self-playing walkthrough of a data center **in real photos**, about 12 minutes at 1×, in 13 chapters: what a data center is, the guided tour, servers and GPUs, the journey of a request, power and a full power cut, cooling and water, security and fire, redundancy and tiers, virtualization and the cloud, real-life traces, energy and the planet, and how data centers are planned, built and run.
 
 **How it plays.** Like a film, every beat is a **real photo** filling the screen with a slow pan and zoom, a typed caption, labels pinned to parts of the photo, and stat cards for sourced numbers. A drawn **guide** in the caption box reads each caption aloud with your browser's built-in speech (Web Speech API): she picks a woman's English voice when the device has one, and the film waits for her if a beat ends before she does. The 🔊 button or **V** turns her off (remembered); browsers only allow speech after your first tap or click. She is a drawn character, not a real person, and her voice sounds different on each device.
 Only ideas a camera can't see get **minimal animation**: a small flat diagram over the photo. **Photos** opens a gallery of every photo; tap one to jump to it (or link to `#photos`). Marks under the timeline show where each photo starts. Pause, scrub, jump to a chapter, change the speed or turn captions off at any time; reduced-motion settings stop autoplay and the pan and zoom.
@@ -578,7 +580,7 @@ Facts come from ASML ([How microchips are made](https://www.asml.com/en/technolo
 
 ![How the Internet Moves Data: a real photo with the route map and the guide](internet/images/screenshot.jpg)
 
-A self-playing walkthrough **in real photos** of how a message crosses the internet, about 9 minutes at 1× (longer with the guide's voice), Beginner to Intermediate. Every chapter says where it happens.
+A self-playing walkthrough **in real photos** of how a message crosses the internet, about 8 minutes at 1× (longer with the guide's voice), Beginner to Intermediate. Every chapter says where it happens.
 
 **How it plays.** Like a film, every beat is a **real photo** filling the screen with a slow pan and zoom, a typed caption, labels pinned to parts of the photo, and stat cards for sourced numbers. A drawn **guide** in the caption box reads each caption aloud with your browser's built-in speech (Web Speech API): she picks a woman's English voice when the device has one, and the film waits for her if a beat ends before she does. The 🔊 button or **V** turns her off (remembered); browsers only allow speech after your first tap or click. She is a drawn character, not a real person, and her voice sounds different on each device.
 Only ideas a camera can't see get **minimal animation**: a small flat diagram over the photo. **Photos** opens a gallery of every photo; tap one to jump to it (or link to `#photos`). Marks under the timeline show where each photo starts. Pause, scrub, jump to a chapter, change the speed or turn captions off at any time; reduced-motion settings stop autoplay and the pan and zoom.
@@ -659,7 +661,7 @@ Lance Cheung/Multimedia PhotoJournalist, [Wikimedia Commons](https://commons.wik
 
 ![How an AI Answers: a real photo of GPUs with a diagram and the guide](llm/images/screenshot.jpg)
 
-A self-playing walkthrough **in real photos** that follows one chat message from the moment you press Enter until the answer streams back, about 15 minutes at 1× (longer with the guide's voice), Beginner to Advanced. It plays like Issues 01 and 06: real photos with a slow pan and zoom, a guide who reads every caption, small flat diagrams only for ideas you can't photograph, a Photos gallery and a text version.
+A self-playing walkthrough **in real photos** that follows one chat message from the moment you press Enter until the answer streams back, about 13 minutes at 1× (longer with the guide's voice), Beginner to Advanced. It plays like Issues 01 and 06: real photos with a slow pan and zoom, a guide who reads every caption, small flat diagrams only for ideas you can't photograph, a Photos gallery and a text version.
 
 | # | Chapter | What it explains |
 |---|---|---|

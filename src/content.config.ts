@@ -33,6 +33,7 @@ const issues = defineCollection({
     published: z.coerce.date(),
     chapters: z.number().int().positive(),
     minutes: z.number().int().positive(),
+    essentialsMinutes: z.number().int().positive().optional(),
     level: z.string(),
     accent: colour,
     cover: z.string().regex(/^[a-z0-9-]+\/[a-z0-9/-]+$/, 'a path like llm/images/cover (no -sm.jpg ending)'),
