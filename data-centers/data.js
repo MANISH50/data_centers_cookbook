@@ -33,134 +33,134 @@ export const CHAPTERS = [
   { id: "ch1", title: "What is a data center?", sub: "The cloud has an address",
     beats: [
       b("You pay ₹20 for a cup of tea with UPI. Before the speaker says “payment received”, two banks have checked, agreed and saved your payment.", { photo: "coins", d: 9 }),
-      b("Where did that happen? Not in your phone, not in the shop, but inside big buildings full of computers, maybe hundreds of kilometres away. They are data centers.", { photo: "dalles", focus: [0.5,0.55,1.05] }),
+      b("That happened not in your phone or the shop, but in big buildings full of computers, maybe hundreds of kilometres away: data centers.", { d: 7, photo: "dalles", focus: [0.5,0.55,1.05] }),
       b("A data center is a factory for information. It runs day and night, doing three jobs with data: store, move and compute.", { photo: "cern-hall", cue: "smc" }),
-      b("Why not just use your phone? YouTube receives far more new video every minute than any phone could hold. So we share giant, always-on computers: “the cloud”.", { photo: "cern-building", focus: [0.5,0.45,1], d: 9 }),
+      b("No phone could do this alone: YouTube receives far more new video every minute than one could hold. So we share giant, always-on computers, “the cloud”.", { photo: "cern-building", focus: [0.5,0.45,1], d: 8.5 }),
       b("The cloud isn’t in the sky. It’s in a warehouse with very good air conditioning.", { photo: "towers", focus: [0.5,0.4,1.1], plabels: [["Rooftop cooling fans",[0.45,0.35]]] }),
-      b("Data centers come in every size: a server closet, a company data center, a shared colocation building, and hyperscale campuses run by the biggest cloud companies.", { photo: "campus-aerial", d: 9.5, cue: "sizes" }),
+      b("They come in every size: a server closet, a company data center, a shared colocation building, and the hyperscale campuses of the biggest cloud companies.", { photo: "campus-aerial", d: 9, cue: "sizes" }),
       b("Every one of the 21.63 billion UPI payments made in December 2025 ran through data centers like this.", { photo: "wmf-racks", stat: ["21.63 billion","UPI payments in one month (Dec 2025)","npci"] }),
-      b("ENIAC, one of the first big computers (1945), filled a room of about 167 m² and used around 150 kW. A phone today is millions of times faster. A data center is a building full of today’s computers.", { photo: "eniac", d: 10 })
+      b("ENIAC, one of the first big computers (1945), filled about 167 m² and used around 150 kW. A phone today is millions of times faster.", { photo: "eniac", d: 6.5 })
     ]
   },
   { id: "ch2", title: "The guided tour", sub: "A football field of humming boxes",
     beats: [
       b("Step inside. The hall is bigger than a football field: loud, bright, chilly, and almost empty of people.", { photo: "bluegene-hall", d: 8 }),
-      b("Most of the building isn’t for computers. It’s for what computers need: power, cooling, network and security.", { photo: "crah", focus: [0.5,0.6,1], d: 12, cue: "zones" }),
-      b("Servers slide into racks: steel cabinets about 2 m tall and 60 cm wide. Height is counted in rack units: 1U is 4.45 cm, and a standard rack has 42.", { photo: "blue-racks", focus: [0.5,0.5,1.1], plabels: [["One rack: about 2 m tall",[0.5,0.3]]] }),
-      b("Data lives on different kinds of storage, each a trade-off between speed and cost: RAM is your desk, an SSD a filing cabinet that opens instantly, a hard disk a big warehouse, and tape a deep archive.", { photo: "library", d: 11, cue: "storage" }),
+      b("Most of the building is for what computers need: power, cooling, network and security.", { photo: "crah", focus: [0.5,0.6,1], d: 10, cue: "zones" }),
+      b("Servers slide into racks: steel cabinets about 2 m tall and 60 cm wide. One rack unit, 1U, is 4.45 cm high; a standard rack has 42.", { d: 7.5, photo: "blue-racks", focus: [0.5,0.5,1.1], plabels: [["One rack: about 2 m tall",[0.5,0.3]]] }),
+      b("Storage trades speed for cost: RAM is your desk, an SSD a filing cabinet that opens instantly, a hard disk a big warehouse, and tape a deep archive.", { photo: "library", d: 8.5, cue: "storage" }),
       b("One LTO-10 tape cartridge holds up to 40 TB and can sit safely for decades.", { photo: "tape", cue: "storage", p0: 0.9, stat: ["40 TB","on one LTO-10 tape cartridge","lto"] }),
-      b("Never just one copy. Drives fail every day, so data is kept on several drives (RAID), several servers and often another building. A broken drive is swapped, and the copies quietly rebuild.", { photo: "rack-servers", focus: [0.5,0.4,1.2], d: 10, cue: "copies" }),
-      b("Every rack has a switch, a small post office. Big sites use spine and leaf: every leaf connects to every spine, so any server is a few hops away, and one spine can fail safely.", { photo: "switches", focus: [0.45,0.5,1.05], plabels: [["A switch: the rack’s post office",[0.5,0.55]]], d: 10, cue: "spineleaf" }),
-      b("Most traffic never leaves the building: servers talk to each other far more than to you. Cisco once estimated about 70% stays inside. Engineers call it “east-west” traffic.", { photo: "cabling", cue: "eastwest", stat: ["~70%","of data center traffic stays inside (Cisco estimate)"] })
+      b("Drives fail every day, so data is kept on several drives (RAID), several servers and often another building. A broken drive is swapped, and the copies rebuild.", { photo: "rack-servers", focus: [0.5,0.4,1.2], d: 8.5, cue: "copies" }),
+      b("Every rack has a switch. In a spine-and-leaf network, every leaf connects to every spine: any server is a few hops away, and one spine can fail safely.", { photo: "switches", focus: [0.45,0.5,1.05], plabels: [["A switch: the rack’s post office",[0.5,0.55]]], d: 8, cue: "spineleaf" }),
+      b("Servers talk to each other far more than to you. Cisco once estimated about 70% of traffic never leaves the building: “east-west” traffic.", { d: 7, photo: "cabling", cue: "eastwest", stat: ["~70%","of data center traffic stays inside (Cisco estimate)"] })
     ]
   },
   { id: "ch3", title: "Meet the servers", sub: "Computers that never sleep",
     beats: [
       b("A server is any computer whose job is to serve: it waits for requests, like “show me this video” or “save this payment”, and answers them.", { photo: "wmf-servers", d: 8 }),
-      b("Three shapes: the rack server, a flat “pizza box” 1U or 2U thick; the blade server, thin computers sharing one chassis; and the tower, a desktop-like box for small offices.", { photo: "blade", d: 10 }),
-      b("Open the lid: a CPU (the brain), RAM (the desk), drives (the filing cabinet), fans and heatsinks, two power supplies so one can fail safely, and a network card.", { photo: "inside-server", focus: [0.55,0.45,1.1], plabels: [["Fans",[0.5,0.45]],["Memory (RAM)",[0.56,0.3]],["Power supply",[0.57,0.16]],["Drive",[0.87,0.57]]], d: 10 }),
-      b("Servers are also named for their job: web and app servers answer and think, database servers keep records exact, storage servers are mostly drives, and AI servers do the heavy maths.", { photo: "web-servers", d: 10 }),
+      b("Three shapes: the rack server, a flat “pizza box” 1U or 2U thick; the blade, thin computers sharing one chassis; and the tower, for small offices.", { photo: "blade", d: 8.5 }),
+      b("Open the lid: a CPU (the brain), RAM, drives, fans and heatsinks, two power supplies so one can fail safely, and a network card.", { photo: "inside-server", focus: [0.55,0.45,1.1], plabels: [["Fans",[0.5,0.45]],["Memory (RAM)",[0.56,0.3]],["Power supply",[0.57,0.16]],["Drive",[0.87,0.57]]], d: 8.5 }),
+      b("Servers are also named for their job: web and app servers answer and think, database servers keep exact records, storage servers are mostly drives.", { photo: "web-servers", d: 7.5 }),
       b("Edge servers sit close to people, at phone towers and inside internet providers. Mainframes handle huge numbers of critical transactions, like card payments, with almost no downtime.", { photo: "mast", d: 9 }),
-      b("An AI server is built around 8 GPUs. NVIDIA’s DGX B300 is rated at about 14.5 kW: as much as 20 to 30 normal servers.", { photo: "h100s", plabels: [["GPUs under their heatsinks",[0.5,0.45]]], stat: ["~14.5 kW","one 8-GPU AI server (NVIDIA DGX B300)","nvidia"] }),
-      b("Why GPUs? AI is mostly multiplying huge grids of numbers. A CPU is a few brilliant chefs; a GPU is a stadium crowd holding coloured cards, thousands doing tiny jobs at once.", { photo: "tsubame-node", focus: [0.5,0.5,1.1], d: 10, cue: "crowd" }),
-      b("Rack-scale AI: one NVIDIA GB300 NVL72 rack links 72 GPUs, draws about 132–140 kW and is cooled by liquid flowing through every tray.", { photo: "ai-rack", stat: ["72 GPUs","in one liquid-cooled rack, ~132–140 kW","nvidia"] })
+      b("AI servers do the heavy maths, built around 8 GPUs. NVIDIA’s DGX B300 is rated at about 14.5 kW: as much as 20 to 30 normal servers.", { photo: "h100s", plabels: [["GPUs under their heatsinks",[0.5,0.45]]], stat: ["~14.5 kW","one 8-GPU AI server (NVIDIA DGX B300)","nvidia"] }),
+      b("AI is mostly multiplying huge grids of numbers. A CPU is a few brilliant chefs; a GPU is a stadium crowd, thousands doing tiny jobs at once.", { photo: "tsubame-node", focus: [0.5,0.5,1.1], d: 8.5, cue: "crowd" }),
+      b("One NVIDIA GB300 NVL72 rack links 72 GPUs, draws about 132–140 kW and is cooled by liquid flowing through every tray.", { d: 8, photo: "ai-rack", stat: ["72 GPUs","in one liquid-cooled rack, ~132–140 kW","nvidia"] })
     ]
   },
   { id: "ch4", title: "The journey of a request", sub: "0.2 seconds, a thousand kilometres",
     beats: [
-      b("Press Enter. First, DNS, the internet’s phone book, turns a name like shop.example.com into a number address: an IP address.", { photo: "catalog", cue: "req", p0: 0, p1: 0.14 }),
-      b("Routers pass your packets hop by hop, over underground and undersea fibre, all the way to the data center’s meet-me room.", { photo: "fibre", cue: "req", p0: 0.14, p1: 0.46 }),
+      b("Press Enter. First, DNS, the internet’s phone book, turns a name like shop.example.com into an IP address.", { d: 7, photo: "catalog", cue: "req", p0: 0, p1: 0.14 }),
+      b("Routers pass your packets hop by hop, over underground and undersea fibre, to the data center’s meet-me room (Issue 06 follows them).", { photo: "fibre", cue: "req", p0: 0.14, p1: 0.46 }),
       b("A firewall checks every packet and blocks anything suspicious. A load balancer, like traffic police, picks a server that isn’t busy.", { photo: "atc", cue: "req", p0: 0.46, p1: 0.6 }),
-      b("The web server works out what you need, the app server does the thinking (prices, stock, your cart), and the database hands back the stored facts.", { photo: "web-servers", focus: [0.5,0.5,1.3], cue: "req", p0: 0.6, p1: 0.82 }),
-      b("Then the answer races back the same way. A normal page takes about a tenth of a second or two.", { photo: "cabling", focus: [0.4,0.5,1.2], cue: "req", p0: 0.82, p1: 1 }),
-      b("Light in fibre covers about 200,000 km per second. Mumbai to Singapore and back is about 8,000 km of cable: at least 40 ms for the light alone. That’s why data centers are built close to their users.", { photo: "cable-samples", plabels: [["Glass fibres at the core",[0.13,0.06]]], d: 10, stat: ["≥ 40 ms","Mumbai ↔ Singapore round trip, light alone","physics"] }),
-      b("A website looks things up. A chatbot works things out: its answer doesn’t exist until a model writes it, one token at a time on GPU servers, streamed to you as it’s made.", { photo: "tsubame-node", d: 10, cue: "chat" }),
+      b("The web server works out what you need, the app server does the thinking (prices, stock, your cart), and the database hands back stored facts.", { d: 8, photo: "web-servers", focus: [0.5,0.5,1.3], cue: "req", p0: 0.6, p1: 0.82 }),
+      b("The answer races back the same way. A normal page takes about a tenth of a second or two.", { d: 8, photo: "cabling", focus: [0.4,0.5,1.2], cue: "req", p0: 0.82, p1: 1 }),
+      b("Mumbai to Singapore and back is about 8,000 km of cable. At about 200,000 km per second, light needs at least 40 ms, so distance matters.", { photo: "cable-samples", plabels: [["Glass fibres at the core",[0.13,0.06]]], d: 7, stat: ["≥ 40 ms","Mumbai ↔ Singapore round trip, light alone","physics"] }),
+      b("A website looks things up. A chatbot works things out: a model on GPU servers writes the answer one token at a time (Issue 07).", { photo: "tsubame-node", d: 7.5, cue: "chat" }),
       b("Google measured a median Gemini text question at about 0.24 Wh of energy and 0.26 ml of cooling water: roughly five drops.", { photo: "reservoir", cue: "chat", stat: ["0.24 Wh · 0.26 ml","median Gemini text prompt (Google, Aug 2025)","gemini"] })
     ]
   },
   { id: "ch5", title: "Power", sub: "Never, ever switch off",
     beats: [
-      b("A data center’s power has one rule: the servers must never notice when anything goes wrong. So power arrives by more than one road, with a backup for the backup.", { photo: "substation", d: 9 }),
-      b("Electricity steps down on its way in: grid → substation → transformer → switchgear → UPS → PDU → the power strip in each rack → each server’s power supply.", { photo: "switchgear", d: 11, cue: "power" }),
-      b("Every server has two power supplies: one on path A, one on path B, each with its own switchgear, UPS and PDUs. Either path can carry the full load. This is called 2N.", { photo: "ups-row", focus: [0.5,0.5,1.1], d: 10, cue: "ab" }),
-      b("The UPS keeps its batteries permanently connected, so a grid failure causes no gap at all. Batteries are only a bridge: usually 5 to 10 minutes at full load.", { photo: "batteries", plabels: [["Batteries, always connected",[0.5,0.5]]] }),
+      b("A data center’s power has one rule: the servers must never notice a problem. So power arrives by more than one road, with a backup for the backup.", { photo: "substation", d: 8.5 }),
+      b("Electricity steps down on its way in: grid → substation → transformer → switchgear → UPS → PDU → the rack’s power strip → each server’s power supply.", { photo: "switchgear", d: 10.5, cue: "power" }),
+      b("Every server has two power supplies, on paths A and B, each with its own switchgear, UPS and PDUs. Either can carry the full load: this is 2N.", { photo: "ups-row", focus: [0.5,0.5,1.1], d: 8.5, cue: "ab" }),
+      b("The UPS keeps its batteries permanently connected, so a grid failure causes no gap. They are only a bridge: usually 5 to 10 minutes at full load.", { d: 8, photo: "batteries", plabels: [["Batteries, always connected",[0.5,0.5]]] }),
       b("Now watch a power cut. The grid fails, and in the same instant the UPS batteries carry every server.", { photo: "batteries", focus: [0.6,0.5,1.3], d: 9, cue: "cut", p0: 0, p1: 0.4 }),
       b("About 10 seconds later the diesel generators have started and settled, and the automatic transfer switch moves the load onto them.", { photo: "gen-row", d: 9, cue: "cut", p0: 0.4, p1: 0.75 }),
-      b("Generators can run for hours: the Uptime Institute’s design standard asks for at least 12 hours of fuel on site. When the grid returns, the load moves back.", { photo: "gen-row", focus: [0.6,0.5,1.15], d: 9, cue: "cut", p0: 0.75, p1: 1, stat: ["12 h","minimum fuel on site (Uptime Institute Tier Standard)","tier"] }),
-      b("Power is the No. 1 cause of big outages: 54% of operators said their most recent serious outage was caused by a power problem.", { photo: "batteries", focus: [0.4,0.5,1.15], stat: ["54%","of serious outages were power problems (Uptime Institute 2025)","uptime"] }),
-      b("A large AI campus can need hundreds of megawatts, as much as a city. Getting a big enough grid connection is often the slowest part of building one.", { photo: "power-lines", d: 9 })
+      b("The Uptime Institute’s design standard asks for at least 12 hours of generator fuel on site. When the grid returns, the load moves back.", { photo: "gen-row", focus: [0.6,0.5,1.15], d: 7.5, cue: "cut", p0: 0.75, p1: 1, stat: ["12 h","minimum fuel on site (Uptime Institute Tier Standard)","tier"] }),
+      b("Power is the No. 1 cause of big outages: 54% of operators blamed it for their most recent serious one.", { d: 7, photo: "batteries", focus: [0.4,0.5,1.15], stat: ["54%","of serious outages were power problems (Uptime Institute 2025)","uptime"] }),
+      b("A large AI campus can need hundreds of megawatts, as much as a city. A big enough grid connection is often the slowest part of building one.", { photo: "power-lines", d: 8.5 })
     ]
   },
   { id: "ch6", title: "Cooling", sub: "A room full of hair-dryers",
     beats: [
-      b("Almost every watt a server uses turns into heat. The industry’s ASHRAE guidelines recommend inlet air of about 18–27 °C: chilly for a person, comfy for a computer.", { photo: "cold-aisle", focus: [0.5,0.6,1], cue: "air", stat: ["18–27 °C","recommended server inlet air (ASHRAE)","ashrae"] }),
-      b("Racks face front to front and back to back. The fronts share a cold aisle; the backs share a hot aisle. Containment adds doors and a roof so hot and cold air never mix.", { photo: "cold-aisle", focus: [0.5,0.45,1.25], plabels: [["Cold aisle",[0.5,0.75]]], d: 10, cue: "air" }),
-      b("In many halls the floor is raised about half a metre. Cooling units (CRAHs) push cold air underneath, and it rises through perforated tiles in the cold aisle.", { photo: "crah", plabels: [["Perforated floor tiles",[0.6,0.8]],["Cooling units",[0.4,0.45]]], d: 10, cue: "air" }),
-      b("The CRAHs pass the hot air over coils of cold water. A chiller takes the heat out of the water, and cooling towers release it into the outside air.", { photo: "chiller", d: 10, cue: "heatout" }),
-      b("Cooling towers evaporate a little water to carry away a lot of heat: about 0.63 kWh for every litre. That water is gone into the sky.", { photo: "towers", stat: ["0.63 kWh","of heat carried away per litre evaporated","physics"] }),
-      b("Water efficiency is measured as WUE: litres per kWh of IT energy. Meta ≈ 0.18 (2023), Microsoft 0.30 (FY24), US average 0.36 (2023). Lower is better.", { photo: "reservoir", focus: [0.5,0.5,1.15], d: 9, stat: ["0.18 · 0.30 · 0.36","L/kWh: Meta · Microsoft · US average","lbnl"] }),
-      b("Water carries about 3,500 times more heat than the same volume of air. So AI racks put cold plates on every chip, or sink servers into tanks of fluid, with the same coolant going round in a closed loop.", { photo: "tpu-board", plabels: [["Cold plates on the chips",[0.42,0.38]],["Liquid pipes",[0.6,0.58]]], d: 10, stat: ["~3,500×","heat carried by water vs the same volume of air","physics"] }),
-      b("Microsoft says its 2024 zero-water design, a closed liquid loop with no evaporation, saves over 125 million litres a year per site. The first pilots are due in 2026.", { photo: "pipes", focus: [0.5,0.5,1.2], d: 9, stat: ["125 million L","of water saved per site each year (Microsoft)","msft"] })
+      b("Almost every watt a server uses turns into heat. ASHRAE, the industry guide, recommends inlet air of about 18–27 °C: chilly for a person, comfy for a computer.", { photo: "cold-aisle", focus: [0.5,0.6,1], cue: "air", stat: ["18–27 °C","recommended server inlet air (ASHRAE)","ashrae"] }),
+      b("Racks face front to front across a cold aisle and back to back across a hot aisle. Doors and a roof (containment) stop the air mixing.", { photo: "cold-aisle", focus: [0.5,0.45,1.25], plabels: [["Cold aisle",[0.5,0.75]]], d: 7.5, cue: "air" }),
+      b("In many halls the floor is raised about half a metre. Cooling units (CRAHs) push cold air underneath, and it rises through tiles in the cold aisle.", { photo: "crah", plabels: [["Perforated floor tiles",[0.6,0.8]],["Cooling units",[0.4,0.45]]], d: 9.5, cue: "air" }),
+      b("The CRAHs cool the hot air over coils of cold water. A chiller takes the heat out of the water, and cooling towers release it outside.", { photo: "chiller", d: 9, cue: "heatout" }),
+      b("Cooling towers evaporate a little water to carry away a lot of heat: about 0.63 kWh for every litre.", { d: 6, photo: "towers", stat: ["0.63 kWh","of heat carried away per litre evaporated","physics"] }),
+      b("Water efficiency is WUE: litres per kWh of IT energy, lower is better. Meta ≈ 0.18 (2023), Microsoft 0.30 (FY24), US average 0.36 (2023).", { photo: "reservoir", focus: [0.5,0.5,1.15], d: 8.5, stat: ["0.18 · 0.30 · 0.36","L/kWh: Meta · Microsoft · US average","lbnl"] }),
+      b("Water carries about 3,500 times more heat than the same volume of air. So AI racks put cold plates on chips, or sink servers in fluid.", { photo: "tpu-board", plabels: [["Cold plates on the chips",[0.42,0.38]],["Liquid pipes",[0.6,0.58]]], d: 6.5, stat: ["~3,500×","heat carried by water vs the same volume of air","physics"] }),
+      b("Microsoft says its 2024 zero-water design, a closed liquid loop with no evaporation, saves over 125 million litres a year per site. First pilots are due in 2026.", { photo: "pipes", focus: [0.5,0.5,1.2], d: 8.5, stat: ["125 million L","of water saved per site each year (Microsoft)","msft"] })
     ]
   },
   { id: "ch7", title: "Security, fire and monitoring", sub: "Harder to enter than an airport",
     beats: [
       b("Security works like an onion, layer after layer. First a fence, a guarded gate and cameras.", { photo: "cage" }),
-      b("Then a mantrap that lets one person through at a time, and badges and fingerprints for every room. Even the staff need permission for each door.", { photo: "cage", focus: [0.5,0.5,1.2] }),
-      b("In shared buildings, each customer’s racks sit inside a locked cage. Old drives are wiped, then crushed or shredded on site, so no data leaves on a forgotten disk.", { photo: "cage" }),
-      b("Fire is fought with gas, not water. VESDA pipes sip the air nonstop and can smell smoke from an overheating cable long before anyone could see it.", { photo: "fire-gas", d: 9 }),
-      b("A second detector confirms. Alarms warn people out, doors close, and clean-agent gas floods the room in about 10 seconds. The fire goes out with no mess.", { photo: "fire-gas", d: 9, stat: ["~10 s","clean-agent gas discharge (NFPA 2001)","nfpa"] }),
-      b("Thousands of sensors report every few seconds: temperatures, power, leaks, every door. It flows into DCIM software and the screens of the NOC, watched 24 hours a day.", { photo: "code", d: 9 })
+      b("Then a mantrap that lets one person through at a time, and badges and fingerprints for every room, even for staff.", { d: 7, photo: "cage", focus: [0.5,0.5,1.2] }),
+      b("In shared buildings, each customer’s racks sit in a locked cage. Old drives are wiped, then crushed or shredded on site, so no data leaves.", { d: 7.5, photo: "cage" }),
+      b("Fire is fought with gas, not water. VESDA pipes sip the air nonstop and can smell an overheating cable long before anyone sees smoke.", { photo: "fire-gas", d: 8 }),
+      b("A second detector confirms. Alarms warn people out, doors close, and clean-agent gas floods the room in about 10 seconds, with no mess.", { photo: "fire-gas", d: 7.5, stat: ["~10 s","clean-agent gas discharge (NFPA 2001)","nfpa"] }),
+      b("Thousands of sensors report temperatures, power, leaks and doors every few seconds to DCIM software and the NOC’s screens, watched 24 hours a day.", { photo: "code", d: 7.5 })
     ]
   },
   { id: "ch8", title: "Redundancy, uptime and tiers", sub: "A spare for everything",
     beats: [
-      b("99.9% sounds perfect, but it still allows almost 9 hours of downtime a year. Everything breaks eventually, so data centers make sure a spare is already there.", { photo: "pitstop", stat: ["99.9%","≈ 9 hours of downtime a year"] }),
-      b("N: exactly what you need. The hall needs 4 cooling units and has 4. If one fails, the hall runs short.", { photo: "crah", focus: [0.4,0.5,1.1], cue: "red" }),
+      b("99.9% sounds perfect, but it allows almost 9 hours of downtime a year. Everything breaks eventually, so a spare is kept ready.", { d: 7, photo: "pitstop", stat: ["99.9%","≈ 9 hours of downtime a year"] }),
+      b("N: exactly what you need. The hall needs 4 cooling units and has 4. If one fails, it runs short.", { d: 8, photo: "crah", focus: [0.4,0.5,1.1], cue: "red" }),
       b("N+1: one spare. Any one unit can fail, or be taken out for service, and everything stays cool.", { photo: "crah", focus: [0.6,0.5,1.1], cue: "red" }),
-      b("2N: a full second copy, sides A and B, each able to carry everything. 2N+1 adds a spare on top, for places where failure is not an option.", { photo: "ups-row", d: 9.5, cue: "red" }),
-      b("Uptime is counted in nines. 99.9% allows about 8.8 hours of downtime a year, 99.99% about 53 minutes, and 99.999% about 5 minutes. Each extra nine cuts it by ten.", { photo: "blue-racks", d: 10, cue: "nines" }),
-      b("The Uptime Institute rates designs Tier I to IV: basic (≈ 28.8 h down a year), spare parts (≈ 22 h), fix-it-while-running (≈ 1.6 h) and fault tolerant (≈ 26 minutes).", { photo: "bluegene-hall", focus: [0.5,0.5,1.15], d: 10.5, cue: "tiers" }),
-      b("The biggest single point of failure is often the whole building. So banks and clouds run a second site far away, ready to take over after a flood, a fire or a city-wide blackout.", { photo: "campus-aerial", focus: [0.5,0.5,1.2], d: 9, cue: "dr" })
+      b("2N: a full second copy, sides A and B, each able to carry everything. 2N+1 adds a spare on top, where failure is not an option.", { photo: "ups-row", d: 9, cue: "red" }),
+      b("Uptime is counted in nines. 99.9% allows about 8.8 hours of downtime a year, 99.99% about 53 minutes, and 99.999% about 5 minutes.", { photo: "blue-racks", d: 7.5, cue: "nines" }),
+      b("The Uptime Institute’s Tiers I to IV: basic (≈ 28.8 h down a year), spare parts (≈ 22 h), fix-it-while-running (≈ 1.6 h), fault tolerant (≈ 26 minutes).", { photo: "bluegene-hall", focus: [0.5,0.5,1.15], d: 9.5, cue: "tiers" }),
+      b("The biggest single point of failure is often the building itself. So banks and clouds run a second site far away, ready after a flood, fire or blackout.", { photo: "campus-aerial", focus: [0.5,0.5,1.2], d: 7.5, cue: "dr" })
     ]
   },
   { id: "ch9", title: "Virtualization and the cloud", sub: "One machine, many tenants",
     beats: [
-      b("Years ago, companies ran one app per server. A 2014 NRDC study found typical company servers busy only 12–18% of the time: like driving a bus with two passengers.", { photo: "rack-servers", cue: "virt", stat: ["12–18%","typical company server utilization (NRDC 2014)","nrdc"] }),
-      b("A hypervisor splits one physical server into many virtual machines. Each thinks it’s a whole computer: like turning a big house into flats.", { photo: "wmf-servers", focus: [0.5,0.5,1.2], cue: "virt" }),
-      b("Containers are lighter: lunchboxes that share one operating system and start in seconds. Kubernetes is the dispatcher that places them and restarts any that crash.", { photo: "containers", d: 9.5, cue: "virt" }),
-      b("Rent those slices over the internet, by the minute, and you have the cloud. Cloud servers were typically busy about 65% of the time.", { photo: "cern-hall", focus: [0.5,0.55,1.15], cue: "virt", stat: ["~65%","typical cloud server utilization (NRDC 2014, cited by AWS)","nrdc"] }),
+      b("Years ago, companies ran one app per server. A 2014 NRDC study found typical servers busy only 12–18% of the time: a bus with two passengers.", { d: 7.5, photo: "rack-servers", cue: "virt", stat: ["12–18%","typical company server utilization (NRDC 2014)","nrdc"] }),
+      b("A hypervisor splits one physical server into many virtual machines, each acting like a whole computer: a big house turned into flats.", { d: 8, photo: "wmf-servers", focus: [0.5,0.5,1.2], cue: "virt" }),
+      b("Containers are lighter: they share one operating system and start in seconds. Kubernetes is the dispatcher that places them and restarts any that crash.", { photo: "containers", d: 9, cue: "virt" }),
+      b("Rent those slices over the internet, by the minute, and you have the cloud. Its servers were typically busy about 65% of the time.", { photo: "cern-hall", focus: [0.5,0.55,1.15], cue: "virt", stat: ["~65%","typical cloud server utilization (NRDC 2014, cited by AWS)","nrdc"] }),
       b("Clouds group data centers into regions, each with several availability zones: separate buildings with their own power, cooling and network, tens of kilometres apart.", { photo: "dalles", d: 10, cue: "globe" })
     ]
   },
   { id: "ch10", title: "Real life, traced", sub: "Follow what you do through the building",
     beats: [
-      b("Every “cloud” thing you do is a short trip through a real building, and every trip costs a little electricity and a little water. Here are four of them.", { photo: "wmf-racks", focus: [0.5,0.5,1.15], d: 8 }),
-      b("Streaming video leans on edge caches near you, which send most of the bytes, and on huge storage halls holding the video library.", { photo: "fisheye-rack", cue: "trace" }),
+      b("Every “cloud” thing you do is a short trip through a real building, costing a little electricity and water. Here are a few.", { photo: "wmf-racks", focus: [0.5,0.5,1.15], d: 6.5 }),
+      b("Streaming video leans on edge caches near you, which send most of the bytes, and on huge storage halls holding the library.", { d: 8, photo: "fisheye-rack", cue: "trace" }),
       b("A UPI payment leans on databases, logs and redundancy: banks, NPCI and backup sites all running 24/7.", { photo: "coins", cue: "trace" }),
-      b("A chatbot, or a Claude Code session, does its thinking on racks of AI chips, round trip after round trip, while the coding tools run on your laptop.", { photo: "ai-rack", cue: "trace" }),
-      b("A Spark job on Databricks starts virtual machines, reads object storage, and shuffles data across the network between its workers.", { photo: "tsubame-node", focus: [0.5,0.5,1.2], cue: "trace" }),
+      b("A chatbot, or a Claude Code session, thinks on racks of AI chips, round trip after round trip, while the coding tools run on your laptop.", { d: 8, photo: "ai-rack", cue: "trace" }),
+      b("A Spark job on Databricks starts virtual machines, reads object storage, and shuffles data between its workers.", { d: 7, photo: "tsubame-node", focus: [0.5,0.5,1.2], cue: "trace" }),
       b("Anthropic has said it runs Claude on several kinds of AI chips across more than one cloud: AWS Trainium, Google TPUs and NVIDIA GPUs.", { photo: "tpu-board", focus: [0.5,0.5,1.15], d: 9, cue: "trace" })
     ]
   },
   { id: "ch11", title: "Energy, water and the planet", sub: "Every watt, every drop",
     beats: [
       b("In 2024, data centers used about 415 TWh of electricity: around 1.5% of the world’s total.", { photo: "power-lines", focus: [0.5,0.5,1.15], stat: ["415 TWh","data center electricity in 2024, ~1.5% of the world’s (IEA)","iea"] }),
-      b("PUE = total power ÷ power used by the IT equipment. 1.0 would be perfect. The world average is about 1.54; Google reports 1.09 across its fleet for 2024.", { photo: "crah", focus: [0.5,0.5,1.2], d: 11, cue: "pue", stat: ["1.54 → 1.09","PUE: world average vs Google’s fleet","uptime"] }),
+      b("PUE = total power ÷ power used by the IT equipment; 1.0 is perfect. The world average is about 1.54; Google reports 1.09 (2024).", { photo: "crah", focus: [0.5,0.5,1.2], d: 9, cue: "pue", stat: ["1.54 → 1.09","PUE: world average vs Google’s fleet","uptime"] }),
       b("Big operators sign long contracts with new wind and solar farms. Google aims to run on carbon-free energy every hour of every day by 2030.", { photo: "power-lines", d: 9 }),
-      b("Waste heat doesn’t have to be thrown away. In Nordic cities, heat from data centers is piped into district heating networks that warm whole neighbourhoods.", { photo: "district-heat", d: 9 }),
-      b("The full water footprint: water evaporated on site, water evaporated at power stations, and the ultra-pure water used to make the chips. Where a data center is built matters.", { photo: "wafer", d: 10 }),
+      b("Waste heat can be reused: in Nordic cities, data centers feed district heating networks that warm whole neighbourhoods.", { photo: "district-heat", d: 6.5 }),
+      b("The full water footprint: water evaporated on site, at power stations, and the ultra-pure water used to make the chips. So location matters.", { photo: "wafer", d: 8 }),
       b("The IEA’s base case has data centers using about 945 TWh in 2030, more than double 2024. The most efficient watt is the one you never use.", { photo: "dalles", focus: [0.5,0.5,1.2], d: 9, stat: ["~945 TWh","data center electricity in 2030 (IEA base case)","iea"] })
     ]
   },
   { id: "ch12", title: "Planning, building and running", sub: "Years before the first server",
     beats: [
-      b("Where a data center goes decides almost everything else: how much it costs, how fast it is, how much water and carbon it uses, and how safe it is.", { photo: "blueprint", cue: "site", p0: 0, p1: 0.2 }),
-      b("Planners check power (often a wait of years), several fibre routes, water, risks like floods and earthquakes, the climate, and distance to users: light in fibre needs about 1 ms per 100 km each way.", { photo: "campus-aerial", d: 11, cue: "site", p0: 0.2, p1: 1 }),
+      b("Where a data center goes decides almost everything else: its cost, speed, safety, and how much water and carbon it uses.", { d: 6, photo: "blueprint", cue: "site", p0: 0, p1: 0.2 }),
+      b("Planners check power (often a wait of years), fibre routes, water, flood and earthquake risk, climate, and distance to users: about 1 ms per 100 km each way.", { photo: "campus-aerial", d: 9, cue: "site", p0: 0.2, p1: 1 }),
       b("Then it’s built: land and power first, then design and permits, the shell, and the fit-out with transformers, UPS, generators and chillers.", { photo: "gen-row", d: 11, cue: "build" }),
-      b("Commissioning: “load banks”, boxes of heaters that pretend to be servers, run everything at full power, and engineers cut the grid to prove the backups work.", { photo: "loadbank", d: 9 }),
-      b("Go live: servers arrive at the loading dock, are unboxed, racked, cabled and switched on, one hall at a time.", { photo: "technician", d: 9 }),
-      b("A small team runs it 24/7: shift handovers, walk-arounds, swapping failed drives, generator tests, planned maintenance and night alarms, all on checklists, like flying a plane.", { photo: "pilots", d: 11, cue: "day" })
+      b("Commissioning: “load banks”, heaters that pretend to be servers, run everything at full power, and engineers cut the grid to prove the backups work.", { photo: "loadbank", d: 8.5 }),
+      b("Go live: servers arrive at the loading dock and are unboxed, racked, cabled and switched on, one hall at a time.", { photo: "technician", d: 9 }),
+      b("A small team runs it 24/7: shift handovers, walk-arounds, drive swaps, generator tests, planned maintenance and night alarms, all on checklists, like flying a plane.", { photo: "pilots", d: 10.5, cue: "day" })
     ]
   },
   { id: "ch13", title: "Journey’s end", sub: "Now you’ve been inside",
@@ -173,19 +173,19 @@ export const CHAPTERS = [
 
 /* Short recaps for the text version (from the original magazine). */
 export const RECAPS = {
-  ch1: ['A data center is a building full of servers that store, move and compute data.', 'We share them because no phone could do the work alone; “the cloud” is computers in someone else’s data center.', 'They come in every size, from a cupboard to a hyperscale campus.'],
-  ch2: ['Most of the floor space supports the computers: power, cooling, network and security.', 'Servers sit in 42U racks; data lives on RAM, SSDs, hard disks and tape, always with extra copies.', 'Switches and fibre connect everything; spine-leaf keeps every server a few hops away.'],
-  ch3: ['Servers come in three shapes (rack, blade, tower) and are named for their job (web/app, database, storage, AI, edge, mainframe).', 'Inside: CPU, RAM, drives, fans, two power supplies and a network card.', 'AI servers pack 8 GPUs and use about 14.5 kW; AI racks need liquid cooling.'],
-  ch4: ['DNS finds the address; routers carry packets across the internet.', 'Inside: firewall → load balancer → web → app → database, and back.', 'AI answers are generated token by token on GPUs and streamed as they are made.'],
-  ch5: ['Power steps down from the grid through substation, transformer, switchgear, UPS and PDUs to each server.', 'Two independent paths, A and B, feed every server.', 'The UPS bridges the gap instantly; generators start in about 10 seconds and can run for many hours.'],
-  ch6: ['Nearly all the power a server uses becomes heat.', 'Hot and cold aisles keep air apart; heat moves from servers → CRAH → chilled water → chiller → cooling tower.', 'Cooling towers evaporate water; closed loops and dry coolers save water but can cost energy. AI racks need liquid.'],
-  ch7: ['Security is layered: fence, guards, mantraps, biometrics, cages.', 'Old drives are wiped and destroyed on site.', 'Fires are detected early and put out with gas; a 24/7 control room watches thousands of sensors.'],
-  ch8: ['Redundancy means a spare is ready before anything fails: N, N+1, 2N, 2N+1.', 'Each extra “nine” of uptime cuts yearly downtime by ten.', 'Tier I–IV rate designs, from basic to fully fault-tolerant; critical services also run in a second site.'],
-  ch9: ['A hypervisor slices one server into many virtual machines; containers are lighter boxes sharing one operating system.', 'The cloud rents these slices by the minute.', 'Regions and availability zones keep apps close to users and safe from local failures.'],
-  ch10: ['Every online activity is a short trip through real buildings.', 'Streaming leans on edge caches, payments on databases and redundancy, AI on GPU racks, Spark on VMs, storage and the network.', 'GPU-heavy activities cost the most energy and cooling water.'],
-  ch11: ['PUE = total power ÷ IT power; the average is about 1.54, the best about 1.1.', 'WUE measures on-site water; power stations and chip factories add more.', 'Clean power contracts, heat reuse and busier servers make data centers greener.'],
-  ch12: ['Location is chosen for power, fibre, water, safety, climate and closeness to users.', 'Everything is tested at full load, with fake servers, before going live.', 'A small team runs it 24/7 with walk-arounds, procedures and the control room.'],
-  ch13: ['You have followed a data center from the outside fence to the inside of a server, and back out to the planet.']
+  ch1: ["A data center is a building full of servers that store, move and compute data.", "“The cloud” is computers in someone else’s data center, from a cupboard to a hyperscale campus."],
+  ch2: ["Most of the space supports the computers. Servers sit in 42U racks, and data always has extra copies.", "Spine-leaf switching keeps every server a few hops away."],
+  ch3: ["Servers come in three shapes (rack, blade, tower) and are named for their job.", "AI servers pack 8 GPUs and use about 14.5 kW; AI racks need liquid cooling."],
+  ch4: ["DNS finds the address; then firewall → load balancer → web → app → database, and back.", "AI answers are generated token by token on GPUs."],
+  ch5: ["Two independent paths, A and B, feed every server.", "The UPS bridges the gap instantly; generators take over in about 10 seconds."],
+  ch6: ["Heat moves from servers → CRAH → chilled water → chiller → cooling tower.", "Towers evaporate water; closed loops and dry coolers save it but can cost energy."],
+  ch7: ["Security is layered: fence, guards, mantraps, biometrics, cages.", "Fires are caught early and put out with gas; a control room watches 24/7."],
+  ch8: ["Redundancy means a spare is ready before anything fails: N, N+1, 2N, 2N+1.", "Each extra “nine” cuts yearly downtime by ten; Tiers I–IV rate the design."],
+  ch9: ["A hypervisor slices one server into many virtual machines; the cloud rents them by the minute.", "Regions and availability zones keep apps close to users and safe from local failures."],
+  ch10: ["Every online activity is a short trip through real buildings.", "GPU-heavy activities cost the most energy and cooling water."],
+  ch11: ["PUE measures energy overhead; the best sites reach about 1.1. WUE measures on-site water.", "Clean power, heat reuse and busier servers make data centers greener."],
+  ch12: ["Sites are chosen for power, fibre, water, safety, climate and closeness to users.", "Everything is tested at full load before going live."],
+  ch13: ["You have followed a data center from the outside fence to the inside of a server, and back out to the planet."]
 };
 
 /* Real photos, all from Wikimedia Commons under the free licences shown; resized for the web, with 240 px thumbnails.
