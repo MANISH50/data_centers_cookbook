@@ -63,6 +63,7 @@ shared/tokens.css           design tokens: fonts, colours, light and dark themes
 shared/chrome.css           top bar, text version and dialogs of the five players
 shared/magazine.css         shared look of the two magazines (Issues 02 and 03)
 shared/theme.js             light/dark button; one choice for the whole library
+shared/anchors.js           keeps links exact in the magazines, whose off-screen chapters are laid out only when near
 shared/essentials.js        the Essentials (short read) switch of the two magazines; folds text, removes nothing
 scripts/check-facts.mjs     compares the issues with main: no number, source, term or chapter lost; length limits; word table
 shared/                     the walkthrough player, guide and Display settings used by the issues; tests/
